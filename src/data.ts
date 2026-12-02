@@ -1,0 +1,702 @@
+export const profile = {
+  name: "Tomasz Grześkowiak",
+  email: "tom.grzeskow@gmail.com",
+  linkedin: "https://www.linkedin.com/in/tomasz-grzeskowiak",
+  github: "https://github.com/tomasz-grzeskowiak",
+  cv: "./Tomasz_Grzeskowiak_CV.pdf",
+};
+export type Project = {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  tags: string[];
+  color: string;
+  icon: string;
+  details: string;
+  draft?: boolean;
+  role?: string;
+  privateCase?: boolean;
+  badge?: string;
+  thumb?: string;
+  areas?: string[];
+  repo?: string;
+};
+export const projects: Project[] = [
+  {
+    id: "self-service",
+    areas: ["automation", "software"],
+    thumb: "covers/selfservice.svg",
+    badge: "Internship",
+    title: "Enterprise Self-Service Platform",
+    category: "Professional · Group project",
+    role: "Primary developer in a two-person team.",
+    privateCase: true,
+    description: "Self-service access management and enterprise automation.",
+    tags: ["React", "TypeScript", "Power Platform", "Dataverse"],
+    color: "purple",
+    icon: "workflow",
+    details:
+      "An internal platform where employees request and receive access to business solutions themselves, and administrators run onboarding and offboarding from one place. A React and TypeScript code app runs on the Power Platform, backed by Dataverse and automation flows that grant and remove access, share apps and connections, and send notifications. I was the primary developer, building onboarding, access management and the on- and offboarding tools in a two-person team. Internal implementation details are not published.",
+  },
+  {
+    id: "analytics",
+    badge: "Power BI",
+    areas: ["data"],
+    thumb: "covers/analytics.svg",
+    title: "Wind Energy Analytics",
+    category: "Recruitment case study",
+    privateCase: true,
+    description: "Operational reporting and equipment insights.",
+    tags: ["Power BI", "Data Modeling"],
+    color: "blue",
+    icon: "chart",
+    details:
+      "A recruitment case: build a mock-up of a reporting and monitoring application for wind turbines from example data. I designed six Power BI report pages, each for a different audience, from a one-screen executive overview down to equipment failures and motion sensor readings, and presented a proposal for growing the prototype into a full monitoring system.",
+  },
+  {
+    id: "plantify",
+    areas: ["data", "software"],
+    badge: "Machine learning",
+    thumb: "covers/plantify.svg",
+    title: "Plantify",
+    category: "Study Project · 2026 · Group project",
+    description: "Intelligent plant monitoring and watering with IoT and machine learning.",
+    tags: [".NET", "Arduino", "MQTT", "gRPC", "PostgreSQL", "Machine Learning"],
+    color: "green",
+    icon: "plant",
+    details:
+      "Plantify combines a sensor-equipped smart pot, a web dashboard and machine-learning predictions. The team implemented environmental monitoring, plant profiles and automated watering based on predicted pump duration. My documented contribution includes database design and IoT implementation: sensor payloads, MQTT communication and watering commands. Historical charts were only partially implemented; alerts, misting and manual watering remained future work.",
+  },
+  {
+    id: "ml-coursework",
+    areas: ["data"],
+    thumb: "covers/ml.svg",
+    badge: "Code on GitHub",
+    title: "Machine Learning Notebooks",
+    category: "Study project · 2026 · Pair project",
+    role: "Done in cooperation with my classmate Mario Iliescu.",
+    description: "Six notebooks on regression, classification, neural networks and clustering in Python.",
+    tags: ["Python", "scikit-learn", "pandas", "TensorFlow", "Jupyter"],
+    color: "blue",
+    icon: "science",
+    repo: "https://github.com/tomasz-grzeskowiak/VIA-MAL1-Machine-Learning",
+    details:
+      "Six assignments from the course Machine Learning 1 at VIA University College, each going from data preparation to model evaluation: electric-car prices with regression from a hand-written normal equation to Elastic Net, predicting a candidate’s party from the Danish Candidate Test 2022, classifying mushrooms and Kepler exoplanet candidates, sentiment analysis of movie reviews with a neural network, and political dimensions and clusters with PCA, k-means, hierarchical clustering and DBSCAN. The notebooks, results and charts are public on GitHub.",
+  },
+  {
+    id: "viacalendar",
+    areas: ["software"],
+    role: "Scrum Master and developer.",
+    thumb: "covers/viacalendar.svg",
+    badge: "Distributed system",
+    title: "VIA Calendar",
+    category: "Study Project · 2025 · Group project",
+    description: "A privacy-focused distributed calendar.",
+    tags: ["Blazor", ".NET", "Java", "gRPC", "PostgreSQL"],
+    color: "purple",
+    icon: "calendar",
+    details:
+      "A heterogeneous three-tier team project with Blazor WebAssembly, .NET Web API, Java Spring Boot and PostgreSQL. REST connects the browser to the application server, and gRPC connects the servers. The core calendar event management and cross-tier communication worked; some planned features remained incomplete. I served as Scrum Master.",
+  },
+  {
+    id: "sep2",
+    areas: ["software", "data"],
+    role: "Scrum Master and developer.",
+    thumb: "covers/sep2.svg",
+    badge: "Client–server",
+    title: "VIA Hotel",
+    category: "Study Project · 2025 · Group project",
+    description: "Client–server hotel reservation system.",
+    tags: ["Java", "PostgreSQL", "MVVM", "JUnit"],
+    color: "blue",
+    icon: "hotel",
+    details:
+      "A team-built client–server system for room and dining reservations and customer management. The project used PostgreSQL, MVVM, design patterns including Observer and Proxy, concurrent connection management, and manual and automated testing.",
+  },
+  {
+    id: "sep1",
+    areas: ["software"],
+    role: "Scrum Master and developer.",
+    thumb: "covers/sep1.svg",
+    title: "VIA Pets",
+    category: "Study Project · 2024 · Group project",
+    description: "Pet shop and kennel management system.",
+    tags: ["Java", "JavaFX", "XML", "JavaScript"],
+    color: "sand",
+    icon: "paw",
+    details:
+      "A team-built desktop management application for animals, customers, sales and kennel bookings, connected to a customer-facing website through XML data exchange. The project demonstrates object-oriented programming, file-based persistence, GUI design and web integration.",
+  },
+  {
+    id: "self-service-docs",
+    areas: ["docs"],
+    thumb: "covers/docs.svg",
+    title: "Enterprise Platform Documentation",
+    category: "Professional · Individual",
+    role: "Sole author of the documentation.",
+    privateCase: true,
+    description: "User, back-office and technical guides.",
+    tags: ["MkDocs", "Markdown"],
+    color: "blue",
+    icon: "book",
+    details:
+      "A documentation site for the self-service platform with three guides: one for end users, one for administrators configuring the system, and one for developers covering architecture, security and the code app. Written and maintained as code, published automatically. Public examples require company approval.",
+  },
+  {
+    id: "eq-docs",
+    areas: ["docs", "automation", "data"],
+    thumb: "covers/eqdocs.svg",
+    badge: "Automated",
+    title: "Automated Technical Documentation",
+    category: "Professional · Group project",
+    role: "Group project.",
+    privateCase: true,
+    description: "Metadata-driven documentation and automated publishing.",
+    tags: ["C#", ".NET", "MkDocs", "Dataverse", "CI/CD"],
+    color: "blue",
+    icon: "book",
+    details:
+      "A team project combining metadata extraction, generated Markdown, relationship diagrams and documentation publishing. The public case study describes the approach without exposing internal schemas or implementation.",
+  },
+  {
+    id: "design",
+    areas: ["docs"],
+    thumb: "covers/design.svg",
+    title: "Enterprise Design Guidelines",
+    category: "Professional · Individual",
+    role: "Sole author of the team guidelines.",
+    privateCase: true,
+    description: "A consistent visual language for digital solutions.",
+    tags: ["Storybook", "Design Systems"],
+    color: "purple",
+    icon: "layers",
+    details:
+      "Internal work on practical design guidelines based on a company design system. No proprietary brand materials are included.",
+  },
+  {
+    id: "bestiary",
+    areas: ["software"],
+    badge: "Live API",
+    thumb: "covers/bestiary.svg",
+    title: "D&D Monster Dex",
+    category: "Personal · Group project",
+    description: "An interactive monster encyclopedia powered by the D&D 5e API.",
+    tags: ["React", "JavaScript", "REST API", "Vite"],
+    color: "sand",
+    icon: "dice",
+    details:
+      "A React application that retrieves monsters from the D&D 5e API, displays paginated cards with available images, and provides detail pages with statistics, special abilities and actions. React Router handles navigation; asynchronous requests include loading and error states.",
+  },
+];
+export const scenes = [
+  ["Hello, I’m Tomasz.", "A software engineering student with an unconventional journey into technology.", "user", "purple"],
+  ["From science to people.", "2011–2016 · BEng Biotechnology, then massage therapy and an MSc in Physiotherapy: complex systems first, then the human side of problems.", "science", "green"],
+  ["Enterprise IT.", "2019–2022 · SQL Server Database Administrator at Atos: around 500 instances, databases over 12 TB and 24/7 on-call.", "database", "blue"],
+  ["A new chapter in Denmark.", "2024–2028 (expected) · BEng Software Engineering at VIA University College, specialising in Machine Learning and AI Engineering.", "graduation", "sand"],
+  ["Learning by building.", "Team projects in distributed systems, from VIA Calendar to Plantify, where embedded systems, IoT, backend and machine learning meet.", "plant", "green"],
+  ["From university to industry.", "2026 · A Power BI recruitment case led to my digitalization internship at Siemens Gamesa · Siemens Energy · Omterra, building enterprise self-service and automation.", "workflow", "purple"],
+  ["Beyond writing code.", "Technical documentation and design guidelines that make solutions easier to use and maintain.", "book", "blue"],
+  ["Building for fun.", "Fantasy, science fiction, games and botany, and a team-built D&D bestiary that connects them with software.", "dice", "sand"],
+  ["Let’s build something.", "I value structured work, practical problem-solving, reliability and constructive teamwork. Explore my projects.", "heart", "purple"],
+];
+
+export const studies: Record<
+  string,
+  {
+    challenge: string;
+    solution: string;
+    contribution: string;
+    architecture: string[];
+    learning: string;
+    outcome: string;
+  }
+> = {
+  "ml-coursework": {
+    challenge: "Learn the core machine-learning methods by applying each one to a real dataset and judging the results honestly.",
+    solution:
+      "Six Jupyter notebooks, each from data preparation to evaluation: regression, tree-based models, logistic regression with validation methods, SVM, a neural network for text, and PCA with clustering.",
+    contribution:
+      "Solved together with my classmate Mario Iliescu, from data preparation and modelling to evaluation and conclusions. I published the notebooks on GitHub with an overview of the results.",
+    architecture: ["Raw data", "Cleaning and features", "Train, validation, test", "Models", "Metrics and conclusions"],
+    learning: "The right metric depends on the cost of a mistake: for poisonous mushrooms, recall matters more than accuracy.",
+    outcome:
+      "Random Forest predicted the party with 89% test accuracy and the sentiment network reached 85%; PCA and clustering found five groups of candidates without labels.",
+  },
+  plantify: {
+    challenge:
+      "Plant owners need a reliable way to monitor growing conditions and decide when watering is needed.",
+    solution:
+      "A smart pot integrates environmental sensors, a web dashboard and machine-learning services for plant care.",
+    contribution:
+      "Database design and IoT implementation, including sensor data and MQTT integration. Built with a multidisciplinary student team.",
+    architecture: [
+      "Smart pot / Arduino",
+      "MQTT broker",
+      ".NET business services",
+      "gRPC data services",
+      "PostgreSQL",
+    ],
+    learning:
+      "Integrating embedded devices and distributed software requires explicit message contracts and careful handling of connectivity.",
+    outcome:
+      "Core monitoring and watering functionality demonstrated; some planned features remained incomplete.",
+  },
+  "self-service": {
+    challenge:
+      "Manual access requests and administrative tasks can create repetitive work and inconsistent experiences.",
+    solution:
+      "A configurable self-service interface and administrative back office supported by workflow automation.",
+    contribution:
+      "Primary developer: onboarding, access management and the on- and offboarding tools, across the app, integrations and automation.",
+    architecture: ["User interface", "Application services", "Workflow automation", "Managed data platform"],
+    learning: "Governance, permissions and human review are as important as automation itself.",
+    outcome: "Internal development project; no adoption or savings metrics are disclosed.",
+  },
+  sep1: {
+    challenge: "A pet shop and kennel need structured animal, customer, sale and booking records.",
+    solution: "A Java desktop application with file persistence and a customer-facing website linked by XML.",
+    contribution:
+      "Scrum Master and developer: kept the team focused and on schedule by planning and distributing tasks and tracking deadlines, while developing the system.",
+    architecture: ["JavaFX interface", "Java domain model", "File persistence / XML", "Public website"],
+    learning:
+      "Object-oriented modelling, requirements analysis and separating business logic from presentation.",
+    outcome: "The team delivered a functional desktop application and website.",
+  },
+  sep2: {
+    challenge: "Hotel reservations, dining bookings and customer records need coordinated management.",
+    solution: "A Java client/server system with a normalized relational database and MVVM client design.",
+    contribution:
+      "Scrum Master and developer: ran the sprints and rebalanced sprint tasks when a teammate was overloaded, keeping the team on track to deliver.",
+    architecture: ["Java client / MVVM", "Java server", "PostgreSQL"],
+    learning: "Concurrency, design patterns and systematic database design.",
+    outcome: "The report describes manual and automated testing of the delivered system.",
+  },
+  viacalendar: {
+    challenge:
+      "Personal and shared scheduling should be easy to use while giving users control over their information.",
+    solution: "A heterogeneous distributed calendar combining C# and Java services.",
+    contribution: "Scrum Master and developer: coordinated the sprints and iterative development while building the system.",
+    architecture: ["Blazor WebAssembly", "REST / .NET Web API", "gRPC / Spring Boot", "PostgreSQL"],
+    learning: "Interoperability, typed contracts and layered architecture.",
+    outcome:
+      "Core event management and inter-service communication worked; some planned capabilities remained incomplete.",
+  },
+  "self-service-docs": {
+    challenge: "Users and maintainers need clear guidance for operating and configuring a complex platform.",
+    solution: "A documentation-as-code website with user, administrator and technical guides.",
+    contribution:
+      "Sole author: information architecture, writing, technical explanations and maintenance of documentation.",
+    architecture: ["Markdown content", "MkDocs build", "Documentation website"],
+    learning: "Documentation should be organized around reader tasks and maintained alongside software.",
+    outcome: "Internal documentation; only a conceptual example is shown.",
+  },
+  "eq-docs": {
+    challenge: "Manually maintained technical references can become outdated as systems evolve.",
+    solution:
+      "A team-built documentation approach integrating generated metadata references and publishing workflows.",
+    contribution: "Group project: built and maintained together with the team.",
+    architecture: ["Metadata source", "Documentation generators", "Markdown", "CI/CD", "Documentation site"],
+    learning: "Generated references and human-written guidance serve complementary purposes.",
+    outcome: "Internal project; implementation details and internal references are omitted.",
+  },
+  design: {
+    challenge: "A team needs consistent design decisions across applications and AI-assisted development.",
+    solution: "Practical design guidelines for people and structured reference instructions for AI tools.",
+    contribution:
+      "Sole author of the team guidelines, adapting existing design standards rather than claiming authorship of the underlying brand system.",
+    architecture: ["Existing design standards", "Team guidance", "AI reference", "Documentation site"],
+    learning: "Clear reusable rules help translate design intent into implementation.",
+    outcome: "Internal guidelines; no proprietary brand assets are reproduced.",
+  },
+  bestiary: {
+    challenge: "Players need a convenient way to browse and inspect monster information.",
+    solution: "A React encyclopedia with paginated results, detail views and API-backed data.",
+    contribution: "Group project: designed and built together with the team.",
+    architecture: ["React interface", "Router", "REST API"],
+    learning: "Asynchronous data fetching, navigation and handling loading and error states.",
+    outcome: "A functional team-built prototype.",
+  },
+  analytics: {
+    challenge: "Different operational audiences need different levels of reporting detail.",
+    solution:
+      "Six Power BI report pages, each aimed at a different audience: overview, performance, trends, turbine lifecycle, equipment health and motion sensors.",
+    contribution:
+      "Prepared the reporting prototype and presented a proposed full-system expansion during recruitment.",
+    architecture: ["Example datasets", "Power BI data model", "DAX measures", "Interactive report"],
+    learning: "Audience-specific KPIs and consistent data relationships improve reporting usability.",
+    outcome:
+      "Recruitment prototype only; proposed SQL, Power Apps and automation extensions were not deployed.",
+  },
+};
+
+// ── Homepage content (moved out of App.tsx so everything editable lives here) ──
+export const stats = [
+  { value: "~500", label: "SQL Server instances in the enterprise environment I supported at Atos" },
+  { value: "12 TB+", label: "Largest databases I administered" },
+  { value: "24/7", label: "On-call rotations in enterprise IT" },
+];
+
+export const experience = [
+  {
+    period: "2026",
+    title: "Digitalization Developer",
+    org: "Siemens Gamesa · Siemens Energy · Omterra · Enterprise automation",
+    icon: "workflow",
+    current: true,
+  },
+  {
+    period: "2024 — 2028",
+    title: "BEng Software Engineering",
+    org: "VIA University College · expected 2028",
+    body: "Specialisation: Machine Learning and AI Engineering.",
+    icon: "graduation",
+  },
+  {
+    period: "2019 — 2022",
+    title: "SQL Server Database Administrator",
+    org: "Atos · Enterprise IT · Capacity coordination",
+    body: "Around 500 SQL Server instances (2008–2019 and Azure SQL): Always On high availability, migrations and upgrades, backup and recovery, performance tuning, health checks, capacity and lifecycle planning, BI support (SSIS, SSRS) and 24/7 on-call. Databases exceeding 12 TB.",
+    icon: "database",
+  },
+];
+
+export const skills: [string, string, string[]][] = [
+  ["Data", "database", ["SQL Server", "Always On", "SSIS / SSRS", "Azure SQL", "PostgreSQL", "Power BI"]],
+  ["AI & ML", "science", ["Python", "Machine learning", "ML & AI specialisation"]],
+  ["Automation", "workflow", ["Power Platform", "Power Automate", "Dataverse"]],
+  ["Backend", "server", [".NET", "C#", "Java", "Spring Boot", "gRPC"]],
+  ["Frontend", "monitor", ["React", "TypeScript", "Blazor"]],
+  ["Tools", "cpu", ["Git", "Docker", "MkDocs", "MQTT"]],
+  ["Languages", "globe", ["English · C1", "Polish · native", "Danish · A2"]],
+];
+
+export const workStyle = ["Systematic", "Organised", "Pragmatic", "Knowledge sharing"];
+
+// ── Screenshots on project pages (files live in /public/shots) ──
+export type Shot = { src: string; caption: string; wide?: boolean; video?: boolean; tall?: boolean; chart?: boolean };
+export const galleries: Record<string, { note: string; shots: Shot[]; title?: string; eyebrow?: string }> = {
+  "ml-coursework": {
+    eyebrow: "FROM THE NOTEBOOKS",
+    title: "Results",
+    note: "Charts produced in the notebooks. The full code and outputs are on GitHub.",
+    shots: [
+      { src: "ml-kmeans", caption: "k-means: five groups of election candidates on the first two principal components", wide: true, chart: true },
+      { src: "ml-roc", caption: "ROC curve of the mushroom classifier", chart: true },
+      { src: "ml-learning", caption: "Training and validation loss of the sentiment network", chart: true },
+    ],
+  },
+  plantify: {
+    note: "App screenshots: the React frontend running locally with sample data in place of the backend and ML. Photos and video: from building and testing the pot.",
+    shots: [
+      { src: "plantify-dashboard", caption: "Plant dashboard: live sensor values around the smart pot, with its water level", wide: true },
+      { src: "plantify-history", caption: "Soil humidity history from recent sensor readings" },
+      { src: "plantify-similar", caption: "ML recommendations: plants suited to the same conditions" },
+      { src: "plantify-add", caption: "Adding a plant by its device MAC address and optimal values" },
+      { src: "plantify-login", caption: "Sign-in screen" },
+      { src: "plantify-pot", caption: "The finished smart pot: a 3D-printed casing around the plant, sensors and water reservoir", tall: true },
+      { src: "plantify-watering", caption: "Testing automatic watering: the pump moves water from the tank into the pot", video: true, tall: true },
+      { src: "plantify-board", caption: "The sensor board: temperature and humidity, light, soil moisture, an ultrasonic water-level sensor and Wi-Fi", tall: true },
+      { src: "plantify-workbench", caption: "Building it: firmware on the laptop, pump, tubing and sensors on the bench", tall: true },
+    ],
+  },
+  bestiary: {
+    note: "Captured from the running app; the detail page uses D&D 5e SRD data.",
+    shots: [
+      { src: "dnd-list", caption: "Paginated monster list with artwork loaded per card from the API" },
+      { src: "dnd-detail", caption: "Monster detail page: statistics, special abilities and actions" },
+    ],
+  },
+};
+
+// ── Deeper write-ups for study projects (based on the project reports) ──
+export type DiagramNode = { icon: string; tier: string; title: string; parts: string[] };
+export type DeepDive = {
+  features: { icon: string; title: string; body: string }[];
+  engineering: { title: string; body: string; mine?: boolean }[];
+  diagram: { nodes: DiagramNode[]; links: string[] };
+  testing?: string;
+  source?: string;
+};
+
+export const deepDives: Record<string, DeepDive> = {
+  "ml-coursework": {
+    source: "Workflow shared by the six notebooks; the full code and outputs are on GitHub.",
+    features: [
+      { icon: "chart", title: "EV car prices", body: "Regression from a hand-written normal equation to OLS, Ridge, Lasso and Elastic Net, plus kNN for cheap versus expensive cars." },
+      { icon: "users", title: "Candidate Test 2022, part 1", body: "Descriptive analysis of Danish election candidates, then Decision Tree, Random Forest and Gradient Boosting to predict the party from the answers." },
+      { icon: "science", title: "Mushroom classification", body: "Logistic Regression with train, validation and test sets, precision–recall and ROC curves, and leave-one-out cross-validation." },
+      { icon: "globe", title: "Exoplanet detection", body: "Kepler data cleaned for missing values, outliers, correlated and almost constant features, then Logistic Regression and SVM." },
+      { icon: "book", title: "Sentiment analysis", body: "Movie reviews as a 10,000-word bag of words and a dense neural network in TensorFlow and Keras." },
+      { icon: "network", title: "Candidate Test 2022, part 2", body: "PCA to find political dimensions, then k-means, hierarchical clustering and DBSCAN to group the candidates." },
+    ],
+    engineering: [
+      { title: "A metric for the problem", body: "For mushrooms, missing a poisonous one is the costly mistake, so the model was judged on recall (0.99) and not on accuracy alone." },
+      { title: "Honest validation", body: "Separate train, validation and test sets, cross-validation and a check of the gap between train and test scores to spot overfitting: Gradient Boosting scored 96% on train but 86% on test." },
+      { title: "Preparation before modelling", body: "Missing values, outliers found with the IQR rule, strongly correlated and almost constant features removed, and scaling before models that depend on distances or coefficient size." },
+      { title: "Structure without labels", body: "The first principal component alone explains 46% of the variance in the candidates’ answers; the elbow method pointed to five clusters, compared with hierarchical clustering and DBSCAN." },
+    ],
+    testing: "Every model is scored on data it has not seen: hold-out test sets, validation sets for tuning and cross-validation.",
+    diagram: {
+      nodes: [
+        { icon: "database", tier: "Data", title: "Datasets", parts: ["Tables and text", "Course and open data"] },
+        { icon: "refresh", tier: "Prepare", title: "Preparation", parts: ["Cleaning and encoding", "Scaling and features"] },
+        { icon: "science", tier: "Model", title: "Models", parts: ["Regression, trees, SVM", "Neural network, clustering"] },
+        { icon: "chart", tier: "Evaluate", title: "Evaluation", parts: ["Train, validation, test", "Metrics and charts"] },
+      ],
+      links: ["Clean", "Train", "Score"],
+    },
+  },
+  plantify: {
+    source: "Simplified view of the delivered system, based on the project report.",
+    features: [
+      { icon: "plant", title: "Smart pot", body: "A 3D-printed pot with sensors for temperature, air humidity, soil moisture and light, an ultrasonic water-level sensor and a pump." },
+      { icon: "monitor", title: "Live dashboard", body: "Current readings around an animated pot, the plant's optimal values, water level and a soil-humidity history chart, in Celsius or Fahrenheit." },
+      { icon: "refresh", title: "ML-driven watering", body: "Once a day a model predicts how long to run the pump from recent readings, and the backend sends the command to the pot." },
+      { icon: "science", title: "Plant recommendations", body: "A second model suggests plants that suit the same light, watering and climate conditions." },
+      { icon: "lock", title: "Easy, secure setup", body: "On first boot the pot hosts its own Wi-Fi setup page; users sign in with JWT-based authentication." },
+    ],
+    engineering: [
+      { title: "One set of topics per pot", body: "The firmware builds JSON payloads that include the device's MAC address and publishes them on topics derived from it, one for sensor data and one for commands, so the backend always knows which plant a reading belongs to. Failed publishes reconnect and retry.", mine: true },
+      { title: "Database around the pot", body: "Users, plants, sensor readings and waterings in PostgreSQL, with the plant's MAC address linking every reading and watering to its plant; managed with Entity Framework Core migrations.", mine: true },
+      { title: "Closing the loop in the backend", body: "The business tier listens for sensor messages, turns them into readings stored through the data tier, and publishes timed pump commands back to the pot.", mine: true },
+      { title: "Typed contracts between tiers", body: "The business tier, data tier and ML service talk over gRPC with Protocol Buffers, so every request and response is strongly typed." },
+      { title: "Firmware in layers", body: "Each hardware part has its own C driver; Wi-Fi and MQTT are built on top of a buffered UART layer, and the main loop coordinates readings, publishing and the pump." },
+    ],
+    diagram: {
+      nodes: [
+        { icon: "cpu", tier: "IoT · C", title: "Smart pot", parts: ["Sensor drivers", "Wi-Fi + MQTT client", "Pump control"] },
+        { icon: "server", tier: "Business · C#", title: ".NET business tier", parts: ["REST API for React", "MQTT service", "Daily watering job"] },
+        { icon: "database", tier: "Data · C#", title: "Data tier", parts: ["Repositories", "EF Core + PostgreSQL"] },
+        { icon: "science", tier: "ML · Python", title: "ML API", parts: ["Pump-time model", "Plant recommender"] },
+      ],
+      links: ["MQTT", "gRPC", "gRPC"],
+    },
+  },
+  viacalendar: {
+    features: [
+      { icon: "calendar", title: "Event management", body: "Create, edit and delete events end to end, through every tier of the system." },
+      { icon: "layers", title: "Calendar views", body: "Day, week, month and agenda views built on a third-party scheduler component, used under a student licence." },
+      { icon: "tag", title: "Tags and recurring events", body: "Events carry tags, and the data model supports recurrence by day, month or year." },
+      { icon: "lock", title: "Private by design", body: "Signed-in users only reach their own data; unauthenticated requests cannot read or change other users' events." },
+    ],
+    engineering: [
+      { title: "One contract, two languages", body: "A Protocol Buffers file defines the messages plus enums for handler and action types, so the C# and Java sides share one typed contract." },
+      { title: "Pluggable request routing", body: "A single gRPC entry point on the Java server reads the handler type and routes each request to a domain handler. Handlers share one interface and are injected by Spring, so a new domain doesn't touch the routing code." },
+      { title: "Persistence handler with a cache", body: "In the C# Web API, a persistence handler decides whether to answer from an in-memory cache or call the Java server over gRPC, keeping business logic separate from data access." },
+      { title: "Layered security", body: "The browser only talks to the Web API; internal traffic is binary gRPC with a strict schema; API contracts, domain models and persistence models are kept apart. The database is normalised to 3NF." },
+    ],
+    diagram: {
+      nodes: [
+        { icon: "monitor", tier: "Presentation · C#", title: "Blazor client", parts: ["Calendar UI", "Scheduler views"] },
+        { icon: "server", tier: "Application · C#", title: ".NET Web API", parts: ["REST controllers", "Services", "Persistence handler + cache"] },
+        { icon: "network", tier: "Data · Java", title: "Spring Boot server", parts: ["gRPC main handler", "Domain handlers", "JPA repositories"] },
+        { icon: "database", tier: "Storage", title: "PostgreSQL", parts: ["3NF schema"] },
+      ],
+      links: ["REST", "gRPC", "JPA"],
+    },
+    testing: "Unit tests per method, integration tests over gRPC and REST, manual system tests against the use cases, and security tests for authentication and input validation.",
+  },
+  sep2: {
+    features: [
+      { icon: "hotel", title: "Room bookings", body: "Book family, king-size or small rooms for a date range, with the price shown before reserving." },
+      { icon: "utensils", title: "Dining reservations", body: "Reserve, move or cancel a table in the hotel restaurant." },
+      { icon: "users", title: "Three roles", body: "Separate menus for customers, employees and managers, from personal reservations up to staff and price management." },
+      { icon: "refresh", title: "Live updates", body: "When one client changes data, every connected client sees the change without reloading." },
+    ],
+    engineering: [
+      { title: "Socket server with the Observer pattern", body: "Request handlers fire change events through an EventManager; the main socket handler listens and pushes updates to every connected client." },
+      { title: "Readers–writers concurrency", body: "Many clients hit the server at once, so shared data is guarded with a readers–writers lock using a 'favour readers' strategy." },
+      { title: "MVVM with a client-side proxy", body: "JavaFX views bind to view models; a ClientData proxy keeps the server's data on the client to cut unnecessary network requests." },
+      { title: "Clean data access", body: "DAO classes and an adapter over the PostgreSQL driver keep SQL out of the business logic; a singleton logger writes all activity to one Markdown log." },
+    ],
+    diagram: {
+      nodes: [
+        { icon: "monitor", tier: "Client · Java", title: "JavaFX app", parts: ["MVVM views", "ClientData proxy", "Customer / employee / manager"] },
+        { icon: "server", tier: "Server · Java", title: "Socket server", parts: ["Request handlers", "EventManager (Observer)", "Readers–writers lock"] },
+        { icon: "database", tier: "Storage", title: "PostgreSQL", parts: ["Normalised schema", "DAO + adapter"] },
+      ],
+      links: ["Sockets", "JDBC"],
+    },
+    testing: "JUnit tests plus manual tests of every use case; all tested use cases worked as intended.",
+  },
+  sep1: {
+    features: [
+      { icon: "paw", title: "Pet registry", body: "Record animals for the shop and the kennel, with species-specific details, price and notes." },
+      { icon: "users", title: "Customers and sales", body: "Keep customer records and register sales, with an optional discount on the final price." },
+      { icon: "calendar", title: "Kennel bookings", body: "Book kennel stays by date, track capacity and price per day, and update or cancel bookings." },
+      { icon: "globe", title: "Customer website", body: "A public site with the pet catalogue, kennel availability by day, staff and contact details." },
+    ],
+    engineering: [
+      { title: "Desktop app to website via XML", body: "Staff publish or remove pets in the Java app, which exports XML; the website reads it with JavaScript and Ajax, so the online catalogue stays in sync without a server." },
+      { title: "Object-oriented domain model", body: "Ten domain classes cover pets, customers, sales and kennel bookings, with business logic kept separate from the FXML views." },
+      { title: "File-based persistence", body: "Data is stored in files; the report lists moving to a database as the next step." },
+    ],
+    diagram: {
+      nodes: [
+        { icon: "monitor", tier: "Desktop · Java", title: "JavaFX app", parts: ["FXML views", "Domain model", "Shop, kennel, sales"] },
+        { icon: "book", tier: "Data", title: "Files + XML", parts: ["File persistence", "XML export"] },
+        { icon: "globe", tier: "Web", title: "Customer website", parts: ["HTML, CSS, JavaScript", "jQuery + Ajax"] },
+      ],
+      links: ["Save", "Ajax"],
+    },
+  },
+  "self-service": {
+    source: "Conceptual view only; internal names, data and configuration are omitted.",
+    features: [
+      { icon: "users", title: "Self-service onboarding", body: "People pick the solutions they need; the matching roles, team memberships and app shares are granted by automation instead of by hand." },
+      { icon: "lock", title: "Access overview", body: "Owners see who has access to their solutions and can remove access that is no longer needed." },
+      { icon: "layers", title: "Onboarding profiles", body: "Administrators onboard newcomers from reusable profiles that bundle environments, apps and external resources, with a welcome email." },
+      { icon: "refresh", title: "Guided offboarding", body: "Before someone leaves, the app discovers what they own across apps, flows, data connections and connectors, then hands ownership over in a final, explicit step." },
+    ],
+    engineering: [
+      { title: "A code app on a low-code platform", body: "A React and TypeScript app (Tailwind, shadcn/ui, TanStack Query) runs inside the Power Platform, with one data hook per source so pages stay thin." },
+      { title: "Discovery separated from change", body: "I redesigned offboarding so discovery is read-only and reviewable, with deduplication and dependency mapping, and ownership changes happen only in a dedicated final step." },
+      { title: "Configuration over code", body: "Onboarding profiles and their items live in Dataverse with a many-to-many relationship, so a new profile is data, not a deployment." },
+      { title: "Privileged work runs server-side", body: "Granting and removing access, sharing and notifications run in automation flows, not in the browser; visibility is role-based, with administrators seeing everything and owners only their own solutions." },
+    ],
+    diagram: {
+      nodes: [
+        { icon: "monitor", tier: "Client · TypeScript", title: "React code app", parts: ["Onboarding and access pages", "Admin on- and offboarding"] },
+        { icon: "database", tier: "Data", title: "Dataverse", parts: ["Configuration and profiles", "Requests and decisions"] },
+        { icon: "workflow", tier: "Automation", title: "Automation flows", parts: ["Grant and remove access", "Ownership discovery", "Notifications"] },
+        { icon: "server", tier: "Platform", title: "Admin and directory services", parts: ["Environments and roles", "Users and teams"] },
+      ],
+      links: ["Connector", "Trigger", "Admin APIs"],
+    },
+  },
+  "self-service-docs": {
+    source: "Conceptual view only; internal names, data and configuration are omitted.",
+    features: [
+      { icon: "users", title: "User guide", body: "Step-by-step walkthroughs of onboarding, access requests, access management and troubleshooting, written for non-technical users." },
+      { icon: "layers", title: "Back-office guide", body: "How administrators configure solutions, artifacts, guidance texts and onboarding profiles." },
+      { icon: "code", title: "Technical guide", body: "Architecture, security and permissions, connections, and how the code app's routing, pages and data hooks are built." },
+    ],
+    engineering: [
+      { title: "Organised by reader and task", body: "Three audiences get three sections, each structured around what that reader is trying to get done rather than around the system's internals." },
+      { title: "Documentation as code", body: "Markdown lives in Git next to the work it describes, is reviewed like code, and is built with MkDocs Material." },
+      { title: "Automated publishing", body: "A CI pipeline builds and publishes the site on every change; Python dependencies are vendored so builds work inside a restricted network." },
+    ],
+    diagram: {
+      nodes: [
+        { icon: "book", tier: "Source", title: "Markdown in Git", parts: ["User, back-office and technical guides"] },
+        { icon: "code", tier: "Build", title: "MkDocs Material", parts: ["Navigation and search", "Vendored dependencies"] },
+        { icon: "globe", tier: "Publish", title: "Internal docs site", parts: ["Rebuilt on every change"] },
+      ],
+      links: ["CI", "Pages"],
+    },
+  },
+  "eq-docs": {
+    source: "Conceptual view only; internal names, data and configuration are omitted.",
+    features: [
+      { icon: "database", title: "Data model reference", body: "A browsable explorer of the solution's tables and a relationship diagram, generated from live platform metadata." },
+      { icon: "workflow", title: "Automation catalogue", body: "New automation flows are detected and get a documentation page and an entry in the overview automatically." },
+      { icon: "book", title: "Hand-written guides", body: "App screens, back-office configuration and getting-started material, published on the same site as the generated reference." },
+    ],
+    engineering: [
+      { title: "Generated where it can be", body: "C# generators read metadata from the platform and write Markdown, so references stay in step with the system instead of drifting." },
+      { title: "Human-written where it matters", body: "Generated pages cover the what; written guides cover the why and how. The two live side by side in one site." },
+      { title: "One pipeline", body: "Generation, build and publishing run in CI/CD, so the published site always reflects the latest metadata and edits." },
+    ],
+    diagram: {
+      nodes: [
+        { icon: "database", tier: "Source", title: "Platform metadata", parts: ["Tables and relationships", "Automation flows"] },
+        { icon: "code", tier: "Generate · C#", title: "Doc generators", parts: ["Table explorer and ERD", "Flow pages"] },
+        { icon: "book", tier: "Content", title: "Markdown", parts: ["Generated + hand-written"] },
+        { icon: "globe", tier: "Publish", title: "Docs site", parts: ["MkDocs via CI/CD"] },
+      ],
+      links: ["API", "Write", "CI"],
+    },
+  },
+  design: {
+    source: "Conceptual view only; internal names, data and configuration are omitted.",
+    features: [
+      { icon: "users", title: "Guide for people", body: "Practical rules for designing the team's apps consistently, adapted from the company's existing design standards." },
+      { icon: "code", title: "Reference for AI tools", body: "The same rules written as a structured reference that coding assistants can follow when generating UI." },
+      { icon: "globe", title: "One resource page", body: "Official links, the guidelines rendered in the page, an inline document reader, downloads and support contacts in one place." },
+    ],
+    engineering: [
+      { title: "One source of truth", body: "The page renders the source guideline files directly, so nothing is copied and nothing has to be maintained twice." },
+      { title: "Built for two readers", body: "People and AI tools need the same rules in different shapes: one readable, one precise and structured." },
+      { title: "Clear status", body: "The site states plainly that it is a team guide, not an official company publication, and builds on existing standards rather than replacing them." },
+    ],
+    diagram: {
+      nodes: [
+        { icon: "layers", tier: "Input", title: "Company design standards", parts: ["Existing brand system"] },
+        { icon: "book", tier: "Author", title: "Team guidelines", parts: ["Guide for people", "AI reference"] },
+        { icon: "globe", tier: "Publish", title: "Resource site", parts: ["MkDocs, single page"] },
+      ],
+      links: ["Adapt", "Build"],
+    },
+  },
+  analytics: {
+    source: "Conceptual view of my case solution; the case data and company details are not shown.",
+    features: [
+      { icon: "chart", title: "Executive overview", body: "A one-screen summary for managers and stakeholders: project size, workload, average activity durations and failure rate." },
+      { icon: "layers", title: "Performance and trends", body: "Project performance and historical trends for analysts comparing projects and spotting deviations and delays." },
+      { icon: "route", title: "Turbine lifecycle", body: "Follows one turbine from loadout through installation and commissioning to service, for engineers investigating an issue." },
+      { icon: "cpu", title: "Technical monitoring", body: "Equipment health with failure analysis, and motion sensor monitoring of movement and vibration." },
+    ],
+    engineering: [
+      { title: "Start from the audience", body: "I mapped who needs what and why before building anything: managers want a quick overview, engineers technical detail, analysts comparisons and trends, stakeholders a clear summary." },
+      { title: "Separate the data before modelling it", body: "The source data was split into structure (projects and turbines), activities, equipment health and motion sensors, then related through project and turbine keys." },
+      { title: "Consistent report design", body: "Six pages share a navigation menu, KPI cards, charts and slicers, with DAX measures for the figures, so every audience finds things in the same place." },
+      { title: "From reports to a full system", body: "I proposed how the prototype could grow: collecting and validating data, storing it, monitoring, alerting and creating tasks. This was a proposal only and was not built." },
+    ],
+    diagram: {
+      nodes: [
+        { icon: "database", tier: "Input", title: "Example datasets", parts: ["Projects and turbines", "Activities", "Equipment and sensors"] },
+        { icon: "layers", tier: "Model", title: "Power BI data model", parts: ["Project and turbine keys", "DAX measures"] },
+        { icon: "chart", tier: "Report", title: "Six report pages", parts: ["Overview to sensor detail", "Navigation, KPIs, slicers"] },
+      ],
+      links: ["Relate", "Visualise"],
+    },
+  },
+};
+
+// ── Current internship highlight on the homepage ──
+export const internship = {
+  title: "Digitalization Developer",
+  org: "Siemens Gamesa · Siemens Energy · Omterra",
+  meta: "Internship · 2026",
+  summary:
+    "I build internal tools and automation on the Power Platform, with a strong focus on access, governance and documentation.",
+  tags: ["React", "TypeScript", "Power Platform", "Dataverse", "MkDocs"],
+  highlights: [
+    { icon: "lock", text: "Built onboarding and offboarding: granting, transferring and removing access." },
+    { icon: "code", text: "Technical documentation and analysis of existing code." },
+    { icon: "workflow", text: "Design guidelines and process automation." },
+  ],
+  link: "#/project/self-service",
+};
+
+// ── Previous experience: SQL Server DBA at Atos ──
+export const dba = {
+  title: "SQL Server Database Administrator",
+  org: "Atos",
+  meta: "Also SQL Capacity Coordinator for the Achmea contract from 2020",
+  summary:
+    "Administration of an enterprise SQL Server estate: high availability, migrations, performance and 24/7 support, in daily cooperation with application owners, service managers and providers.",
+  stats: [
+    { value: "~500", label: "SQL Server instances maintained" },
+    { value: "12 TB+", label: "largest databases, from small systems up" },
+    { value: "24/7", label: "on-call support in a scheduled rotation" },
+  ],
+  tasks: [
+    { icon: "database", title: "Administration", body: "Maintenance across SQL Server 2008 to 2019 and Azure." },
+    { icon: "server", title: "High availability", body: "Stand-alone, clustered and Always On Availability Group environments." },
+    { icon: "refresh", title: "Backup & recovery", body: "Native SQL, Redgate, Commvault and DPM." },
+    { icon: "science", title: "Health checks", body: "Disks, files, jobs, users, performance, configuration and security." },
+    { icon: "route", title: "Migrations & lifecycle", body: "Upgrades, decommissions and migrations from other database engines." },
+    { icon: "chart", title: "Performance", body: "Instance tuning, troubleshooting and index design." },
+    { icon: "book", title: "Reports & recovery plans", body: "Performance reports, root cause analysis, disaster recovery plans and tests." },
+    { icon: "layers", title: "Business Intelligence", body: "SSIS deployments and error handling; SSRS reports and users." },
+    { icon: "users", title: "Capacity & coordination", body: "Capacity and user management, and coordinating changes across teams." },
+  ],
+};
+
+export const education = [
+  { period: "2024 — 2028", title: "BEng Software Engineering", org: "VIA University College · specialisation in Machine Learning and AI Engineering" },
+  { period: "2015 — 2020", title: "MSc Physiotherapy", org: "Bydgoszcz College" },
+  { period: "2011 — 2016", title: "BEng Biotechnology", org: "University of Technology and Life Sciences, Bydgoszcz" },
+];

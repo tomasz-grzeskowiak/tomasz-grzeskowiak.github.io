@@ -1,0 +1,111 @@
+# Changelog
+
+## v0.3.2
+My Story is embedded on the homepage. Click the preview to play; keyboard navigation is scoped to the player. Project detail pages remain available.
+
+## v0.4.0 — visual refresh
+- Real web fonts (Inter Variable + JetBrains Mono for labels) instead of the Arial fallback.
+- Sticky, blurred header with a pill nav that highlights the section in view.
+- Scroll-in reveal animations (respect "reduce motion"), cursor spotlight and animated art on project cards.
+- Hero stat card now shows three figures; story poster shows a mini timeline instead of repeating the portrait.
+- Story player: chapter progress segments, large chapter number, "Explore portfolio" on the last scene.
+- Experience as a timeline; toolkit as chips; contact card shows the email address.
+- Project pages: icon case cards, highlighted "My contribution", icon architecture steps, anonymised-case notice, previous/next navigation.
+- Code split into `src/components` and `src/pages`; homepage content (stats, experience, skills) moved into `src/data.ts`.
+- Favicon, Open Graph tags, per-page titles, light-theme contrast fixes.
+
+## v0.5.0 — screenshots
+- Project pages show a screenshot gallery (`galleries` in `src/data.ts`, images in `public/shots/`).
+- Plantify and D&D Monster Dex: captured from the apps running locally with sample data; VIA Calendar, VIA Hotel and VIA Pets: taken from the project reports.
+- No screenshots of professional/internship projects.
+
+## v0.6.0 — deeper project pages
+- VIA Pets, VIA Hotel and VIA Calendar: system diagram with protocols, "What it does" features and "Engineering highlights", written from the project reports (`deepDives` in `src/data.ts`). Report screenshots removed.
+- D&D Monster Dex: monster list screenshot added.
+
+## v0.7.0 — professional case studies
+- The four professional projects get the same depth as study projects (conceptual diagram, features, engineering highlights), written at a general level: no internal names, code, screenshots, data, configuration or metrics.
+
+## v0.8.0
+- Wind Energy Analytics: full case write-up (audience-first approach, data separation, six report pages, full-system proposal). No case data or company details.
+- Experience and toolkit updated from the CV (Always On, SSIS/SSRS, Azure SQL, languages).
+- Square portrait as `public/og.jpg` for link previews. For previews on LinkedIn etc., change `og:image` in `index.html` to the absolute URL once the site is live.
+
+## v0.9.0 — clearer sections and micro-animations
+- New "Current internship" block under the hero (`internship` in `src/data.ts`).
+- Project cards: real screenshot thumbnails (`thumb`) and pulsing badges (`badge`).
+- Experience and "How I work" side by side; Skills is its own section (also in the nav).
+- Micro-animations: hand-drawn underlines that draw on scroll, rotating orbits around the play button and on the contact card, count-up stats. All respect "reduce motion".
+
+## v1.0.0 — covers and Plantify deep dive
+- Every project card and project header has a cover: Plantify (photo + dashboard collage), D&D (screenshot), the rest custom SVG illustrations in `public/covers/`.
+- Large cards stack the cover above the text.
+- Plantify: system diagram, features, engineering highlights (items from my report sections tagged "My part"), plus build photos and a watering test clip in the gallery.
+
+## v1.1.0
+- Internship shown as Siemens Gamesa · Siemens Energy · Omterra.
+- Roles simplified to "Group project" where no individual split is documented; Scrum Master / coordinator roles from the process reports for VIA Hotel and VIA Pets.
+- "My story" shortened from 16 to 9 scenes.
+- The three documentation and design projects are one compact row under the other projects.
+
+## v1.2.0 — new "My story" presentation
+- `src/components/Story.tsx`: a fixed 1600×900 stage that scales to fit, nine chapters with step-by-step reveals (click, arrow keys or Next), animated illustrations, chapter dots and full screen.
+- The poster shows the photo in a rotating orbit, chips and a chapter timeline.
+- Scene content lives in the `S` array inside `Story.tsx`.
+
+## v1.3.0 — overall polish
+- Hero: GitHub / LinkedIn / email icons; the duplicate presentation teaser is replaced by a "Right now" card (interning, studying, building).
+- Work comes before My story; sections renumbered.
+- Scroll progress bar, page transitions, copy-to-clipboard email, richer footer.
+- Project pages: quick facts strip (type, year, team, role, stack) and previous/next cards with covers.
+
+## v1.4.0 — hero with About me and profile card
+- Left: headline, intro, actions, socials and an "About me" card. Right: profile card with a round photo and rotating arcs, name, roles, technologies and focus areas (`src/components/ProfileCard.tsx`).
+- Fixed: footer navigation showing at the top of the page on mobile.
+
+## v1.5.0 — clear numbered sections
+- 01 About me · 02 Presentation · 03 Current internship · 04 Projects · 05 Experience & education · 06 Skills · 07 Contact, matching the menu.
+- Section headers get a divider with an accent mark; stats moved into a strip under About me; the "Right now" card was removed (its content is in About me and the internship section).
+
+## v1.6.0 — new section order
+- 01 About me · 02 Skills (grouped, inside the profile card under the photo) · 03 Presentation · 04 Current internship · 05 Experience & education · 06 Projects · 07 Contact.
+- Stats strip moved under About me (2×2).
+
+## v1.7.0 — data, AI and enterprise automation first
+- Hero: "Reliable data & automation solutions", intro built on enterprise experience; no "Junior" or "in the making".
+- Profile: roles "Digitalization Developer · Siemens Gamesa" and "Former SQL Server DBA · Atos"; focus on data, AI and enterprise automation; skills reordered (Data, AI & ML, Automation first).
+- About me now includes Education.
+- Current internship: three short highlights.
+- New 05 Previous experience: SQL Server DBA at Atos with stats and nine task tiles (`dba` in `src/data.ts`). The separate Experience & education section was removed.
+
+## v1.8.0 — one Experience timeline and micro-animations
+- 04 Experience merges the internship and Atos into one timeline (`src/components/Career.tsx`): Now → 2024 back to university → 2019 Atos. The line fills as you scroll and the year markers stay in view next to each card.
+- 05 Projects: filter chips (All, Data & AI, Automation, Software, Documentation) that dim projects outside the chosen area; featured layout with the Self-Service platform large and Wind Energy Analytics and Plantify beside it; projects are picked by id (`areas`, `badge` in `src/data.ts`).
+- "More work" row with four items: two documentation projects, design guidelines and D&D Monster Dex.
+- Animations: hero headline slides in line by line, section accent lines grow in, the active menu item slides between links, the profile card tilts slightly with the cursor and its skills appear one by one, icons wiggle on hover, the background glow drifts slowly.
+- Floating back-to-top button with a scroll progress ring.
+- All animations respect "reduce motion".
+- Copy and meta: contact, footer, page title and descriptions now say data, AI and enterprise automation.
+
+## v1.9.0 — CV in PDF
+- Two-page A4 CV in the portfolio style: `public/Tomasz_Grzeskowiak_CV.pdf`, downloadable from the hero ("Download CV") and the contact section.
+- Source in `cv/cv.html`. To rebuild after editing: `npx playwright install chromium` once, then `node cv/build.mjs` (needs `npm i -D playwright`), or open `cv/cv.html` in Chrome → Print → Save as PDF (A4, margins none, background graphics on).
+- No phone number in the public CV.
+
+## v1.10.0 — Machine Learning notebooks
+- New project "Machine Learning Notebooks" (Data & AI): six Machine Learning 1 assignments done with Mario Iliescu, with a cover (`covers/ml.svg`), result charts, workflow diagram, the six notebooks and engineering highlights, and a "View the code on GitHub" button (`repo` field on a project).
+- Study projects shown as a 2×2 grid of wide cards: Machine Learning Notebooks, VIA Calendar, VIA Pets, VIA Hotel.
+- Gallery charts are shown whole on a white background (`chart: true` on a shot).
+- CV: GitHub link in the header; Machine Learning Notebooks replaces VIA Pets among the selected projects.
+
+## v1.10.1 — one employer name everywhere
+- Every mention of the employer reads "Siemens Gamesa · Siemens Energy · Omterra": hero intro, profile card, presentation, page meta and the CV.
+
+## v1.10.2
+- Profile card: removed the "Former SQL Server DBA · Atos" line; Atos is covered in Experience.
+
+## v1.11.0 — ready for GitHub Pages
+- Public README; version history moved to CHANGELOG.md.
+- Open Graph tags point to https://tomasz-grzeskowiak.github.io/ so link previews show the portrait.
+- Deploy workflow on current action versions (checkout v5, setup-node v5, upload-pages-artifact v5, deploy-pages v5).
+- CV: portfolio address in the header.
