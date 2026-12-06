@@ -335,7 +335,7 @@ const S: Scene[] = [
         </Card>
       </It>
       <It x={860} y={640} w={600} s={2} step={st}>
-        <div className="st-cap" style={{ textAlign: "left" }}>A team-built D&D bestiary connects my interests <em>with software.</em></div>
+        <div className="st-cap" style={{ textAlign: "left" }}>A D&D bestiary connects my interests <em>with software.</em></div>
       </It>
     </>),
   },

@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Lock, Target, Lightbulb, UserRound, Flag, GraduationCap } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Globe, Lock, Target, Lightbulb, UserRound, Flag, GraduationCap } from "lucide-react";
 import { Github } from "../components/BrandIcons";
 import { deepDives, galleries, projects, studies, type Project } from "../data";
 import SystemDiagram from "../components/SystemDiagram";
@@ -37,10 +37,19 @@ export default function ProjectPage({ p }: { p: Project }) {
             ))}
           </div>
           {p.role && <p className="role"><UserRound size={15} /> {p.role}</p>}
-          {p.repo && (
-            <a className="button primary repo-link" href={p.repo} target="_blank" rel="noopener noreferrer">
-              <Github /> View the code on GitHub <ArrowUpRight size={15} />
-            </a>
+          {(p.repo || p.demo) && (
+            <div className="repo-links">
+              {p.demo && (
+                <a className="button primary repo-link" href={p.demo} target="_blank" rel="noopener noreferrer">
+                  <Globe /> Open the live demo <ArrowUpRight size={15} />
+                </a>
+              )}
+              {p.repo && (
+                <a className={"button repo-link" + (p.demo ? "" : " primary")} href={p.repo} target="_blank" rel="noopener noreferrer">
+                  <Github /> View the code on GitHub <ArrowUpRight size={15} />
+                </a>
+              )}
+            </div>
           )}
         </div>
         {p.thumb ? (

@@ -109,3 +109,7 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 - Open Graph tags point to https://tomasz-grzeskowiak.github.io/ so link previews show the portrait.
 - Deploy workflow on current action versions (checkout v5, setup-node v5, upload-pages-artifact v5, deploy-pages v5).
 - CV: portfolio address in the header.
+
+## v1.12.0 — Bestiary for D&D 5e
+- D&D Monster Dex replaced by Bestiary for D&D 5e, my own rewrite: new description, case study and screenshots from the live app.
+- Project pages can link to a live demo next to the GitHub repository (demo in src/data.ts).

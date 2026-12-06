@@ -1,16 +1,15 @@
-import type { ReactNode } from "react";
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Mail, MapPin, Download, Copy, Check } from "lucide-react";
+import { motion } from "motion/react";
+import { ArrowRight, ArrowUpRight, Mail, MapPin, Download, Copy, Check } from "lucide-react";
 import { Github, Linkedin } from "../components/BrandIcons";
-import { education, profile, projects, type Project } from "../data";
+import { profile, projects, stats, type Project } from "../data";
 import ProjectCard from "../components/ProjectCard";
 import Reveal from "../components/Reveal";
-import Story from "../components/Story";
 import Underline from "../components/Underline";
 import Orbit from "../components/Orbit";
 import ProfileCard from "../components/ProfileCard";
 import Career from "../components/Career";
+import SectionHead from "../components/SectionHead";
 
 function CopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
@@ -24,27 +23,6 @@ function CopyEmail({ email }: { email: string }) {
     >
       {email} {copied ? <><Check size={14} /> Copied</> : <Copy size={14} />}
     </button>
-  );
-}
-
-function SectionHead({ eyebrow, title, note }: { eyebrow: string; title: ReactNode; note?: string }) {
-  const reduce = useReducedMotion();
-  return (
-    <Reveal className="section-head">
-      <motion.span
-        className="sh-line"
-        aria-hidden="true"
-        initial={reduce ? false : { scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true, margin: "-40px" }}
-        transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-      />
-      <div>
-        <span className="eyebrow">{eyebrow}</span>
-        <h2>{title}</h2>
-      </div>
-      {note && <p>{note}</p>}
-    </Reveal>
   );
 }
 
@@ -106,28 +84,23 @@ export default function Home({ jump }: { jump: (id: string) => void }) {
             </div>
           </Reveal>
           <Reveal delay={0.2} className="card about-card">
-            <span className="eyebrow about-label">01 / ABOUT ME</span>
+            <span className="eyebrow about-label">ABOUT ME</span>
             <h3>From science and people to <Underline>real systems</Underline></h3>
             <p>
-              I started in biotechnology and physiotherapy, then spent three years as a SQL Server database administrator at
-              Atos, keeping around 500 production instances healthy. That taught me what reliable systems take. Now I study
-              software engineering at VIA, specialising in Machine Learning and AI Engineering, and I care about building things
-              that work well for the people who use them.
+              Biotechnology, then physiotherapy, then three years keeping around 500 SQL Server instances healthy at Atos. Now
+              software engineering, machine learning and enterprise automation.
             </p>
+            <a className="button about-more" href="#/about">
+              My story and background <ArrowRight size={15} />
+            </a>
           </Reveal>
-          <Reveal className="card edu-card" delay={0.25}>
-            <span className="eyebrow about-label">EDUCATION</span>
-            <ol className="edu-list">
-              {education.map((e) => (
-                <li key={e.title}>
-                  <span className="edu-period">{e.period}</span>
-                  <div>
-                    <strong>{e.title}</strong>
-                    <p>{e.org}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+          <Reveal delay={0.25} className="stat-strip hero-stats">
+            {stats.map((st) => (
+              <div key={st.value}>
+                <strong>{st.value}</strong>
+                <span>{st.label}</span>
+              </div>
+            ))}
           </Reveal>
         </div>
         <Reveal delay={0.1} className="hero2-right">
@@ -135,20 +108,9 @@ export default function Home({ jump }: { jump: (id: string) => void }) {
         </Reveal>
       </section>
 
-      <section id="my-story">
-        <SectionHead
-          eyebrow="03 / PRESENTATION"
-          title={<>My <Underline>story</Underline>.</>}
-          note="Nine short chapters: my background, my journey and what drives me."
-        />
-        <Reveal>
-          <Story onFinish={() => jump("work")} />
-        </Reveal>
-      </section>
-
       <section id="experience">
         <SectionHead
-          eyebrow="04 / EXPERIENCE"
+          eyebrow="02 / EXPERIENCE"
           title={<>Where I’ve <Underline>worked</Underline>.</>}
           note="From enterprise databases to enterprise automation."
         />
@@ -157,7 +119,7 @@ export default function Home({ jump }: { jump: (id: string) => void }) {
 
       <section id="work">
         <SectionHead
-          eyebrow="05 / PROJECTS"
+          eyebrow="03 / PROJECTS"
           title={<>Things I’ve <Underline>built</Underline>.</>}
           note="Enterprise tools, data and AI, and university systems."
         />
@@ -209,17 +171,12 @@ export default function Home({ jump }: { jump: (id: string) => void }) {
         </Reveal>
       </section>
 
-
-
-
-
-
       <Reveal>
         <section id="contact" className="card contact lavender">
           <div className="contact-glow" aria-hidden="true" />
           <Orbit className="contact-orbit" />
           <div>
-            <span className="eyebrow">06 / CONTACT</span>
+            <span className="eyebrow">04 / CONTACT</span>
             <h2>Let’s build <Underline>something</Underline>.</h2>
             <p>Open to work in data, AI and enterprise automation.</p>
             {profile.email && <CopyEmail email={profile.email} />}
