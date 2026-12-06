@@ -1,5 +1,5 @@
-import { ArrowLeft, Download, Mail } from "lucide-react";
-import { education, profile, workStyle } from "../data";
+import { Download, HeartHandshake, Mail } from "lucide-react";
+import { profile, volunteering, workStyle } from "../data";
 import Reveal from "../components/Reveal";
 import Story from "../components/Story";
 import Underline from "../components/Underline";
@@ -11,13 +11,11 @@ const interests = [
   ["Botany", "Plants at home, and the reason Plantify waters them on its own."],
 ];
 
-// About me: the personal side, education, and the "My story" presentation.
+// About me: a personal introduction, the "My story" presentation, and life beyond work.
 export default function About({ onFinish }: { onFinish: () => void }) {
   return (
     <>
-      <a className="back" href="#/"><ArrowLeft size={17} /> Back to portfolio</a>
-
-      <Reveal className="card about-hero">
+      <Reveal className="card about-hero page-top">
         <div>
           <span className="eyebrow about-label">ABOUT ME</span>
           <h1>From science and people to <Underline>real systems</Underline>.</h1>
@@ -47,22 +45,18 @@ export default function About({ onFinish }: { onFinish: () => void }) {
         </div>
       </Reveal>
 
+      <section id="my-story">
+        <SectionHead
+          eyebrow="PRESENTATION"
+          title={<>My <Underline>story</Underline>.</>}
+          note="Nine short chapters: my background, my journey and what drives me."
+        />
+        <Reveal>
+          <Story onFinish={onFinish} />
+        </Reveal>
+      </section>
       <div className="two-grid about-grid">
         <Reveal className="card edu-card">
-          <span className="eyebrow about-label">EDUCATION</span>
-          <ol className="edu-list">
-            {education.map((e) => (
-              <li key={e.title}>
-                <span className="edu-period">{e.period}</span>
-                <div>
-                  <strong>{e.title}</strong>
-                  <p>{e.org}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </Reveal>
-        <Reveal className="card edu-card" delay={0.08}>
           <span className="eyebrow about-label">BEYOND WORK</span>
           <ul className="edu-list interests">
             {interests.map(([t, d]) => (
@@ -78,18 +72,21 @@ export default function About({ onFinish }: { onFinish: () => void }) {
             ))}
           </div>
         </Reveal>
-      </div>
-
-      <section id="my-story">
-        <SectionHead
-          eyebrow="PRESENTATION"
-          title={<>My <Underline>story</Underline>.</>}
-          note="Nine short chapters: my background, my journey and what drives me."
-        />
-        <Reveal>
-          <Story onFinish={onFinish} />
+        <Reveal className="card edu-card" delay={0.08}>
+          <span className="eyebrow about-label">VOLUNTEERING</span>
+          <div className="volunteer">
+            <span className="cert-icon"><HeartHandshake size={20} /></span>
+            <div>
+              <strong>{volunteering.title}</strong>
+              <p>{volunteering.org}</p>
+              <span className="edu-period">{volunteering.period}</span>
+            </div>
+          </div>
+          <p className="volunteer-note">
+            Care and everyday support for people living with Alzheimer’s disease and multiple sclerosis, alongside my studies.
+          </p>
         </Reveal>
-      </section>
+      </div>
     </>
   );
 }

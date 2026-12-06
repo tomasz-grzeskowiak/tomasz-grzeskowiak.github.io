@@ -24,7 +24,7 @@ export default function ProjectPage({ p }: { p: Project }) {
 
   return (
     <>
-      <a className="back" href="#/"><ArrowLeft size={17} /> Back to portfolio</a>
+      <a className="back" href="#/projects"><ArrowLeft size={17} /> All projects</a>
 
       <Reveal className={"card detail " + p.color}>
         <div>

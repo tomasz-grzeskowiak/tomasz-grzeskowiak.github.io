@@ -35,7 +35,7 @@ export default function ProfileCard() {
         <svg viewBox="0 0 200 200" aria-hidden="true">
           <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" strokeOpacity=".35" strokeWidth="1.2" strokeDasharray="2 6" strokeLinecap="round" />
           <g className="orbit-a"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--accent)" strokeWidth="3.5" strokeLinecap="round" strokeDasharray="130 423" /></g>
-          <g className="orbit-b"><circle cx="100" cy="100" r="88" fill="none" stroke="#8fd694" strokeWidth="3.5" strokeLinecap="round" strokeDasharray="40 513" strokeDashoffset="-260" /></g>
+          <g className="orbit-b"><circle cx="100" cy="100" r="88" fill="none" style={{ stroke: "var(--accent-2)" }} strokeWidth="3.5" strokeLinecap="round" strokeDasharray="40 513" strokeDashoffset="-260" /></g>
         </svg>
         <img src="./portrait.webp" alt="Tomasz Grześkowiak" />
         <span className="profile-status" title="Open to opportunities"><span /></span>
@@ -47,7 +47,7 @@ export default function ProfileCard() {
         <span className="profile-org">Siemens Gamesa · Siemens Energy · Omterra</span>
       </p>
       <div id="skills" className="profile-skills">
-        <span className="eyebrow">01 / SKILLS</span>
+        <span className="eyebrow">SKILLS</span>
         {skills.map(([label, icon, items]) => {
           const Icon = iconFor(icon);
           return (

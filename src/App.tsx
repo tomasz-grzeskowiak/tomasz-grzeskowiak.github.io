@@ -5,15 +5,18 @@ import { profile, projects } from "./data";
 import Home from "./pages/Home";
 import ProjectPage from "./pages/ProjectPage";
 import About from "./pages/About";
+import Projects from "./pages/Projects";
+import Experience from "./pages/Experience";
+import Contact from "./components/Contact";
 
-// Entries starting with "#/" are pages; the rest are sections on the home page.
+// Entries starting with "#/" are pages; "contact" scrolls to the contact card at the end of every page.
 const nav = [
+  ["#/projects", "Projects"],
+  ["#/experience", "Experience"],
   ["#/about", "About me"],
-  ["skills", "Skills"],
-  ["experience", "Experience"],
-  ["work", "Projects"],
   ["contact", "Contact"],
 ];
+const titles: Record<string, string> = { "#/projects": "Projects", "#/experience": "Experience and CV", "#/about": "About me" };
 const isPage = (id: string) => id.startsWith("#/");
 
 function readRoute() {
@@ -23,10 +26,10 @@ function readRoute() {
 export default function App() {
   const [route, setRoute] = useState(readRoute);
   const [light, setLight] = useState(() => {
-    try { return localStorage.getItem("theme") === "light"; } catch { return false; }
+    // Light is the default; only an explicit choice of dark is remembered.
+    try { return localStorage.getItem("theme-v2") !== "dark"; } catch { return true; }
   });
   const [menu, setMenu] = useState(false);
-  const [active, setActive] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
 
@@ -45,36 +48,33 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = light ? "light" : "dark";
-    try { localStorage.setItem("theme", light ? "light" : "dark"); } catch { /* storage unavailable */ }
   }, [light]);
 
-  // Header shadow on scroll + highlight the section in view.
+  // Header shadow and reading progress on scroll.
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 8);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? window.scrollY / max : 0);
     };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    nav.filter(([id]) => !isPage(id)).forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el); });
-    return () => { window.removeEventListener("scroll", onScroll); io.disconnect(); };
+    return () => window.removeEventListener("scroll", onScroll);
   }, [route]);
 
   const detail = projects.find((p) => route === "#/project/" + p.id);
   const home = route === "#/";
   const about = route === "#/about";
+  // A project page belongs to the Projects section of the top bar.
+  const section = detail ? "#/projects" : route;
 
   useEffect(() => {
     document.title = detail
       ? `${detail.title} — ${profile.name}`
-      : about
-        ? `About me — ${profile.name}`
+      : titles[route]
+        ? `${titles[route]} — ${profile.name}`
         : `${profile.name} — Data, AI & Enterprise Automation`;
-  }, [detail, about]);
+  }, [detail, route]);
 
   const jump = (id: string) => {
     if (isPage(id)) {
@@ -82,10 +82,7 @@ export default function App() {
       setMenu(false);
       return;
     }
-    if (!home) {
-      location.hash = "#/";
-      setTimeout(() => document.getElementById(id)?.scrollIntoView(), 100);
-    } else document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     setMenu(false);
   };
 
@@ -100,7 +97,7 @@ export default function App() {
           </a>
           <nav className={"topnav" + (menu ? " open" : "")} aria-label="Main">
             {nav.map(([id, label]) => (
-              <button key={id} className={(isPage(id) ? route === id : home && active === id) ? "active" : ""} onClick={() => jump(id)}>
+              <button key={id} className={section === id ? "active" : ""} onClick={() => jump(id)}>
                 {label}
               </button>
             ))}
@@ -111,7 +108,10 @@ export default function App() {
               {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin /></a>}
               {profile.email && <a href={"mailto:" + profile.email} aria-label="Email"><Mail size={19} /></a>}
             </div>
-            <button className="icon-btn theme-btn" aria-label="Toggle color theme" onClick={() => setLight(!light)}>
+            <button className="icon-btn theme-btn" aria-label="Toggle color theme" onClick={() => {
+              try { localStorage.setItem("theme-v2", light ? "dark" : "light"); } catch { /* storage unavailable */ }
+              setLight(!light);
+            }}>
               {light ? <Moon size={18} /> : <Sun size={18} />}
             </button>
             <button className="icon-btn mobile-menu" aria-label="Toggle navigation" onClick={() => setMenu(!menu)}>
@@ -124,8 +124,12 @@ export default function App() {
       <main className="shell route" key={route}>
         {home ? (
           <Home jump={jump} />
+        ) : route === "#/projects" ? (
+          <Projects />
+        ) : route === "#/experience" ? (
+          <Experience />
         ) : about ? (
-          <About onFinish={() => jump("work")} />
+          <About onFinish={() => jump("#/projects")} />
         ) : detail ? (
           <ProjectPage key={detail.id} p={detail} />
         ) : (
@@ -134,6 +138,7 @@ export default function App() {
             <a className="button" href="#/">Return home</a>
           </div>
         )}
+        {(home || titles[route] || detail) && <Contact />}
       </main>
 
       <button

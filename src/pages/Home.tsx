@@ -1,50 +1,21 @@
-import { useState } from "react";
-import { motion } from "motion/react";
-import { ArrowRight, ArrowUpRight, Mail, MapPin, Download, Copy, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download, Mail, MapPin, Play } from "lucide-react";
 import { Github, Linkedin } from "../components/BrandIcons";
-import { profile, projects, stats, type Project } from "../data";
-import ProjectCard from "../components/ProjectCard";
+import { profile, projects, stats, traits } from "../data";
 import Reveal from "../components/Reveal";
 import Underline from "../components/Underline";
-import Orbit from "../components/Orbit";
 import ProfileCard from "../components/ProfileCard";
-import Career from "../components/Career";
 import SectionHead from "../components/SectionHead";
+import { iconFor } from "../components/icons";
 
-function CopyEmail({ email }: { email: string }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <button
-      type="button"
-      className="contact-mail"
-      onClick={async () => {
-        try { await navigator.clipboard.writeText(email); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { window.location.href = "mailto:" + email; }
-      }}
-    >
-      {email} {copied ? <><Check size={14} /> Copied</> : <Copy size={14} />}
-    </button>
-  );
-}
-
-const byId = (id: string) => projects.find((p) => p.id === id)!;
-// Top: own projects, then work, then university projects (oldest last).
-const featured = ["dk-power-watch", "bestiary", "plantify"].map(byId);
-const study = ["ml-coursework", "viacalendar", "sep2", "sep1"].map(byId);
-const work = ["self-service", "analytics"].map(byId);
-const more = ["self-service-docs", "eq-docs", "design"].map(byId);
-
-const FILTERS: [string, string][] = [
-  ["all", "All"],
-  ["data", "Data & AI"],
-  ["automation", "Automation"],
-  ["software", "Software"],
-  ["docs", "Documentation"],
+const covers = ["dkpower", "bestiary", "plantify"];
+const timeline = [
+  ["2026", "Digitalization Developer", "Siemens Gamesa"],
+  ["2024", "Software Engineering", "VIA University College"],
+  ["2019", "SQL Server DBA", "Atos"],
 ];
 
+// Home: who I am, what I can do, how I work, and the way to the other pages.
 export default function Home({ jump }: { jump: (id: string) => void }) {
-  const [filter, setFilter] = useState("all");
-  const matches = (p: Project) => filter === "all" || (p.areas ?? []).includes(filter);
-  const count = (key: string) => (key === "all" ? projects.length : projects.filter((p) => (p.areas ?? []).includes(key)).length);
   return (
     <>
       <div className="intro-label">
@@ -68,15 +39,15 @@ export default function Home({ jump }: { jump: (id: string) => void }) {
           </Reveal>
           <Reveal delay={0.15}>
             <div className="actions">
-              <button className="button primary" onClick={() => jump("work")}>
+              <a className="button primary" href="#/projects">
                 View projects <ArrowUpRight size={17} />
-              </button>
-              <button className="button" onClick={() => jump("contact")}>Contact me</button>
+              </a>
               {profile.cv && (
                 <a className="button" href={profile.cv} download="Tomasz_Grzeskowiak_CV.pdf">
                   <Download size={16} /> Download CV
                 </a>
               )}
+              <button className="button" onClick={() => jump("contact")}>Contact me</button>
             </div>
             <div className="socials">
               {profile.github && <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github /></a>}
@@ -92,17 +63,6 @@ export default function Home({ jump }: { jump: (id: string) => void }) {
               Biotechnology, then physiotherapy, then three years keeping around 500 SQL Server instances healthy at Atos. Now
               software engineering, machine learning and enterprise automation.
             </p>
-            <a className="button about-more" href="#/about">
-              My story and background <ArrowRight size={15} />
-            </a>
-          </Reveal>
-          <Reveal delay={0.25} className="stat-strip hero-stats">
-            {stats.map((st) => (
-              <div key={st.value}>
-                <strong>{st.value}</strong>
-                <span>{st.label}</span>
-              </div>
-            ))}
           </Reveal>
         </div>
         <Reveal delay={0.1} className="hero2-right">
@@ -110,103 +70,92 @@ export default function Home({ jump }: { jump: (id: string) => void }) {
         </Reveal>
       </section>
 
-      <section id="experience">
+      <section id="how-i-work">
         <SectionHead
-          eyebrow="02 / EXPERIENCE"
-          title={<>Where I’ve <Underline>worked</Underline>.</>}
-          note="From enterprise databases to enterprise automation."
+          eyebrow="HOW I WORK"
+          title={<>What I bring to a <Underline>team</Underline>.</>}
+          note="Habits from production support, university teams and enterprise automation."
         />
-        <Career />
+        <div className="trait-grid">
+          {traits.map(([title, icon, text], i) => {
+            const Icon = iconFor(icon);
+            return (
+              <Reveal key={title} delay={i * 0.06} className="card trait">
+                <span className="trait-icon"><Icon size={20} /></span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </Reveal>
+            );
+          })}
+        </div>
+        <Reveal delay={0.1} className="stat-strip home-stats">
+          {stats.map((st) => (
+            <div key={st.value}>
+              <strong>{st.value}</strong>
+              <span>{st.label}</span>
+            </div>
+          ))}
+        </Reveal>
       </section>
 
-      <section id="work">
+      <section id="explore">
         <SectionHead
-          eyebrow="03 / PROJECTS"
-          title={<>Things I’ve <Underline>built</Underline>.</>}
-          note="My own projects first, then work from industry and university systems."
+          eyebrow="EXPLORE"
+          title={<>Find out <Underline>more</Underline>.</>}
+          note="Projects, my experience and CV, and the story behind it all."
         />
-        <Reveal className="filters" >
-          <div role="toolbar" aria-label="Highlight projects by area" className="filter-bar">
-            {FILTERS.map(([key, label]) => (
-              <button key={key} type="button" aria-pressed={filter === key} className={filter === key ? "on" : ""} onClick={() => setFilter(key)}>
-                {filter === key && <motion.span layoutId="filter-pill" className="filter-pill" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
-                <span className="filter-label">{label} <small>{count(key)}</small></span>
-              </button>
-            ))}
-          </div>
-        </Reveal>
-
-        <div className={"feature-bento" + (featured.length === 2 ? " pair" : "")}>
-          {featured.map((p, i) => (
-            <Reveal key={p.id} delay={i * 0.06}>
-              <ProjectCard p={p} variant={i === 0 || featured.length === 2 ? "large" : "row"} dim={!matches(p)} />
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal>
-          <h3 className="group-title">From work <span>Enterprise tools, data, documentation and design</span></h3>
-        </Reveal>
-        <div className="study-grid">
-          {work.map((p, i) => (
-            <Reveal key={p.id} delay={(i % 2) * 0.06}>
-              <ProjectCard p={p} variant="row" dim={!matches(p)} />
-            </Reveal>
-          ))}
-        </div>
-        <Reveal className="card docs-row more-docs">
-          {more.map((p) => (
-            <a key={p.id} href={"#/project/" + p.id} className={"doc-item" + (matches(p) ? "" : " dim")}>
-              {p.thumb && <img src={`./${p.thumb}`} alt="" loading="lazy" />}
-              <div>
-                <span className="eyebrow">{p.category}</span>
-                <strong>{p.title}</strong>
-                <p>{p.description}</p>
+        <div className="explore-grid">
+          <Reveal className="explore-wrap">
+            <a className="card explore-tile" href="#/projects">
+              <div className="explore-art covers-fan" aria-hidden="true">
+                {covers.map((c, i) => (
+                  <img key={c} src={`./covers/${c}.svg`} alt="" style={{ ["--i" as string]: i }} />
+                ))}
               </div>
-              <ArrowUpRight size={16} className="doc-arrow" />
+              <div className="explore-copy">
+                <span className="eyebrow">{projects.length} PROJECTS</span>
+                <h3>Projects</h3>
+                <p>Data and energy, a live D&D app, IoT and ML, enterprise tools and university systems.</p>
+                <span className="explore-link">See all projects <ArrowRight size={15} /></span>
+              </div>
             </a>
-          ))}
-        </Reveal>
-
-        <Reveal>
-          <h3 className="group-title">Study projects <span>2024 — 2026</span></h3>
-        </Reveal>
-        <div className="study-grid">
-          {study.map((p, i) => (
-            <Reveal key={p.id} delay={(i % 2) * 0.06}>
-              <ProjectCard p={p} variant="row" dim={!matches(p)} />
-            </Reveal>
-          ))}
+          </Reveal>
+          <Reveal delay={0.06} className="explore-wrap">
+            <a className="card explore-tile" href="#/experience">
+              <div className="explore-art mini-timeline" aria-hidden="true">
+                {timeline.map(([y, t, o], i) => (
+                  <div key={y} className={"mt-row" + (i === 0 ? " mt-now" : "")}>
+                    <span className="mt-year">{y}</span>
+                    <span className="mt-dot" />
+                    <span className="mt-text"><b>{t}</b>{o}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="explore-copy">
+                <span className="eyebrow">CV · EXPERIENCE</span>
+                <h3>Experience</h3>
+                <p>Download my CV, then see my work history, education and certificates.</p>
+                <span className="explore-link">Experience and CV <ArrowRight size={15} /></span>
+              </div>
+            </a>
+          </Reveal>
+          <Reveal delay={0.12} className="explore-wrap">
+            <a className="card explore-tile" href="#/about">
+              <div className="explore-art story-frame" aria-hidden="true">
+                <img src="./portrait.webp" alt="" />
+                <span className="sf-play"><Play size={20} fill="currentColor" /></span>
+                <span className="sf-caption">My story · 9 chapters</span>
+              </div>
+              <div className="explore-copy">
+                <span className="eyebrow">PRESENTATION</span>
+                <h3>About me</h3>
+                <p>From biotechnology and physiotherapy to software: a short presentation, and who I am outside work.</p>
+                <span className="explore-link">Watch my story <ArrowRight size={15} /></span>
+              </div>
+            </a>
+          </Reveal>
         </div>
-
       </section>
-
-      <Reveal>
-        <section id="contact" className="card contact lavender">
-          <div className="contact-glow" aria-hidden="true" />
-          <Orbit className="contact-orbit" />
-          <div>
-            <span className="eyebrow">04 / CONTACT</span>
-            <h2>Let’s build <Underline>something</Underline>.</h2>
-            <p>Open to work in data, AI and enterprise automation.</p>
-            {profile.email && <CopyEmail email={profile.email} />}
-          </div>
-          <div className="actions">
-            {profile.email && (
-              <a className="button primary dark" href={"mailto:" + profile.email}><Mail size={16} /> Email</a>
-            )}
-            {profile.cv && (
-              <a className="button" href={profile.cv} download="Tomasz_Grzeskowiak_CV.pdf"><Download size={15} /> CV</a>
-            )}
-            {profile.linkedin && (
-              <a className="button" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={15} /></a>
-            )}
-            {profile.github && (
-              <a className="button" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={15} /></a>
-            )}
-          </div>
-        </section>
-      </Reveal>
     </>
   );
 }

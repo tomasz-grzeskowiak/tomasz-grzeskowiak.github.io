@@ -760,3 +760,31 @@ export const education = [
   { period: "2015 — 2020", title: "MSc Physiotherapy", org: "Bydgoszcz College" },
   { period: "2011 — 2016", title: "BEng Biotechnology", org: "University of Technology and Life Sciences, Bydgoszcz" },
 ];
+
+// Experience page: everything a recruiter checks after the CV.
+export const earlier = [
+  { period: "2023", title: "Warehouse Operative", org: "REMA 1000, Horsens" },
+  { period: "2016 — 2019", title: "Physiotherapist and Massage Therapist", org: "Own practice, MSWiA Hospital, Kinesis and Neuron rehabilitation centres, Bydgoszcz" },
+  { period: "2015 — 2016", title: "Shop Assistant", org: "Flying Tiger Copenhagen, Bydgoszcz" },
+];
+export const certificates = [
+  { title: "AZ-900 Microsoft Azure Fundamentals", org: "Microsoft", date: "December 2020" },
+];
+export const languages = [
+  ["English", "C1, fluent"],
+  ["Polish", "Native"],
+  ["Danish", "A2, learning"],
+];
+export const volunteering = {
+  title: "Care and support assistant",
+  org: "Alzheimer’s Care Association and Multiple Sclerosis Association, Bydgoszcz",
+  period: "2013 — 2016",
+};
+
+// Home page: how I work, each trait with something that backs it up.
+export const traits: [string, string, string][] = [
+  ["Systematic", "route", "Health checks, runbooks and root-cause analysis from three years of 24/7 production support at Atos."],
+  ["Organised", "calendar", "Scrum Master in three university projects: clear plans, boards and hand-offs that keep a team moving."],
+  ["Pragmatic", "workflow", "The simplest solution that works, then measured: automation where it saves real hours, not for its own sake."],
+  ["Knowledge sharing", "book", "Technical documentation for users, administrators and developers, and design guidelines for the team."],
+];

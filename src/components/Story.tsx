@@ -3,8 +3,8 @@ import { ArrowLeft, ArrowRight, Maximize, Minimize, Play } from "lucide-react";
 
 /* ───────────────────────────── Palette ───────────────────────────── */
 const K = {
-  lav: "#b9a5ef", lavD: "#8f74d6", green: "#8fd694", greenD: "#5fb06a", sky: "#7cc0ee", skyD: "#3f8fc4",
-  peach: "#f2b880", peachD: "#d98d4a", coral: "#ff8a8a", coralD: "#d65b63", ink: "#1b1534", white: "#f7f4ff",
+  lav: "#4fd1b8", lavD: "#2a9d8c", green: "#8fd694", greenD: "#5fb06a", sky: "#7cc0ee", skyD: "#3f8fc4",
+  peach: "#f2b880", peachD: "#d98d4a", coral: "#ff8a8a", coralD: "#d65b63", ink: "#04221d", white: "#f1fbf8",
 };
 
 /* ───────────────────────── Step-reveal element ───────────────────────── */
@@ -88,14 +88,14 @@ const Heart = () => (
 function Rack() {
   return (
     <svg width="300" height="380" viewBox="0 0 300 380" aria-hidden="true">
-      <rect x="10" y="10" width="280" height="360" rx="26" fill="#2b2246" stroke={K.lav} strokeOpacity=".4" strokeWidth="3" />
+      <rect x="10" y="10" width="280" height="360" rx="26" fill="#0d3b3a" stroke={K.lav} strokeOpacity=".4" strokeWidth="3" />
       {Array.from({ length: 6 }).map((_, i) => (
         <g key={i} transform={`translate(34 ${36 + i * 54})`}>
-          <rect width="232" height="40" rx="10" fill="#3a3060" />
+          <rect width="232" height="40" rx="10" fill="#15514e" />
           {[0, 1, 2, 3].map((k) => (
             <rect key={k} x={14 + k * 22} y="14" width="12" height="12" rx="3" fill={k % 2 ? K.green : K.sky} className="st-blink" style={{ ["--fd" as string]: `${(i * 4 + k) * 0.17}s` }} />
           ))}
-          {[0, 1, 2].map((k) => <rect key={k} x={130 + k * 30} y="10" width="20" height="20" rx="5" fill="#4a3f78" />)}
+          {[0, 1, 2].map((k) => <rect key={k} x={130 + k * 30} y="10" width="20" height="20" rx="5" fill="#1f6662" />)}
         </g>
       ))}
     </svg>
