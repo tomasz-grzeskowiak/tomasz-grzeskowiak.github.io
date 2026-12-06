@@ -81,7 +81,9 @@ export default function ProjectPage({ p }: { p: Project }) {
       <Reveal className="card detail-body">
         <span className="eyebrow">OVERVIEW</span>
         <h2>Project overview</h2>
-        <p className="lead">{p.details}</p>
+        {p.details.split("\n\n").map((para, i) => (
+          <p key={i} className="lead">{para}</p>
+        ))}
       </Reveal>
 
       {g && (

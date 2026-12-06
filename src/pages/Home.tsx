@@ -12,7 +12,7 @@ const covers = ["dkpower", "bestiary", "plantify"];
 // What I am doing right now: fills the hero next to the profile card.
 const now = [
   { icon: Briefcase, label: "Working", title: "Digitalization Developer", text: "Siemens Gamesa · Siemens Energy · Omterra", href: "#/experience" },
-  { icon: Hammer, label: "Building", title: "Danish Power Watch", text: "When Danish electricity is greenest and cheapest", href: "#/project/dk-power-watch" },
+  { icon: Hammer, label: "Building", title: "Danish Power Watch", text: "Live forecast of tomorrow’s greenest hours in Denmark", href: "#/project/dk-power-watch" },
   { icon: GraduationCap, label: "Studying", title: "BEng Software Engineering", text: "VIA University College · ML and AI Engineering", href: "#/experience" },
 ];
 const timeline = [
