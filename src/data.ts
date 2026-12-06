@@ -25,37 +25,6 @@ export type Project = {
 };
 export const projects: Project[] = [
   {
-    id: "self-service",
-    areas: ["automation", "software"],
-    thumb: "covers/selfservice.svg",
-    badge: "Internship",
-    title: "Enterprise Self-Service Platform",
-    category: "Professional · Group project",
-    role: "Primary developer in a two-person team.",
-    privateCase: true,
-    description: "Self-service access management and enterprise automation.",
-    tags: ["React", "TypeScript", "Power Platform", "Dataverse"],
-    color: "purple",
-    icon: "workflow",
-    details:
-      "An internal platform where employees request and receive access to business solutions themselves, and administrators run onboarding and offboarding from one place. A React and TypeScript code app runs on the Power Platform, backed by Dataverse and automation flows that grant and remove access, share apps and connections, and send notifications. I was the primary developer, building onboarding, access management and the on- and offboarding tools in a two-person team. Internal implementation details are not published.",
-  },
-  {
-    id: "analytics",
-    badge: "Power BI",
-    areas: ["data"],
-    thumb: "covers/analytics.svg",
-    title: "Wind Energy Analytics",
-    category: "Recruitment case study",
-    privateCase: true,
-    description: "Operational reporting and equipment insights.",
-    tags: ["Power BI", "Data Modeling"],
-    color: "blue",
-    icon: "chart",
-    details:
-      "A recruitment case: build a mock-up of a reporting and monitoring application for wind turbines from example data. I designed six Power BI report pages, each for a different audience, from a one-screen executive overview down to equipment failures and motion sensor readings, and presented a proposal for growing the prototype into a full monitoring system.",
-  },
-  {
     id: "plantify",
     areas: ["data", "software"],
     badge: "Machine learning",
@@ -68,6 +37,23 @@ export const projects: Project[] = [
     icon: "plant",
     details:
       "Plantify combines a sensor-equipped smart pot, a web dashboard and machine-learning predictions. The team implemented environmental monitoring, plant profiles and automated watering based on predicted pump duration. My documented contribution includes database design and IoT implementation: sensor payloads, MQTT communication and watering commands. Historical charts were only partially implemented; alerts, misting and manual watering remained future work.",
+  },
+  {
+    id: "bestiary",
+    areas: ["software"],
+    badge: "Live demo",
+    thumb: "covers/bestiary.svg",
+    title: "Bestiary for D&D 5e",
+    category: "Personal project · 2026 · Individual",
+    role: "Sole developer.",
+    description: "A searchable reference of all 334 SRD monsters, classic stat blocks and an encounter builder.",
+    tags: ["React", "TypeScript", "Vite", "Vitest", "GitHub Actions"],
+    color: "sand",
+    icon: "dice",
+    repo: "https://github.com/tomasz-grzeskowiak/dnd-bestiary",
+    demo: "https://tomasz-grzeskowiak.github.io/dnd-bestiary/",
+    details:
+      "A React and TypeScript reference of the 334 monsters in the D&D 5th edition System Reference Document. A build script downloads them from the D&D 5e API once and normalises them into one typed, static file, so search, filters by type, size and challenge rating, and sorting run instantly in the browser. Every monster gets a stat block in the classic printed layout, and an encounter builder rates a fight against the party using the Dungeon Master’s Guide rules. Filters and encounters live in the URL, so any view can be shared as a link. 83 tests with Vitest and React Testing Library; GitHub Actions lints, tests, builds and deploys it to GitHub Pages.",
   },
   {
     id: "ml-coursework",
@@ -130,6 +116,37 @@ export const projects: Project[] = [
       "A team-built desktop management application for animals, customers, sales and kennel bookings, connected to a customer-facing website through XML data exchange. The project demonstrates object-oriented programming, file-based persistence, GUI design and web integration.",
   },
   {
+    id: "self-service",
+    areas: ["automation", "software"],
+    thumb: "covers/selfservice.svg",
+    badge: "Internship",
+    title: "Enterprise Self-Service Platform",
+    category: "Professional · Group project",
+    role: "Primary developer in a two-person team.",
+    privateCase: true,
+    description: "Self-service access management and enterprise automation.",
+    tags: ["React", "TypeScript", "Power Platform", "Dataverse"],
+    color: "purple",
+    icon: "workflow",
+    details:
+      "An internal platform where employees request and receive access to business solutions themselves, and administrators run onboarding and offboarding from one place. A React and TypeScript code app runs on the Power Platform, backed by Dataverse and automation flows that grant and remove access, share apps and connections, and send notifications. I was the primary developer, building onboarding, access management and the on- and offboarding tools in a two-person team. Internal implementation details are not published.",
+  },
+  {
+    id: "analytics",
+    badge: "Power BI",
+    areas: ["data"],
+    thumb: "covers/analytics.svg",
+    title: "Wind Energy Analytics",
+    category: "Recruitment case study",
+    privateCase: true,
+    description: "Operational reporting and equipment insights.",
+    tags: ["Power BI", "Data Modeling"],
+    color: "blue",
+    icon: "chart",
+    details:
+      "A recruitment case: build a mock-up of a reporting and monitoring application for wind turbines from example data. I designed six Power BI report pages, each for a different audience, from a one-screen executive overview down to equipment failures and motion sensor readings, and presented a proposal for growing the prototype into a full monitoring system.",
+  },
+  {
     id: "self-service-docs",
     areas: ["docs"],
     thumb: "covers/docs.svg",
@@ -174,23 +191,6 @@ export const projects: Project[] = [
     icon: "layers",
     details:
       "Internal work on practical design guidelines based on a company design system. No proprietary brand materials are included.",
-  },
-  {
-    id: "bestiary",
-    areas: ["software"],
-    badge: "Live demo",
-    thumb: "covers/bestiary.svg",
-    title: "Bestiary for D&D 5e",
-    category: "Personal project · 2026 · Individual",
-    role: "Sole developer.",
-    description: "A searchable reference of all 334 SRD monsters, classic stat blocks and an encounter builder.",
-    tags: ["React", "TypeScript", "Vite", "Vitest", "GitHub Actions"],
-    color: "sand",
-    icon: "dice",
-    repo: "https://github.com/tomasz-grzeskowiak/dnd-bestiary",
-    demo: "https://tomasz-grzeskowiak.github.io/dnd-bestiary/",
-    details:
-      "A React and TypeScript reference of the 334 monsters in the D&D 5th edition System Reference Document. A build script downloads them from the D&D 5e API once and normalises them into one typed, static file, so search, filters by type, size and challenge rating, and sorting run instantly in the browser. Every monster gets a stat block in the classic printed layout, and an encounter builder rates a fight against the party using the Dungeon Master’s Guide rules. Filters and encounters live in the URL, so any view can be shared as a link. 83 tests with Vitest and React Testing Library; GitHub Actions lints, tests, builds and deploys it to GitHub Pages.",
   },
 ];
 export const scenes = [
