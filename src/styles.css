@@ -1343,3 +1343,59 @@ html[data-theme="light"] .underlined svg { color: var(--accent-2); }
 .contact .actions { display: grid; grid-template-columns: repeat(2, minmax(170px, 1fr)); flex-shrink: 0; }
 .contact .actions .button { justify-content: center; }
 @media (max-width: 640px) { .contact .actions { grid-template-columns: 1fr 1fr; width: 100%; } .contact .actions .button { min-width: 0; } }
+
+/* v2.4: larger photo centred on the banner (name and role centred under it), larger skills */
+.profile-banner { height: 200px; }
+.pb-tag { right: 50%; transform: translateX(50%); white-space: nowrap; }
+.profile-photo { width: 264px; margin: -150px auto 0; }
+.profile-photo img { width: 264px; height: 264px; border-radius: 48px; border-width: 7px; transform: rotate(-2deg); }
+.profile-status { right: 2px; bottom: 14px; width: 34px; height: 34px; }
+.profile-status span { width: 18px; height: 18px; }
+.profile-name { text-align: center; font-size: 30px; margin-top: 22px; }
+.profile-roles { text-align: center; }
+@media (max-width: 640px) {
+  .profile-banner { height: 160px; }
+  .profile-photo { width: 210px; margin-top: -120px; }
+  .profile-photo img { width: 210px; height: 210px; border-radius: 40px; }
+}
+
+.profile-skills { gap: 20px; }
+.profile-skills > .eyebrow { font-size: 13px; }
+.ps-label { font-size: 13.5px; margin-bottom: 11px; }
+.ps-label svg { width: 17px; height: 17px; }
+.ps-group .chips { gap: 8px; }
+.ps-group .chips span { font-size: 15.5px; padding: 8px 15px; }
+.profile-focus li { font-size: 16.5px; }
+.hero2 { grid-template-columns: 1.18fr 1fr; gap: 32px; }
+.hero2-title { font-size: clamp(44px, 5.6vw, 80px); }
+.now-box { padding: 28px 30px 18px; }
+.now-box a { grid-template-columns: 48px 1fr 18px; gap: 16px; padding: 18px 0; }
+.nb-icon { width: 48px; height: 48px; border-radius: 14px; }
+.nb-icon svg { width: 21px; height: 21px; }
+.nb-copy small { font-size: 11.5px; }
+.nb-copy b { font-size: 18px; margin: 2px 0; }
+.nb-copy span { font-size: 14.5px; }
+@media (max-width: 900px) { .hero2 { grid-template-columns: 1fr; } }
+.pb-tag { left: 0; right: 0; transform: none; text-align: center; }
+@media (max-width: 640px) { .pb-tag { top: 14px; } }
+
+/* v2.5: idle animations that need no hover */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Idle details on the page itself */
+  .hero2-title em { animation: dot-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.95s both, dot-breathe 3.2s ease-in-out 2s infinite; }
+  .nb-icon { animation: breathe 4.5s ease-in-out infinite; }
+  .now-box li:nth-child(2) .nb-icon { animation-delay: 1.5s; }
+  .now-box li:nth-child(3) .nb-icon { animation-delay: 3s; }
+  .trait-icon { animation: float-y 5s ease-in-out infinite; }
+  .trait-grid > :nth-child(2) .trait-icon { animation-delay: -1.2s; }
+  .trait-grid > :nth-child(3) .trait-icon { animation-delay: -2.4s; }
+  .trait-grid > :nth-child(4) .trait-icon { animation-delay: -3.6s; }
+  .sh-line { background-size: 200% 100%; background-image: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent)); animation: line-flow 5s linear infinite; }
+  .hero-tag { animation: tag-glow 6s ease-in-out infinite; }
+  .cert-icon { animation: breathe 5s ease-in-out infinite; }
+}
+@keyframes dot-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+@keyframes breathe { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); } 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 12%, transparent); } }
+@keyframes line-flow { from { background-position: 0% 0; } to { background-position: 200% 0; } }
+@keyframes tag-glow { 0%, 100% { border-color: var(--border); } 50% { border-color: color-mix(in srgb, var(--accent-2) 55%, var(--border)); } }
