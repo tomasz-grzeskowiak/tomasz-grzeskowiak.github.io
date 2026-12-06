@@ -47,7 +47,7 @@ export default function ProfileCard() {
         <span className="profile-org">Siemens Gamesa · Siemens Energy · Omterra</span>
       </p>
       <div id="skills" className="profile-skills">
-        <span className="eyebrow">02 / SKILLS</span>
+        <span className="eyebrow">01 / SKILLS</span>
         {skills.map(([label, icon, items]) => {
           const Icon = iconFor(icon);
           return (

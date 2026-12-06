@@ -1,22 +1,23 @@
 import { useEffect, useState } from "react";
-import { motion } from "motion/react";
 import { ArrowUp, Mail, Menu, Moon, Sun, X } from "lucide-react";
 import { Github, Linkedin } from "./components/BrandIcons";
 import { profile, projects } from "./data";
 import Home from "./pages/Home";
 import ProjectPage from "./pages/ProjectPage";
+import About from "./pages/About";
 
+// Entries starting with "#/" are pages; the rest are sections on the home page.
 const nav = [
-  ["about", "About"],
+  ["#/about", "About me"],
   ["skills", "Skills"],
-  ["my-story", "Presentation"],
   ["experience", "Experience"],
   ["work", "Projects"],
   ["contact", "Contact"],
 ];
+const isPage = (id: string) => id.startsWith("#/");
 
 function readRoute() {
-  return location.hash === "#/story" ? "#/" : location.hash || "#/";
+  return location.hash === "#/story" ? "#/about" : location.hash || "#/";
 }
 
 export default function App() {
@@ -29,16 +30,13 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
 
-  // Hash routing (also redirects the old #/story link to the embedded presentation).
+  // Hash routing (the old #/story link now opens the About page with the presentation).
   useEffect(() => {
     const handler = () => {
-      const legacy = location.hash === "#/story";
+      if (location.hash === "#/story") history.replaceState(null, "", "#/about");
       setRoute(readRoute());
       setMenu(false);
-      if (legacy) {
-        history.replaceState(null, "", "#/");
-        requestAnimationFrame(() => document.getElementById("my-story")?.scrollIntoView());
-      } else window.scrollTo(0, 0);
+      window.scrollTo(0, 0);
     };
     if (location.hash === "#/story") handler();
     window.addEventListener("hashchange", handler);
@@ -62,18 +60,28 @@ export default function App() {
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-45% 0px -50% 0px" }
     );
-    nav.forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    nav.filter(([id]) => !isPage(id)).forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el); });
     return () => { window.removeEventListener("scroll", onScroll); io.disconnect(); };
   }, [route]);
 
   const detail = projects.find((p) => route === "#/project/" + p.id);
   const home = route === "#/";
+  const about = route === "#/about";
 
   useEffect(() => {
-    document.title = detail ? `${detail.title} — ${profile.name}` : `${profile.name} — Data, AI & Enterprise Automation`;
-  }, [detail]);
+    document.title = detail
+      ? `${detail.title} — ${profile.name}`
+      : about
+        ? `About me — ${profile.name}`
+        : `${profile.name} — Data, AI & Enterprise Automation`;
+  }, [detail, about]);
 
   const jump = (id: string) => {
+    if (isPage(id)) {
+      location.hash = id;
+      setMenu(false);
+      return;
+    }
     if (!home) {
       location.hash = "#/";
       setTimeout(() => document.getElementById(id)?.scrollIntoView(), 100);
@@ -87,19 +95,23 @@ export default function App() {
       <div className="progress-bar" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
       <header className={scrolled ? "scrolled" : ""}>
         <div className="header-inner">
-          <a className="brand" href="#/">TG<span>.</span></a>
-          <nav className={menu ? "open" : ""}>
+          <a className="brand brand-round" href="#/" aria-label="Tomasz Grześkowiak, home">
+            <span className="brand-badge">TG</span>
+          </a>
+          <nav className={"topnav" + (menu ? " open" : "")} aria-label="Main">
             {nav.map(([id, label]) => (
-              <button key={id} className={home && active === id ? "active" : ""} onClick={() => jump(id)}>
-                {home && active === id && (
-                  <motion.span layoutId="nav-pill" className="nav-pill" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
-                )}
-                <span className="nav-label">{label}</span>
+              <button key={id} className={(isPage(id) ? route === id : home && active === id) ? "active" : ""} onClick={() => jump(id)}>
+                {label}
               </button>
             ))}
           </nav>
           <div className="header-actions">
-            <button className="icon-btn" aria-label="Toggle color theme" onClick={() => setLight(!light)}>
+            <div className="header-social">
+              {profile.github && <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github /></a>}
+              {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin /></a>}
+              {profile.email && <a href={"mailto:" + profile.email} aria-label="Email"><Mail size={19} /></a>}
+            </div>
+            <button className="icon-btn theme-btn" aria-label="Toggle color theme" onClick={() => setLight(!light)}>
               {light ? <Moon size={18} /> : <Sun size={18} />}
             </button>
             <button className="icon-btn mobile-menu" aria-label="Toggle navigation" onClick={() => setMenu(!menu)}>
@@ -112,6 +124,8 @@ export default function App() {
       <main className="shell route" key={route}>
         {home ? (
           <Home jump={jump} />
+        ) : about ? (
+          <About onFinish={() => jump("work")} />
         ) : detail ? (
           <ProjectPage key={detail.id} p={detail} />
         ) : (

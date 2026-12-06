@@ -21,6 +21,7 @@ export type Project = {
   thumb?: string;
   areas?: string[];
   repo?: string;
+  demo?: string;
 };
 export const projects: Project[] = [
   {
@@ -177,16 +178,19 @@ export const projects: Project[] = [
   {
     id: "bestiary",
     areas: ["software"],
-    badge: "Live API",
+    badge: "Live demo",
     thumb: "covers/bestiary.svg",
-    title: "D&D Monster Dex",
-    category: "Personal · Group project",
-    description: "An interactive monster encyclopedia powered by the D&D 5e API.",
-    tags: ["React", "JavaScript", "REST API", "Vite"],
+    title: "Bestiary for D&D 5e",
+    category: "Personal project · 2026 · Individual",
+    role: "Sole developer.",
+    description: "A searchable reference of all 334 SRD monsters, classic stat blocks and an encounter builder.",
+    tags: ["React", "TypeScript", "Vite", "Vitest", "GitHub Actions"],
     color: "sand",
     icon: "dice",
+    repo: "https://github.com/tomasz-grzeskowiak/dnd-bestiary",
+    demo: "https://tomasz-grzeskowiak.github.io/dnd-bestiary/",
     details:
-      "A React application that retrieves monsters from the D&D 5e API, displays paginated cards with available images, and provides detail pages with statistics, special abilities and actions. React Router handles navigation; asynchronous requests include loading and error states.",
+      "A React and TypeScript reference of the 334 monsters in the D&D 5th edition System Reference Document. A build script downloads them from the D&D 5e API once and normalises them into one typed, static file, so search, filters by type, size and challenge rating, and sorting run instantly in the browser. Every monster gets a stat block in the classic printed layout, and an encounter builder rates a fight against the party using the Dungeon Master’s Guide rules. Filters and encounters live in the URL, so any view can be shared as a link. 83 tests with Vitest and React Testing Library; GitHub Actions lints, tests, builds and deploys it to GitHub Pages.",
   },
 ];
 export const scenes = [
@@ -197,7 +201,7 @@ export const scenes = [
   ["Learning by building.", "Team projects in distributed systems, from VIA Calendar to Plantify, where embedded systems, IoT, backend and machine learning meet.", "plant", "green"],
   ["From university to industry.", "2026 · A Power BI recruitment case led to my digitalization internship at Siemens Gamesa · Siemens Energy · Omterra, building enterprise self-service and automation.", "workflow", "purple"],
   ["Beyond writing code.", "Technical documentation and design guidelines that make solutions easier to use and maintain.", "book", "blue"],
-  ["Building for fun.", "Fantasy, science fiction, games and botany, and a team-built D&D bestiary that connects them with software.", "dice", "sand"],
+  ["Building for fun.", "Fantasy, science fiction, games and botany, and a D&D bestiary that connects them with software.", "dice", "sand"],
   ["Let’s build something.", "I value structured work, practical problem-solving, reliability and constructive teamwork. Explore my projects.", "heart", "purple"],
 ];
 
@@ -310,12 +314,15 @@ export const studies: Record<
     outcome: "Internal guidelines; no proprietary brand assets are reproduced.",
   },
   bestiary: {
-    challenge: "Players need a convenient way to browse and inspect monster information.",
-    solution: "A React encyclopedia with paginated results, detail views and API-backed data.",
-    contribution: "Group project: designed and built together with the team.",
-    architecture: ["React interface", "Router", "REST API"],
-    learning: "Asynchronous data fetching, navigation and handling loading and error states.",
-    outcome: "A functional team-built prototype.",
+    challenge: "At the table, players and game masters need to find a monster and read its stats in seconds.",
+    solution:
+      "A static React and TypeScript app: monster data is fetched once at build time into a typed JSON file, then searched, filtered and sorted in the browser, with a stat block page for every monster.",
+    contribution:
+      "Built on my own, from the data script and the typed data model to the UI, tests, CI and deployment. It grew out of an earlier team-built prototype that loaded every monster from the API at run time.",
+    architecture: ["D&D 5e API", "Build-time data script", "Typed static JSON", "React + TypeScript UI", "GitHub Pages"],
+    learning:
+      "Moving data work to build time removes hundreds of run-time requests, makes the app instant and keeps builds and tests independent of an external API.",
+    outcome: "Live on GitHub Pages with search, filters, stat blocks and the encounter builder, covered by 83 tests; similar monsters (k-NN) are planned next.",
   },
   analytics: {
     challenge: "Different operational audiences need different levels of reporting detail.",
@@ -401,10 +408,11 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
     ],
   },
   bestiary: {
-    note: "Captured from the running app; the detail page uses D&D 5e SRD data.",
+    note: "Captured from the live app with Playwright, using D&D 5e SRD data.",
     shots: [
-      { src: "dnd-list", caption: "Paginated monster list with artwork loaded per card from the API" },
-      { src: "dnd-detail", caption: "Monster detail page: statistics, special abilities and actions" },
+      { src: "dnd-encounter", caption: "Encounter builder: six goblins, two bugbears and an owlbear make a hard fight for four level-5 characters", wide: true },
+      { src: "dnd-list", caption: "Search and filters: dragons sorted by challenge rating, with the filters kept in the URL" },
+      { src: "dnd-detail", caption: "Stat block in the classic printed layout, with the illustration alongside" },
     ],
   },
 };
@@ -420,6 +428,31 @@ export type DeepDive = {
 };
 
 export const deepDives: Record<string, DeepDive> = {
+  bestiary: {
+    features: [
+      { icon: "globe", title: "Instant search and filters", body: "Search by name and filter by creature type, size and challenge rating, with sorting; 334 monsters filter as you type." },
+      { icon: "book", title: "Classic stat blocks", body: "Abilities, traits, actions and spellcasting laid out like the printed stat block, with the illustration alongside." },
+      { icon: "users", title: "Encounter builder", body: "Set up a party of mixed levels, add monsters from search or any stat block, and see XP and difficulty from easy to deadly." },
+      { icon: "monitor", title: "Anywhere at the table", body: "Responsive down to phone width, light and dark themes, and every view shareable as a link." },
+    ],
+    engineering: [
+      { title: "Data at build time, not run time", body: "A Node script fetches the monsters from the D&D 5e API once, normalises them into a compact typed shape and commits one static JSON file (about 80 KB gzipped). The app makes one request instead of hundreds, and builds and tests never depend on the API being online.", mine: true },
+      { title: "The URL is the state", body: "Search, filters, sort order and the whole encounter are encoded in the URL with hash routing, so any view survives a reload, works on GitHub Pages and can be sent to the rest of the group. The encounter is also remembered between visits.", mine: true },
+      { title: "Game rules as tested code", body: "XP budgets, the monster-count multiplier and party thresholds from the 2014 Dungeon Master’s Guide are pure TypeScript functions with their own unit tests, separate from the UI.", mine: true },
+      { title: "Quality gates on every push", body: "GitHub Actions runs oxlint, a Prettier check, 83 Vitest and React Testing Library tests and a type-checked build on every push and pull request, then deploys main to GitHub Pages. README screenshots and the demo GIF are generated with Playwright.", mine: true },
+    ],
+    diagram: {
+      nodes: [
+        { icon: "globe", tier: "Source", title: "D&D 5e API", parts: ["334 SRD monsters", "REST, JSON"] },
+        { icon: "code", tier: "Build · Node", title: "Data script", parts: ["Fetch once", "Normalise and type"] },
+        { icon: "database", tier: "Data", title: "Static JSON", parts: ["Committed to the repo", "~80 KB gzipped"] },
+        { icon: "monitor", tier: "App · React + TS", title: "Bestiary", parts: ["Search and filters", "Stat blocks", "Encounter builder"] },
+      ],
+      links: ["fetch", "write", "load"],
+    },
+    testing: "83 automated tests (Vitest and React Testing Library) for the data helpers, encounter rules and pages, run in CI on every push.",
+    source: "Simplified view of how the data flows, from the public API to the deployed app.",
+  },
   "ml-coursework": {
     source: "Workflow shared by the six notebooks; the full code and outputs are on GitHub.",
     features: [
