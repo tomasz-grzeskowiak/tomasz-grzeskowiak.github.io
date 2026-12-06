@@ -27,18 +27,23 @@ export const projects: Project[] = [
   {
     id: "dk-power-watch",
     areas: ["data"],
-    badge: "In progress",
+    badge: "Live dashboard",
     thumb: "covers/dkpower.svg",
     title: "Danish Power Watch",
     category: "Personal project · 2026 · Individual",
     role: "Sole developer.",
-    description: "When is Danish electricity greenest and cheapest? Open data from Energinet, updated every day.",
+    description: "When is Danish electricity cleanest and cheapest tomorrow? A daily forecast that says when to charge the car or run the dishwasher.",
     tags: ["Python", "pandas", "scikit-learn", "Jupyter", "GitHub Actions"],
     color: "blue",
     icon: "chart",
     repo: "https://github.com/tomasz-grzeskowiak/dk-power-watch",
+    demo: "https://tomasz-grzeskowiak.github.io/dk-power-watch/",
     details:
-      "A data project on open data from Energinet, the Danish transmission system operator: wind and solar production, consumption, exchange with neighbouring countries, CO2 per kWh and day-ahead prices for DK1 and DK2. A GitHub Action downloads the last 60 days every morning and commits new or corrected data, because Energinet replaces its first live figures with settlement data about a month later. Notebooks explore when power is green and cheap and how that depends on wind; next comes a model that forecasts tomorrow’s CO2 intensity per hour from Energinet’s wind and solar forecasts, and a small dashboard with the greenest hours. Work in progress.",
+      `Denmark runs largely on wind, so the same kilowatt-hour can be almost CO₂-free at one hour and several times dirtier a few hours later, and the price usually moves with it. A lot of household use is flexible (charging an electric car, the dishwasher, the washing machine), but nobody tells you when to run it. Danish Power Watch gives one plain answer every evening: the three hours in a row tomorrow that are cleanest and cheapest together, for West and East Denmark.
+
+How it works: tomorrow’s prices are already set on the power exchange, but CO₂ is only measured afterwards, so I forecast it. A GitHub Action downloads Energinet’s open data every evening, retrains a gradient boosting model on Energinet’s wind and solar forecast, tomorrow’s price and older measurements, and publishes a static dashboard. On 2026 test data the forecast has less than half the error of the best naive guess, and the hours it picks give about 90 % of the CO₂ saving that perfect knowledge of the next day would.
+
+The project also includes an analysis of 2019–2025: West Denmark’s power got about three quarters cleaner in four years.`,
   },
   {
     id: "bestiary",
@@ -330,15 +335,15 @@ export const studies: Record<
     outcome: "Internal guidelines; no proprietary brand assets are reproduced.",
   },
   "dk-power-watch": {
-    challenge: "Danish electricity is sometimes almost CO2-free and sometimes not, and the price follows the wind. When is the best time to use power, and can it be predicted a day ahead?",
+    challenge: "In West Denmark one day can run from 170 g of CO₂ per kWh at night to 45 g in the evening, and the price often swings just as much. Households can move flexible use such as an electric car or a dishwasher, but they need to know when. Which hours tomorrow are cleanest and cheapest, and can that be predicted honestly from what is known the evening before?",
     solution:
-      "A Python pipeline that pulls open data from Energinet (production, exchange, CO2 per kWh and day-ahead prices for DK1 and DK2) into versioned CSV files, notebooks that analyse it, and next a forecasting model and a small dashboard.",
+      "Two numbers, one answer. Tomorrow’s day-ahead price is known from the power exchange; CO₂ is not, so a model forecasts it every evening after Energinet publishes its wind and solar forecast at 18:00. The dashboard ranks every hour on both, names the best three hours in a row and the worst ones, and explains in plain words why wind makes power cheap and clean at once and how good the forecast has been so far.",
     contribution:
-      "Built on my own: the API client with retries, the data store, one hourly price series across Energinet’s 2025 change to 15-minute prices, the daily GitHub Action, tests and the analysis.",
-    architecture: ["Energi Data Service API", "Daily GitHub Action", "Monthly CSV files", "Notebooks + model", "Dashboard"],
+      "Built on my own: the API client with retries, the data store, one hourly price series across Energinet’s 2025 switch to 15-minute prices, the analysis, the model and its evaluation, the daily GitHub Action, the dashboard and 19 offline tests.",
+    architecture: ["Energi Data Service API", "Daily GitHub Action", "Monthly CSV files", "Model retrained daily", "Dashboard on GitHub Pages"],
     learning:
-      "Open data changes after the fact: Energinet replaces its first live figures with settlement data about a month later, so every daily run re-downloads the last 60 days instead of only the newest day.",
-    outcome: "Data collection runs every morning and the exploration has started; the next-day CO2 forecast and the dashboard are next.",
+      "With data that changes this fast, recent history beats more history: training on the last two years gave a better model than all years. And an honest score needs a split by time and features that only use what was known the evening before, checked by a test.",
+    outcome: "Live dashboard updated every evening. On 2026 test data the model’s error is 15.5 g/kWh in DK1 against 35.3 for the best naive forecast (−56 %), and its chosen hours give 90 % of the possible CO₂ saving.",
   },
   bestiary: {
     challenge: "At the table, players and game masters need to find a monster and read its stats in seconds.",
@@ -410,6 +415,24 @@ export const workStyle = ["Systematic", "Organised", "Pragmatic", "Knowledge sha
 // ── Screenshots on project pages (files live in /public/shots) ──
 export type Shot = { src: string; caption: string; wide?: boolean; video?: boolean; tall?: boolean; chart?: boolean };
 export const galleries: Record<string, { note: string; shots: Shot[]; title?: string; eyebrow?: string }> = {
+  "dk-power-watch": {
+    eyebrow: "DASHBOARD AND FINDINGS",
+    title: "What it shows",
+    note: "Screens from the live dashboard (forecast of 6 December 2026 for the next day), then charts from the notebooks. Click any image to open it full size.",
+    shots: [
+      { src: "dk-dashboard", caption: "The answer first: tomorrow’s best three hours, how much cleaner and cheaper they are than the day’s average, and the worst time to avoid", wide: true },
+      { src: "dk-day", caption: "Hour by hour: CO₂, price and both combined, from green (best hour of the day) to red (worst); switch between yesterday, today and tomorrow" },
+      { src: "dk-day-dark", caption: "The same view in dark mode, with separate cards that explain each number in plain words" },
+      { src: "dk-history", caption: "The last 30 days as a heat map: one row per day, one square per hour; click a day to see it hour by hour" },
+      { src: "dk-co2-hour", caption: "The pattern behind it, 2019–2025: from spring to autumn midday is greenest, in winter the night", chart: true },
+      { src: "dk-why", caption: "Why CO₂ and price go together: calm hours in West Denmark cost about 100 EUR/MWh at 148 g/kWh, very windy hours 36 EUR/MWh at 25 g/kWh", wide: true },
+      { src: "dk-wind", caption: "Price and CO₂ against the wind share: the more wind, the cheaper and cleaner", chart: true },
+      { src: "dk-co2-monthly", caption: "CO₂ per kWh by month: West Denmark fell from 199 g in 2021 to 51 g in 2025", chart: true },
+      { src: "dk-accuracy", caption: "How good the forecast is, told on the page itself: about 90 % of the possible CO₂ saving, plus a live record that fills up day by day", wide: true },
+      { src: "dk-model-mae", caption: "Forecast error on 2026 test data: 15.5 g/kWh in West Denmark against 35.3 for “same hour two days earlier”", chart: true },
+      { src: "dk-model-week", caption: "Forecast against measured CO₂ in a typical test week", chart: true },
+    ],
+  },
   "ml-coursework": {
     eyebrow: "FROM THE NOTEBOOKS",
     title: "Results",
@@ -455,6 +478,31 @@ export type DeepDive = {
 };
 
 export const deepDives: Record<string, DeepDive> = {
+  "dk-power-watch": {
+    features: [
+      { icon: "chart", title: "One answer at the top", body: "“Best time to use electricity: 21:00–24:00”: the three hours in a row that are cleanest and cheapest together, how much they save against the day’s average, and the worst time to avoid." },
+      { icon: "calendar", title: "Hour by hour and 30 days back", body: "Yesterday, today and tomorrow hour by hour for CO₂, price or both, and a heat map of the last 30 days, for West or East Denmark." },
+      { icon: "book", title: "Written for everyone", body: "No jargon: every number has a short note on what it means, why CO₂ and price go together, and why there is no forecast for the day after tomorrow yet." },
+      { icon: "lock", title: "Honest about its accuracy", body: "Every published forecast is stored and never changed, then compared with what was measured; the page shows the result in plain numbers." },
+    ],
+    engineering: [
+      { title: "Split by time, never at random", body: "Validation on 2025, test on 2026, and a back-test that retrains every week using only what was known the evening before. A test checks that changing anything measured after 18:00 changes no feature.", mine: true },
+      { title: "Beat the naive baselines", body: "Gradient boosting retrained weekly: 15.5 g/kWh mean error in DK1 and 10.8 in DK2, against 35.3 and 19.7 for “same hour two days earlier”. Two years of training data beat all years, because the power system changes so fast.", mine: true },
+      { title: "Open data that changes after the fact", body: "Energinet replaces its first live figures with settlement data about a month later, so every daily run re-downloads the last 60 days, and the price series is joined across the 2025 switch to 15-minute prices.", mine: true },
+      { title: "Automated end to end", body: "One GitHub Action at 18:17 UTC downloads the data, retrains, forecasts and deploys the static dashboard to GitHub Pages; another runs the 19 offline tests on every push.", mine: true },
+    ],
+    diagram: {
+      nodes: [
+        { icon: "globe", tier: "Source", title: "Energinet API", parts: ["Production and CO₂", "Forecasts and prices"] },
+        { icon: "database", tier: "Data", title: "Monthly CSV files", parts: ["Last 60 days refreshed", "Every evening"] },
+        { icon: "cpu", tier: "Model · scikit-learn", title: "CO₂ forecast", parts: ["Retrained daily", "Every hour of tomorrow"] },
+        { icon: "monitor", tier: "Dashboard · Pages", title: "Best hours", parts: ["Tomorrow and 30 days", "Live record"] },
+      ],
+      links: ["download", "train", "publish"],
+    },
+    testing: "19 offline tests for the data store, the price series, the features (no data from after 18:00 the day before) and the forecast, run in CI on every push.",
+    source: "Simplified view of the daily pipeline, from Energinet’s open data to the dashboard.",
+  },
   bestiary: {
     features: [
       { icon: "globe", title: "Instant search and filters", body: "Search by name and filter by creature type, size and challenge rating, with sorting; 334 monsters filter as you type." },
