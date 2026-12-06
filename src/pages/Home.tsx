@@ -27,8 +27,8 @@ function CopyEmail({ email }: { email: string }) {
 }
 
 const byId = (id: string) => projects.find((p) => p.id === id)!;
-// Top: own projects (dk-power-watch goes first once it is ready). Then study, then work.
-const featured = ["plantify", "bestiary"].map(byId);
+// Top: own projects, then work, then university projects (oldest last).
+const featured = ["dk-power-watch", "bestiary", "plantify"].map(byId);
 const study = ["ml-coursework", "viacalendar", "sep2", "sep1"].map(byId);
 const work = ["self-service", "analytics"].map(byId);
 const more = ["self-service-docs", "eq-docs", "design"].map(byId);
@@ -123,7 +123,7 @@ export default function Home({ jump }: { jump: (id: string) => void }) {
         <SectionHead
           eyebrow="03 / PROJECTS"
           title={<>Things I’ve <Underline>built</Underline>.</>}
-          note="My own projects first, then university systems and work from industry."
+          note="My own projects first, then work from industry and university systems."
         />
         <Reveal className="filters" >
           <div role="toolbar" aria-label="Highlight projects by area" className="filter-bar">
@@ -140,17 +140,6 @@ export default function Home({ jump }: { jump: (id: string) => void }) {
           {featured.map((p, i) => (
             <Reveal key={p.id} delay={i * 0.06}>
               <ProjectCard p={p} variant={i === 0 || featured.length === 2 ? "large" : "row"} dim={!matches(p)} />
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal>
-          <h3 className="group-title">Study projects <span>2024 — 2026</span></h3>
-        </Reveal>
-        <div className="study-grid">
-          {study.map((p, i) => (
-            <Reveal key={p.id} delay={(i % 2) * 0.06}>
-              <ProjectCard p={p} variant="row" dim={!matches(p)} />
             </Reveal>
           ))}
         </div>
@@ -178,6 +167,18 @@ export default function Home({ jump }: { jump: (id: string) => void }) {
             </a>
           ))}
         </Reveal>
+
+        <Reveal>
+          <h3 className="group-title">Study projects <span>2024 — 2026</span></h3>
+        </Reveal>
+        <div className="study-grid">
+          {study.map((p, i) => (
+            <Reveal key={p.id} delay={(i % 2) * 0.06}>
+              <ProjectCard p={p} variant="row" dim={!matches(p)} />
+            </Reveal>
+          ))}
+        </div>
+
       </section>
 
       <Reveal>
