@@ -7,7 +7,7 @@ export default function Orbit({ className = "" }: { className?: string }) {
         <circle cx="100" cy="100" r="80" fill="none" stroke="var(--accent)" strokeWidth="3.5" strokeLinecap="round" strokeDasharray="110 393" />
       </g>
       <g className="orbit-b">
-        <circle cx="100" cy="100" r="80" fill="none" stroke="#8fd694" strokeWidth="3.5" strokeLinecap="round" strokeDasharray="34 469" strokeDashoffset="-230" />
+        <circle cx="100" cy="100" r="80" fill="none" style={{ stroke: "var(--accent-2)" }} strokeWidth="3.5" strokeLinecap="round" strokeDasharray="34 469" strokeDashoffset="-230" />
       </g>
     </svg>
   );
