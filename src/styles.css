@@ -1311,3 +1311,35 @@ html[data-theme="light"] .underlined svg { color: var(--accent-2); }
 @keyframes ping-teal { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 9px transparent; } }
 @keyframes ring-out { 0% { transform: scale(0.85); opacity: 0.8; } 100% { transform: scale(1.35); opacity: 0; } }
 @keyframes drift-bg { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+
+/* v2.3: hero columns share top and bottom edges, larger photo, readable skills, larger contact buttons */
+.hero2 { align-items: stretch; }
+.hero2-left { padding-top: 0; }
+.hero2-right { display: flex; }
+.hero2-right > .profile-card { flex: 1; display: flex; flex-direction: column; }
+.hero2-right .profile-focus { margin-top: auto; }
+.hero2-left .now-box { flex: 1; display: flex; flex-direction: column; }
+.hero2-left .now-box ul { flex: 1; display: flex; flex-direction: column; justify-content: space-around; }
+
+.profile-banner { height: 170px; }
+.profile-photo { width: 208px; margin-top: -104px; }
+.profile-photo img { width: 208px; height: 208px; border-radius: 40px; border-width: 6px; }
+.profile-status { right: -4px; bottom: 10px; width: 30px; height: 30px; }
+.profile-status span { width: 16px; height: 16px; }
+@media (max-width: 640px) { .profile-photo { width: 168px; margin-top: -84px; } .profile-photo img { width: 168px; height: 168px; border-radius: 34px; } }
+
+.profile-skills { gap: 18px; }
+.ps-label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--text); margin-bottom: 10px; }
+.ps-label svg { width: 15px; height: 15px; }
+.ps-group .chips { gap: 7px; }
+.ps-group .chips span { font-size: 14px; font-weight: 500; padding: 6px 13px; color: var(--text); background: color-mix(in srgb, var(--accent) 7%, var(--card)); border-color: color-mix(in srgb, var(--accent) 22%, var(--border)); }
+.ps-group .chips span:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.profile-skills > .eyebrow { font-size: 12px; }
+
+.contact .actions { gap: 12px; max-width: 520px; }
+.contact .button { font-size: 16.5px; padding: 17px 28px; gap: 10px; }
+.contact .button svg { width: 19px; height: 19px; }
+@media (max-width: 640px) { .contact .button { font-size: 15px; padding: 14px 22px; } }
+.contact .actions { display: grid; grid-template-columns: repeat(2, minmax(170px, 1fr)); flex-shrink: 0; }
+.contact .actions .button { justify-content: center; }
+@media (max-width: 640px) { .contact .actions { grid-template-columns: 1fr 1fr; width: 100%; } .contact .actions .button { min-width: 0; } }
