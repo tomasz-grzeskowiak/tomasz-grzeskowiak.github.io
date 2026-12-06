@@ -27,9 +27,11 @@ function CopyEmail({ email }: { email: string }) {
 }
 
 const byId = (id: string) => projects.find((p) => p.id === id)!;
-const featured = ["self-service", "analytics", "plantify"].map(byId);
-const study = ["ml-coursework", "viacalendar", "sep1", "sep2"].map(byId);
-const more = ["self-service-docs", "eq-docs", "design", "bestiary"].map(byId);
+// Top: own projects (dk-power-watch goes first once it is ready). Then study, then work.
+const featured = ["plantify", "bestiary"].map(byId);
+const study = ["ml-coursework", "viacalendar", "sep2", "sep1"].map(byId);
+const work = ["self-service", "analytics"].map(byId);
+const more = ["self-service-docs", "eq-docs", "design"].map(byId);
 
 const FILTERS: [string, string][] = [
   ["all", "All"],
@@ -121,7 +123,7 @@ export default function Home({ jump }: { jump: (id: string) => void }) {
         <SectionHead
           eyebrow="03 / PROJECTS"
           title={<>Things I’ve <Underline>built</Underline>.</>}
-          note="Enterprise tools, data and AI, and university systems."
+          note="My own projects first, then university systems and work from industry."
         />
         <Reveal className="filters" >
           <div role="toolbar" aria-label="Highlight projects by area" className="filter-bar">
@@ -134,10 +136,10 @@ export default function Home({ jump }: { jump: (id: string) => void }) {
           </div>
         </Reveal>
 
-        <div className="feature-bento">
+        <div className={"feature-bento" + (featured.length === 2 ? " pair" : "")}>
           {featured.map((p, i) => (
             <Reveal key={p.id} delay={i * 0.06}>
-              <ProjectCard p={p} variant={i === 0 ? "large" : "row"} dim={!matches(p)} />
+              <ProjectCard p={p} variant={i === 0 || featured.length === 2 ? "large" : "row"} dim={!matches(p)} />
             </Reveal>
           ))}
         </div>
@@ -154,9 +156,16 @@ export default function Home({ jump }: { jump: (id: string) => void }) {
         </div>
 
         <Reveal>
-          <h3 className="group-title">More work <span>Documentation, design and personal</span></h3>
+          <h3 className="group-title">From work <span>Enterprise tools, data, documentation and design</span></h3>
         </Reveal>
-        <Reveal className="card docs-row four">
+        <div className="study-grid">
+          {work.map((p, i) => (
+            <Reveal key={p.id} delay={(i % 2) * 0.06}>
+              <ProjectCard p={p} variant="row" dim={!matches(p)} />
+            </Reveal>
+          ))}
+        </div>
+        <Reveal className="card docs-row more-docs">
           {more.map((p) => (
             <a key={p.id} href={"#/project/" + p.id} className={"doc-item" + (matches(p) ? "" : " dim")}>
               {p.thumb && <img src={`./${p.thumb}`} alt="" loading="lazy" />}

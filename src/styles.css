@@ -1089,3 +1089,8 @@ header .icon-btn { border-color: #2a2a30; color: #f5f5f7; width: 36px; height: 3
   nav.topnav { top: 68px; }
 }
 .brand .brand-badge { color: #0e0e10; }
+
+/* v1.14 project order: two featured cards side by side, gap before work docs */
+.feature-bento.pair { grid-template-columns: 1fr 1fr; }
+.feature-bento.pair > :first-child { grid-row: auto; }
+.docs-row.more-docs { margin-top: 16px; }
