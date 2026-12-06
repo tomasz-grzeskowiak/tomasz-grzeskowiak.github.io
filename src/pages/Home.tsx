@@ -1,13 +1,20 @@
-import { ArrowRight, ArrowUpRight, Download, Mail, MapPin, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Briefcase, Download, GraduationCap, Hammer, Mail, MapPin, Play } from "lucide-react";
 import { Github, Linkedin } from "../components/BrandIcons";
 import { profile, projects, stats, traits } from "../data";
 import Reveal from "../components/Reveal";
 import Underline from "../components/Underline";
 import ProfileCard from "../components/ProfileCard";
 import SectionHead from "../components/SectionHead";
+import CountUp from "../components/CountUp";
 import { iconFor } from "../components/icons";
 
 const covers = ["dkpower", "bestiary", "plantify"];
+// What I am doing right now: fills the hero next to the profile card.
+const now = [
+  { icon: Briefcase, label: "Working", title: "Digitalization Developer", text: "Siemens Gamesa · Siemens Energy · Omterra", href: "#/experience" },
+  { icon: Hammer, label: "Building", title: "Danish Power Watch", text: "When Danish electricity is greenest and cheapest", href: "#/project/dk-power-watch" },
+  { icon: GraduationCap, label: "Studying", title: "BEng Software Engineering", text: "VIA University College · ML and AI Engineering", href: "#/experience" },
+];
 const timeline = [
   ["2026", "Digitalization Developer", "Siemens Gamesa"],
   ["2024", "Software Engineering", "VIA University College"],
@@ -64,6 +71,24 @@ export default function Home({ jump }: { jump: (id: string) => void }) {
               software engineering, machine learning and enterprise automation.
             </p>
           </Reveal>
+          <Reveal delay={0.25} className="card now-box">
+            <span className="eyebrow about-label"><span className="status-dot" /> RIGHT NOW</span>
+            <ul>
+              {now.map(({ icon: Icon, label, title, text, href }, i) => (
+                <li key={label} style={{ ["--i" as string]: i }}>
+                  <a href={href}>
+                    <span className="nb-icon"><Icon size={18} /></span>
+                    <span className="nb-copy">
+                      <small>{label}</small>
+                      <b>{title}</b>
+                      <span>{text}</span>
+                    </span>
+                    <ArrowRight size={16} className="nb-arrow" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
         <Reveal delay={0.1} className="hero2-right">
           <ProfileCard />
@@ -91,7 +116,7 @@ export default function Home({ jump }: { jump: (id: string) => void }) {
         <Reveal delay={0.1} className="stat-strip home-stats">
           {stats.map((st) => (
             <div key={st.value}>
-              <strong>{st.value}</strong>
+              <strong><CountUp value={st.value} /></strong>
               <span>{st.label}</span>
             </div>
           ))}
