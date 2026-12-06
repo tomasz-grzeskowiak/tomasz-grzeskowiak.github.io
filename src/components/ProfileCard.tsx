@@ -5,7 +5,7 @@ import { iconFor } from "./icons";
 
 const focus = ["Data and data analytics", "AI and machine learning", "Enterprise automation"];
 
-// Profile card: round photo with rotating arcs, name, roles, technologies and focus areas.
+// Profile card: a phthalo banner with the photo overlapping it, name, roles, technologies and focus areas.
 export default function ProfileCard() {
   const ref = useRef<HTMLDivElement>(null);
   const still = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -30,13 +30,10 @@ export default function ProfileCard() {
 
   return (
     <div className="profile-card card" ref={ref} onMouseMove={move} onMouseLeave={leave}>
-      <div className="profile-glow" aria-hidden="true" />
+      <div className="profile-banner" aria-hidden="true">
+        <span className="pb-tag">DATA · AI · AUTOMATION</span>
+      </div>
       <div className="profile-photo">
-        <svg viewBox="0 0 200 200" aria-hidden="true">
-          <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" strokeOpacity=".35" strokeWidth="1.2" strokeDasharray="2 6" strokeLinecap="round" />
-          <g className="orbit-a"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--accent)" strokeWidth="3.5" strokeLinecap="round" strokeDasharray="130 423" /></g>
-          <g className="orbit-b"><circle cx="100" cy="100" r="88" fill="none" style={{ stroke: "var(--accent-2)" }} strokeWidth="3.5" strokeLinecap="round" strokeDasharray="40 513" strokeDashoffset="-260" /></g>
-        </svg>
         <img src="./portrait.webp" alt="Tomasz Grześkowiak" />
         <span className="profile-status" title="Open to opportunities"><span /></span>
       </div>

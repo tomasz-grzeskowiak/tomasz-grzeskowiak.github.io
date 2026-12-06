@@ -103,8 +103,8 @@ export default function Experience() {
             <Reveal delay={0.12} className="card edu-card">
               <span className="eyebrow about-label">LANGUAGES</span>
               <ul className="lang-list">
-                {languages.map(([l, lvl]) => (
-                  <li key={l}>
+                {languages.map(([l, lvl], i) => (
+                  <li key={l} style={{ ["--i" as string]: i }}>
                     <Languages size={16} />
                     <strong>{l}</strong>
                     <span>{lvl}</span>
