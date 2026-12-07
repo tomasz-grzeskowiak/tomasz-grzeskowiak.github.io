@@ -26,8 +26,7 @@ export default function About({ onFinish }: { onFinish: () => void }) {
           </p>
           <p>
             In 2024 I moved to Denmark to study software engineering at VIA University College, specialising in Machine Learning and AI
-            Engineering. Today I build internal tools and automation as a digitalization developer at Siemens Gamesa · Siemens Energy ·
-            Omterra. I care about building things that work well for the people who use them.
+            Engineering. Today I build internal tools and automation as a digitalization developer at Omterra. I care about building things that work well for the people who use them.
           </p>
           <div className="actions">
             {profile.cv && (

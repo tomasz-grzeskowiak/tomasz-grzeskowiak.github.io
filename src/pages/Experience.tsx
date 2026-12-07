@@ -15,7 +15,7 @@ export default function Experience() {
           <span className="eyebrow">EXPERIENCE · CV</span>
           <h1>Looking for someone who can <Underline>build and run</Underline> it?</h1>
           <p className="lead">
-            Three years of 24/7 enterprise IT, enterprise automation at Siemens Gamesa, and a software engineering degree in
+            Three years of 24/7 enterprise IT, enterprise automation at Omterra, and a software engineering degree in
             Machine Learning and AI. Everything is in my CV, two pages.
           </p>
           <div className="actions">

@@ -1,12 +1,12 @@
 # Tomasz Grześkowiak · portfolio
 
-My personal portfolio: data, AI and enterprise automation. Three years as a SQL Server database administrator at Atos, now a Digitalization Developer at Siemens Gamesa · Siemens Energy · Omterra and a Software Engineering student at VIA University College, specialising in Machine Learning and AI Engineering.
+My personal portfolio. Software Engineer, specialising in Machine Learning and AI Engineering (BEng Software Engineering, VIA University College). Digitalization Developer at Omterra, with three years of enterprise IT behind me as a SQL Server database administrator at Atos.
 
 **Website: [tomasz-grzeskowiak.github.io](https://tomasz-grzeskowiak.github.io/)**
 
 [![Deploy to GitHub Pages](https://github.com/tomasz-grzeskowiak/tomasz-grzeskowiak.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/tomasz-grzeskowiak/tomasz-grzeskowiak.github.io/actions/workflows/deploy.yml)
 
-![The home page: who I am, what I do right now and my skills](docs/screenshots/home.webp)
+![The home page: name, role, links and what I do](docs/screenshots/home.webp)
 
 ## What is on the site
 
@@ -14,7 +14,7 @@ The site has four pages, each made for one question a recruiter or a team lead m
 
 | Page | Answers | What is there |
 |---|---|---|
-| [Home](https://tomasz-grzeskowiak.github.io/) | Who is this? | A short introduction, what I am doing right now, my skills, how I work in a team, and the way to the other pages |
+| [Home](https://tomasz-grzeskowiak.github.io/) | Who is this? | Name, role and a short introduction, four areas of work, one case study, and the way to the other pages |
 | [Projects](https://tomasz-grzeskowiak.github.io/#/projects) | What has he built? | My own projects first, then work from industry and university systems, with a filter by area |
 | [Experience](https://tomasz-grzeskowiak.github.io/#/experience) | Can he do the job? | The CV as a PDF at the top, then work history, education, certificates and languages |
 | [About me](https://tomasz-grzeskowiak.github.io/#/about) | Who is he as a person? | A short presentation in nine chapters, from biotechnology and physiotherapy to software |
@@ -34,14 +34,15 @@ Every project has its own page with the problem, the solution, my part, a system
 
 <p>
   <img src="docs/screenshots/project.webp" width="49%" alt="A project page: DK Offshore Watch">
-  <img src="docs/screenshots/project-diagram.webp" width="49%" alt="A system diagram on a project page">
+  <img src="docs/screenshots/project-diagram.webp" width="49%" alt="A system diagram on a project page: Plantify">
 </p>
 
 ## Design
 
-- **Light by default, dark on request.** A phthalo-green accent on a calm light background; the theme toggle is remembered between visits.
+- **Editorial.** A large serif name (Newsreader) over plain text (Inter), lots of white space, numbered areas and one dark case-study band, like a printed magazine page.
+- **Warm palette.** White ground, navy ink, a brass accent and sand details. Light by default; the dark theme is the same palette at night, and the toggle is remembered between visits.
 - **Works on a phone.** Every page adapts to phone width; galleries and grids fall back to one column.
-- **Gentle motion only.** Reveal-on-scroll, count-up numbers and small idle animations, all switched off when the system asks for reduced motion.
+- **Gentle motion only.** The name slides in line by line, sections reveal on scroll, the case-study screenshot straightens on hover; all switched off when the system asks for reduced motion.
 - **Content first.** Plain language, real numbers and screenshots from the live projects instead of stock images.
 
 <p>
@@ -52,7 +53,7 @@ Every project has its own page with the problem, the solution, my part, a system
 
 ## How it is built
 
-React 19 · TypeScript · Vite · Tailwind CSS 4 · Motion · Lucide icons · Inter and JetBrains Mono fonts.
+React 19 · TypeScript · Vite · Tailwind CSS 4 · Motion · Lucide icons · Newsreader, Inter and JetBrains Mono fonts.
 
 - **One data file.** All content lives in [`src/data.ts`](src/data.ts): profile, experience, skills, projects, case studies, galleries and deep dives. Adding a project means adding data, not markup.
 - **Hash routing.** `#/`, `#/projects`, `#/experience`, `#/about` and `#/project/<id>`, so every page works on GitHub Pages without a server and can be linked directly.
@@ -91,7 +92,7 @@ cv/                 source of the CV (HTML) and the script that prints it to PDF
 docs/screenshots/   screenshots for this README
 ```
 
-To update the CV, edit `cv/cv.html`, then run `node cv/build.mjs` (needs `npm i -D playwright` and `npx playwright install chromium`), or open it in Chrome and print to PDF (A4, no margins, background graphics on).
+To update the CV, edit `cv/cv.html`, then run `node cv/build.mjs` (Playwright is a dev dependency; run `npx playwright install chromium` once), or open it in Chrome and print to PDF (A4, no margins, background graphics on).
 
 ## Content rules
 

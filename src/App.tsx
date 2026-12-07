@@ -73,7 +73,7 @@ export default function App() {
       ? `${detail.title} — ${profile.name}`
       : titles[route]
         ? `${titles[route]} — ${profile.name}`
-        : `${profile.name} — Data, AI & Enterprise Automation`;
+        : `${profile.name} — Software Engineer, Data & AI`;
   }, [detail, route]);
 
   const jump = (id: string) => {
@@ -92,9 +92,7 @@ export default function App() {
       <div className="progress-bar" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
       <header className={scrolled ? "scrolled" : ""}>
         <div className="header-inner">
-          <a className="brand brand-round" href="#/" aria-label="Tomasz Grześkowiak, home">
-            <span className="brand-badge">TG</span>
-          </a>
+          <a className="brand ed-brand" href="#/" aria-label="Tomasz Grześkowiak, home">Tomasz Grześkowiak</a>
           <nav className={"topnav" + (menu ? " open" : "")} aria-label="Main">
             {nav.map(([id, label]) => (
               <button key={id} className={section === id ? "active" : ""} onClick={() => jump(id)}>
@@ -123,7 +121,7 @@ export default function App() {
 
       <main className="shell route" key={route}>
         {home ? (
-          <Home jump={jump} />
+          <Home />
         ) : route === "#/projects" ? (
           <Projects />
         ) : route === "#/experience" ? (
@@ -157,8 +155,8 @@ export default function App() {
       <footer className="shell site-footer">
         <div className="footer-top">
           <div>
-            <a className="brand" href="#/">TG<span>.</span></a>
-            <p>Data, AI and enterprise automation. Based in Horsens, Denmark.</p>
+            <a className="brand ed-brand" href="#/">Tomasz Grześkowiak</a>
+            <p>Software engineering, data and AI. Based in Horsens, Denmark.</p>
           </div>
           <nav className="footer-nav" aria-label="Footer">
             {nav.map(([id, label]) => (

@@ -240,7 +240,7 @@ export const scenes = [
   ["Enterprise IT.", "2019–2022 · SQL Server Database Administrator at Atos: around 500 instances, databases over 12 TB and 24/7 on-call.", "database", "blue"],
   ["A new chapter in Denmark.", "2024–2028 (expected) · BEng Software Engineering at VIA University College, specialising in Machine Learning and AI Engineering.", "graduation", "sand"],
   ["Learning by building.", "Team projects in distributed systems, from VIA Calendar to Plantify, where embedded systems, IoT, backend and machine learning meet.", "plant", "green"],
-  ["From university to industry.", "2026 · A Power BI recruitment case led to my digitalization internship at Siemens Gamesa · Siemens Energy · Omterra, building enterprise self-service and automation.", "workflow", "purple"],
+  ["From university to industry.", "2026 · A Power BI recruitment case led to my digitalization internship at Omterra, building enterprise self-service and automation.", "workflow", "purple"],
   ["Beyond writing code.", "Technical documentation and design guidelines that make solutions easier to use and maintain.", "book", "blue"],
   ["Building for fun.", "Fantasy, science fiction, games and botany, and a D&D bestiary that connects them with software.", "dice", "sand"],
   ["Let’s build something.", "I value structured work, practical problem-solving, reliability and constructive teamwork. Explore my projects.", "heart", "purple"],
@@ -411,7 +411,7 @@ export const experience = [
   {
     period: "2026",
     title: "Digitalization Developer",
-    org: "Siemens Gamesa · Siemens Energy · Omterra · Enterprise automation",
+    org: "Omterra · Enterprise automation",
     icon: "workflow",
     current: true,
   },
@@ -835,7 +835,7 @@ export const deepDives: Record<string, DeepDive> = {
 // ── Current internship highlight on the homepage ──
 export const internship = {
   title: "Digitalization Developer",
-  org: "Siemens Gamesa · Siemens Energy · Omterra",
+  org: "Omterra",
   meta: "Internship · 2026",
   summary:
     "I build internal tools and automation on the Power Platform, with a strong focus on access, governance and documentation.",

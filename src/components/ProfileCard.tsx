@@ -41,7 +41,7 @@ export default function ProfileCard() {
       <p className="profile-roles">
         <b>Digitalization Developer</b>
         <br />
-        <span className="profile-org">Siemens Gamesa · Siemens Energy · Omterra</span>
+        <span className="profile-org">Omterra</span>
       </p>
       <div id="skills" className="profile-skills">
         <span className="eyebrow">SKILLS</span>
