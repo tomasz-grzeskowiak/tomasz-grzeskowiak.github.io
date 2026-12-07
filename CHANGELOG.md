@@ -113,3 +113,12 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 ## v1.12.0 — Bestiary for D&D 5e
 - D&D Monster Dex replaced by Bestiary for D&D 5e, my own rewrite: new description, case study and screenshots from the live app.
 - Project pages can link to a live demo next to the GitHub repository (demo in src/data.ts).
+
+## v2.0 to v2.4 — four pages and two data projects (December 2026)
+- Four hash-routed pages: Home, Projects, Experience (CV at the top) and About me, plus one page per project.
+- Light phthalo-green theme by default, dark theme on request; larger, centred photo on a phthalo banner; a "Right now" box; gentle animations that respect reduced motion.
+- Projects ordered: my own projects first, then work, then study projects; study projects use project names only.
+- Danish Power Watch: live dashboard screens, why and how in plain words, forecast error chart.
+- DK Offshore Watch: new project page with cover, website screens, pipeline and case study; the two Watch projects lead the Projects page.
+- Galleries fall back to one column on phones; project overviews can have several paragraphs.
+- README rewritten with screenshots of the site.
