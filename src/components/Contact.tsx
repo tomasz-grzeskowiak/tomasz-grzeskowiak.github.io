@@ -38,7 +38,10 @@ export default function Contact() {
             <a className="button primary dark" href={"mailto:" + profile.email}><Mail size={16} /> Email</a>
           )}
           {profile.cv && (
-            <a className="button" href={profile.cv} download="Tomasz_Grzeskowiak_CV.pdf"><Download size={15} /> CV</a>
+            <a className="button" href={profile.cv} download="Tomasz_Grzeskowiak_CV.pdf"><Download size={15} /> CV (PDF)</a>
+          )}
+          {profile.cvDocx && (
+            <a className="button" href={profile.cvDocx} download="Tomasz_Grzeskowiak_CV.docx"><Download size={15} /> CV (Word)</a>
           )}
           {profile.linkedin && (
             <a className="button" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={15} /></a>
