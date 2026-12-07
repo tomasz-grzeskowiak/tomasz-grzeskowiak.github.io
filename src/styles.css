@@ -1027,6 +1027,7 @@ html[data-theme="light"] .live, html[data-theme="light"] .status-dot { backgroun
 /* v1.10: study projects as a 2×2 grid of row cards; repo button on project pages */
 .study-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .study-grid > * { min-width: 0; height: 100%; }
+.study-grid.own-more { margin-top: 16px; }
 .repo-links { display: flex; flex-wrap: wrap; gap: 10px; }
 .repo-link { margin-top: 18px; display: inline-flex; align-items: center; gap: 8px; }
 .repo-link svg { width: 16px; height: 16px; }
