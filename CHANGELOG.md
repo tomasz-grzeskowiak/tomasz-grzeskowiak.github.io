@@ -122,3 +122,12 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 - DK Offshore Watch: new project page with cover, website screens, pipeline and case study; the two Watch projects lead the Projects page.
 - Galleries fall back to one column on phones; project overviews can have several paragraphs.
 - README rewritten with screenshots of the site.
+
+## v3.0 — editorial redesign (December 2026)
+- New look: white ground, navy ink, brass accent and sand details; headings in Newsreader (serif), text in Inter. The phthalo green theme is gone; the dark theme is the same palette at night.
+- Light header with the name in serif instead of the dark bar and TG monogram.
+- Home rebuilt: large name, role ("Software Engineer, specialising in Machine Learning & AI Engineering"), degree line, short intro and plain links (GitHub — LinkedIn — Download CV — Email) next to a softened portrait; four numbered areas (Data engineering, Automation, Machine learning, Dashboards); a full-width dark case-study band for Danish Power Watch; then the three Explore tiles.
+- The profile card, "Right now" box and "How I work" section left the home page.
+- Project colour fields, contact card, profile banner and the My story stage moved to the new palette.
+- Employer is now Omterra everywhere: site, page meta, README and the CV (PDF and thumbnail rebuilt).
+- Playwright is a dev dependency for `node cv/build.mjs`; README screenshots retaken.

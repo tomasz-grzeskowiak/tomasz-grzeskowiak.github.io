@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Maximize, Minimize, Play } from "lucide-react";
 
 /* ───────────────────────────── Palette ───────────────────────────── */
 const K = {
-  lav: "#4fd1b8", lavD: "#2a9d8c", green: "#8fd694", greenD: "#5fb06a", sky: "#7cc0ee", skyD: "#3f8fc4",
+  lav: "#d8c39f", lavD: "#a4885f", green: "#8fd694", greenD: "#5fb06a", sky: "#7cc0ee", skyD: "#3f8fc4",
   peach: "#f2b880", peachD: "#d98d4a", coral: "#ff8a8a", coralD: "#d65b63", ink: "#04221d", white: "#f1fbf8",
 };
 
@@ -288,7 +288,7 @@ const S: Scene[] = [
       <It x={560} y={430} s={1} a="fade" d={0.6} step={st}><div className="st-arrow">→</div></It>
       <It x={650} y={240} s={2} a="drop" step={st}><Turbine /></It>
       <It x={500} y={680} w={540} s={2} a="fade" d={0.3} step={st}>
-        <div className="st-org">Siemens Gamesa · Siemens Energy · Omterra</div>
+        <div className="st-org">Omterra</div>
       </It>
       <It x={1000} y={260} w={500} s={3} a="right" step={st}>
         <Card>
