@@ -46,6 +46,26 @@ How it works: tomorrow’s prices are already set on the power exchange, but CO�
 The project also includes an analysis of 2019–2025: West Denmark’s power got about three quarters cleaner in four years.`,
   },
   {
+    id: "dk-offshore-watch",
+    areas: ["data"],
+    badge: "Live website",
+    thumb: "covers/offshore.svg",
+    title: "DK Offshore Watch",
+    category: "Personal project · 2026 · Individual",
+    role: "Sole developer.",
+    description: "At what wave height do the crew boats of Danish offshore wind farms stay in port? Measured from a year of public ship positions and wave data.",
+    tags: ["Python", "pandas", "DuckDB", "scikit-learn", "GitHub Actions"],
+    color: "green",
+    icon: "chart",
+    repo: "https://github.com/tomasz-grzeskowiak/dk-offshore-watch",
+    demo: "https://tomasz-grzeskowiak.github.io/dk-offshore-watch/",
+    details: `Technicians reach offshore wind turbines on small, fast crew transfer vessels (CTVs), but only when the waves allow a safe step from the boat to the turbine. A turbine that waits for a repair produces nothing, so the wave limit decides how many workable days a farm gets, and with that how many boats and technicians it needs. Planners use about 1.5 m from the research literature. This project checks that limit against what the boats actually did, using only data anyone can download.
+
+How it works: every AIS ship position the Danish Maritime Authority received in 2025 (about 240 GB of daily files) is filtered locally with DuckDB to the Horns Rev I–III farms in the North Sea, 13.9 million positions. A visit is a vessel inside a farm for at least 15 minutes, and its class comes from its length. Hourly wave heights come from Open-Meteo, and the Danish turbine register with EMODnet boundaries gives all 18 offshore farms. For each of the 365 days the share of crew boats that went out is compared with the waves, and an S-shaped curve with a calm-weather ceiling gives the limit.
+
+The result: the share of boats out halves at a mean wave height of 1.46 m (95 % interval 1.41–1.50 m), so the 1.5 m from the literature holds in practice. The North Sea farms are workable on about a third of the days in winter and three quarters from April to August. Only aggregated counts are published: no vessel identifiers or single tracks, and at least 3 vessels behind every published number, checked by a test. A sister project to Danish Power Watch.`,
+  },
+  {
     id: "bestiary",
     areas: ["software"],
     badge: "Live demo",
@@ -345,6 +365,17 @@ export const studies: Record<
       "With data that changes this fast, recent history beats more history: training on the last two years gave a better model than all years. And an honest score needs a split by time and features that only use what was known the evening before, checked by a test.",
     outcome: "Live dashboard updated every evening. On 2026 test data the model’s error is 15.5 g/kWh in DK1 against 35.3 for the best naive forecast (−56 %), and its chosen hours give 90 % of the possible CO₂ saving.",
   },
+  "dk-offshore-watch": {
+    challenge: "Crew boats can only take technicians to a turbine when the waves allow a safe step across, and planners use a limit of about 1.5 m from the literature. Does that hold in real operations, and how many workable days does it give each Danish offshore farm through the year? And can it be answered from public data alone, without exposing any single vessel?",
+    solution:
+      "Measure it instead of assuming it. A year of public AIS positions becomes vessel visits per day, hourly waves per farm come from a wave model, and an S-shaped curve with a calm-weather ceiling finds the wave height where the share of boats out halves. Four years of waves then give workable days for every farm, and a static website explains it all in plain words before any chart.",
+    contribution:
+      "Built on my own: the downloads with retries, the DuckDB filter over 240 GB of daily AIS files, visit detection and vessel classes, the wind farm dictionary from the turbine register and EMODnet, the curve fitting with bootstrap intervals, the next-day test, the privacy guard, the website, the GitHub Actions and 53 offline tests.",
+    architecture: ["DMA AIS, Open-Meteo, ENS register", "DuckDB filter, local only", "Visits and daily counts", "Wave limit and workable days", "Website on GitHub Pages"],
+    learning:
+      "The model has to fit the question: a plain S-curve read the lack of work in winter as a lower wave limit (0.89 m), and a ceiling for calm-weather activity fixed that. And privacy has to be designed in from the first step, not checked at the end: counts per area with at least 3 vessels, and never a total that would reveal the rest.",
+    outcome: "Live website. Wave limit 1.46 m (95 % interval 1.41–1.50 m) from 2,465 vessel-days at Horns Rev; on four months it had not seen, the wave curve predicted the number of boats out to within 0.6 a day, against 1.6 for “same as yesterday”.",
+  },
   bestiary: {
     challenge: "At the table, players and game masters need to find a monster and read its stats in seconds.",
     solution:
@@ -433,6 +464,20 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
       { src: "dk-model-week", caption: "Forecast against measured CO₂ in a typical test week", chart: true },
     ],
   },
+  "dk-offshore-watch": {
+    eyebrow: "WEBSITE AND FINDINGS",
+    title: "What it shows",
+    note: "Screens from the live website, then charts from the analysis. Click any image to open it full size.",
+    shots: [
+      { src: "dko-answer", caption: "The answer first: crew boats stay in port above 1.46 m waves, next to the 1.5 m from the literature, with how many boats go out on calm and rough days", wide: true },
+      { src: "dko-study", caption: "What was studied, why and how, in plain words before any chart: the question, why it matters, the four steps and the findings" },
+      { src: "dko-limit", caption: "The wave limit: each dot is a group of days with similar waves; the share of boats out halves at 1.46 m, almost the same in every season" },
+      { src: "dko-days", caption: "Day by day in 2025: how many crew boats went out, and how rough the sea was; storms show up as gaps in the boats" },
+      { src: "dko-workable", caption: "Workable days per farm and month, 2022–2025: about a third of winter days in the North Sea, almost every day in the inner Danish waters" },
+      { src: "dko-curve", caption: "The fitted curve with a calm-weather ceiling, from the analysis", chart: true },
+      { src: "dko-workable-chart", caption: "Workable days per farm by month, from the analysis", chart: true },
+    ],
+  },
   "ml-coursework": {
     eyebrow: "FROM THE NOTEBOOKS",
     title: "Results",
@@ -502,6 +547,31 @@ export const deepDives: Record<string, DeepDive> = {
     },
     testing: "19 offline tests for the data store, the price series, the features (no data from after 18:00 the day before) and the forecast, run in CI on every push.",
     source: "Simplified view of the daily pipeline, from Energinet’s open data to the dashboard.",
+  },
+  "dk-offshore-watch": {
+    features: [
+      { icon: "chart", title: "One answer at the top", body: "“Crew boats stay in port above 1.46 m waves”, next to the limit from the literature, with how many boats go out on calm and on rough days." },
+      { icon: "calendar", title: "Day by day and farm by farm", body: "Every day of 2025 with the boats out and the waves, and a heat map of workable days for every Danish offshore farm and month." },
+      { icon: "book", title: "Explained before it is shown", body: "The question, why it matters and how it was measured come first, in plain words, with a glossary and the limitations." },
+      { icon: "lock", title: "Private by design", body: "Only counts per area, vessel class and day are published: no MMSI, names or tracks, and at least 3 vessels behind every number." },
+    ],
+    engineering: [
+      { title: "240 GB of AIS, filtered locally", body: "A year of the Danish Maritime Authority’s daily AIS files is downloaded and filtered with DuckDB to the Horns Rev area, with quoted fields and malformed lines handled, and only the needed columns kept as Parquet: 13.9 million positions of 742 vessels.", mine: true },
+      { title: "A curve that fits the question", body: "share out = ceiling × logistic(wave height), fitted by maximum likelihood with one observation per vessel and day, and 95 % intervals from a bootstrap over days. The ceiling keeps the seasonal lack of work from posing as a lower wave limit.", mine: true },
+      { title: "Honest next-day test", body: "Split by time: learn on January–August, test on September–December. The simple wave curve beats “same as yesterday” by more than half and is not beaten by a logistic regression with more inputs.", mine: true },
+      { title: "Privacy guard as a test", body: "A test fails if any committed data, report or website file has a column that identifies a vessel, or a published row with fewer than 3 vessels; vessel classes are published for a month only when that holds.", mine: true },
+    ],
+    diagram: {
+      nodes: [
+        { icon: "globe", tier: "Sources · public", title: "AIS, waves, farms", parts: ["DMA daily AIS files", "Open-Meteo waves", "ENS register, EMODnet"] },
+        { icon: "database", tier: "Local · DuckDB", title: "Visits", parts: ["13.9 M positions", "Only counts leave"] },
+        { icon: "cpu", tier: "Analysis · Python", title: "Wave limit", parts: ["Curve with a ceiling", "Workable days, 18 farms"] },
+        { icon: "monitor", tier: "Website · Pages", title: "Findings", parts: ["Plain-language answer", "Aggregates only"] },
+      ],
+      links: ["filter", "aggregate", "publish"],
+    },
+    testing: "53 offline tests for the AIS parser, visits, weather, the wave limit and workable days, the next-day test, the farm dictionary and the privacy rules, run in CI on every push; a second workflow publishes the website.",
+    source: "Simplified view of the pipeline, from public data to the published aggregates.",
   },
   bestiary: {
     features: [

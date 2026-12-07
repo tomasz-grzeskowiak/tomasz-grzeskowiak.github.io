@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="Inter, Arial, sans-serif">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfeeda"/><stop offset="1" stop-color="#cadfc3"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb9b0"/><stop offset="1" stop-color="#5f9488"/></linearGradient>
+<pattern id="d" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#1f3a25" opacity="0.12"/></pattern>
+<filter id="s" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="0.18"/></filter>
+<g id="blade"><path d="M0 0 L-4.5 -6 L0 -60 L4.5 -6 Z" fill="#f7fbf6" stroke="#93b39a" stroke-width="1.2"/></g>
+</defs>
+<rect width="800" height="500" fill="url(#g)"/><rect width="800" height="500" fill="url(#d)"/>
+<!-- sea -->
+<path d="M0 330 Q60 318 120 330 T240 330 T360 330 T480 330 T600 330 T720 330 T840 330 L800 500 L0 500 Z" fill="url(#sea)" opacity="0.85"/>
+<path d="M0 360 Q50 350 100 360 T200 360 T300 360 T400 360 T500 360 T600 360 T700 360 T800 360 L800 500 L0 500 Z" fill="#4f8577" opacity="0.55"/>
+<!-- turbines on the sea -->
+<g filter="url(#s)"><path d="M96 345 L98 175 L102 175 L104 345 Z" fill="#f7fbf6" stroke="#93b39a" stroke-width="1.2"/></g>
+<g transform="translate(100,175) scale(1.25)"><use href="#blade" transform="rotate(20)"/><use href="#blade" transform="rotate(140)"/><use href="#blade" transform="rotate(260)"/><circle r="5.5" fill="#f7fbf6" stroke="#93b39a" stroke-width="1.5"/></g>
+<g filter="url(#s)"><path d="M228 338 L229.6 222 L232.4 222 L234 338 Z" fill="#f7fbf6" stroke="#93b39a" stroke-width="1.2"/></g>
+<g transform="translate(231,222) scale(0.85)"><use href="#blade" transform="rotate(65)"/><use href="#blade" transform="rotate(185)"/><use href="#blade" transform="rotate(305)"/><circle r="5.5" fill="#f7fbf6" stroke="#93b39a" stroke-width="1.5"/></g>
+<rect x="90" y="338" width="20" height="8" rx="2" fill="#e9c46a"/><rect x="223" y="332" width="16" height="7" rx="2" fill="#e9c46a"/>
+<!-- crew boat -->
+<g transform="translate(150,392)">
+<path d="M-52 0 L48 0 L62 -14 L-60 -14 Z" fill="#f7fbf6" stroke="#2f5a48" stroke-width="1.6"/>
+<rect x="-30" y="-32" width="44" height="18" rx="3" fill="#f7fbf6" stroke="#2f5a48" stroke-width="1.6"/>
+<rect x="-24" y="-28" width="9" height="7" rx="1.5" fill="#8fb9b0"/><rect x="-11" y="-28" width="9" height="7" rx="1.5" fill="#8fb9b0"/><rect x="2" y="-28" width="9" height="7" rx="1.5" fill="#8fb9b0"/>
+<path d="M-70 8 Q-50 2 -30 8 T10 8 T50 8 T90 8" fill="none" stroke="#f7fbf6" stroke-width="2" opacity="0.8"/>
+</g>
+<!-- card with the wave-limit curve -->
+<g filter="url(#s)"><rect x="390" y="70" width="330" height="360" rx="22" fill="#fbfdfb"/></g>
+<text x="414" y="112" font-size="20" font-weight="800" fill="#1f3a25">Crew boats out</text>
+<text x="414" y="136" font-size="13" font-weight="600" fill="#1f3a25" opacity="0.55">Horns Rev · 2025 · 365 days</text>
+<g transform="translate(646,104)"><rect x="-50" y="-16" width="100" height="30" rx="15" fill="#c98a1a" opacity="0.16"/><text x="0" y="4" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6410">limit 1.46 m</text></g>
+<rect x="414" y="170" width="112" height="190" fill="#3f9b5a" opacity="0.10"/>
+<rect x="526" y="170" width="44" height="190" fill="#e9c46a" opacity="0.14"/>
+<rect x="570" y="170" width="136" height="190" fill="#d0574a" opacity="0.10"/>
+<line x1="414" y1="360" x2="706" y2="360" stroke="#1f3a25" stroke-opacity="0.2" stroke-width="1.5"/>
+<line x1="548" y1="170" x2="548" y2="360" stroke="#1f3a25" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M414 196 L500 197 C530 199 540 230 552 270 C562 305 575 345 600 354 L706 356" fill="none" stroke="#1f3a25" stroke-width="3" stroke-linecap="round"/>
+<g fill="#2b7bd8" stroke="#fff" stroke-width="2"><circle cx="440" cy="197" r="8"/><circle cx="468" cy="195" r="10"/><circle cx="496" cy="199" r="9"/><circle cx="522" cy="203" r="9"/><circle cx="548" cy="258" r="9"/><circle cx="566" cy="300" r="8"/><circle cx="592" cy="350" r="7"/><circle cx="620" cy="355" r="6"/><circle cx="648" cy="356" r="5"/><circle cx="680" cy="356" r="5"/></g>
+<text x="414" y="382" font-size="11" fill="#1f3a25" opacity="0.5">0 m</text><text x="560" y="382" text-anchor="middle" font-size="11" fill="#1f3a25" opacity="0.5">2 m</text><text x="706" y="382" text-anchor="end" font-size="11" fill="#1f3a25" opacity="0.5">4 m</text>
+<rect x="414" y="398" width="10" height="10" rx="3" fill="#3f9b5a" opacity="0.6"/><text x="430" y="407" font-size="11" fill="#1f3a25" opacity="0.7">boats go out</text>
+<rect x="530" y="398" width="10" height="10" rx="3" fill="#d0574a" opacity="0.6"/><text x="546" y="407" font-size="11" fill="#1f3a25" opacity="0.7">stay in port</text>
+</svg>

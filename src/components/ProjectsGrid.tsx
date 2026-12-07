@@ -7,7 +7,8 @@ import Reveal from "./Reveal";
 
 const byId = (id: string) => projects.find((p) => p.id === id)!;
 // Visibility order: own projects, then work, then university projects (oldest last).
-const featured = ["dk-power-watch", "bestiary", "plantify"].map(byId);
+const featured = ["dk-power-watch", "dk-offshore-watch"].map(byId);
+const ownMore = ["bestiary", "plantify"].map(byId);
 const work = ["self-service", "analytics"].map(byId);
 const more = ["self-service-docs", "eq-docs", "design"].map(byId);
 const study = ["ml-coursework", "viacalendar", "sep2", "sep1"].map(byId);
@@ -41,10 +42,17 @@ export default function ProjectsGrid() {
       <Reveal>
         <h3 className="group-title first">My own projects <span>Personal and study, 2026</span></h3>
       </Reveal>
-      <div className={"feature-bento" + (featured.length === 2 ? " pair" : "")}>
+      <div className="feature-bento pair">
         {featured.map((p, i) => (
           <Reveal key={p.id} delay={i * 0.06}>
-            <ProjectCard p={p} variant={i === 0 || featured.length === 2 ? "large" : "row"} dim={!matches(p)} />
+            <ProjectCard p={p} variant="large" dim={!matches(p)} />
+          </Reveal>
+        ))}
+      </div>
+      <div className="study-grid own-more">
+        {ownMore.map((p, i) => (
+          <Reveal key={p.id} delay={(i % 2) * 0.06}>
+            <ProjectCard p={p} variant="row" dim={!matches(p)} />
           </Reveal>
         ))}
       </div>
