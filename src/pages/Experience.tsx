@@ -1,4 +1,4 @@
-import { Award, Download, ExternalLink, Languages, Mail } from "lucide-react";
+import { Award, Download, ExternalLink, FileText, Languages, Mail } from "lucide-react";
 import { Linkedin } from "../components/BrandIcons";
 import { certificates, earlier, education, languages, profile } from "../data";
 import Reveal from "../components/Reveal";
@@ -16,12 +16,17 @@ export default function Experience() {
           <h1>Looking for someone who can <Underline>build and run</Underline> it?</h1>
           <p className="lead">
             Three years of 24/7 enterprise IT, enterprise automation at Omterra, and a software engineering degree in
-            Machine Learning and AI. Everything is in my CV, two pages.
+            Machine Learning and AI. Everything is in my CV, two pages, as a PDF or a Word file.
           </p>
           <div className="actions">
             {profile.cv && (
               <a className="button primary" href={profile.cv} download="Tomasz_Grzeskowiak_CV.pdf">
                 <Download size={16} /> Download CV (PDF)
+              </a>
+            )}
+            {profile.cvDocx && (
+              <a className="button" href={profile.cvDocx} download="Tomasz_Grzeskowiak_CV.docx">
+                <FileText size={15} /> Word (.docx)
               </a>
             )}
             {profile.cv && (

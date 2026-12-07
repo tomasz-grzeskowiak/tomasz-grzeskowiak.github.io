@@ -131,3 +131,8 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 - Project colour fields, contact card, profile banner and the My story stage moved to the new palette.
 - Employer is now Omterra everywhere: site, page meta, README and the CV (PDF and thumbnail rebuilt).
 - Playwright is a dev dependency for `node cv/build.mjs`; README screenshots retaken.
+
+## v3.1 — new CV in the site style
+- The CV is now a Word document in the portfolio style (white, navy, brass; Georgia headings), built by `cv/build.cjs` and saved as PDF by Word (`npm run cv`). It replaces the HTML CV (`cv/cv.html`, `cv/build.mjs`).
+- Downloadable as PDF and Word on the Experience page and in the contact card; new thumbnail.
+- Content: Omterra internship, five selected projects (DK Offshore Watch, Danish Power Watch, Self-Service Platform, Plantify, ML notebooks), grouped skills. The public CV has no phone number.

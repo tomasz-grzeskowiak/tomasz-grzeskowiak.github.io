@@ -16,7 +16,7 @@ The site has four pages, each made for one question a recruiter or a team lead m
 |---|---|---|
 | [Home](https://tomasz-grzeskowiak.github.io/) | Who is this? | Name, role and a short introduction, four areas of work, one case study, and the way to the other pages |
 | [Projects](https://tomasz-grzeskowiak.github.io/#/projects) | What has he built? | My own projects first, then work from industry and university systems, with a filter by area |
-| [Experience](https://tomasz-grzeskowiak.github.io/#/experience) | Can he do the job? | The CV as a PDF at the top, then work history, education, certificates and languages |
+| [Experience](https://tomasz-grzeskowiak.github.io/#/experience) | Can he do the job? | The CV as PDF or Word at the top, then work history, education, certificates and languages |
 | [About me](https://tomasz-grzeskowiak.github.io/#/about) | Who is he as a person? | A short presentation in nine chapters, from biotechnology and physiotherapy to software |
 
 Every project has its own page with the problem, the solution, my part, a system diagram, the engineering decisions, screenshots or charts, and what I learned.
@@ -88,11 +88,11 @@ public/
   covers/           project covers (SVG)
   shots/            screenshots and charts on project pages (WebP)
   Tomasz_Grzeskowiak_CV.pdf
-cv/                 source of the CV (HTML) and the script that prints it to PDF
+cv/                 CV generator (Word file), its photo and the Word-to-PDF script
 docs/screenshots/   screenshots for this README
 ```
 
-To update the CV, edit `cv/cv.html`, then run `node cv/build.mjs` (Playwright is a dev dependency; run `npx playwright install chromium` once), or open it in Chrome and print to PDF (A4, no margins, background graphics on).
+The CV is generated as a Word file by [`cv/build.cjs`](cv/build.cjs) (the [docx](https://www.npmjs.com/package/docx) library) in the same style as the site, then saved as PDF by Microsoft Word. To update it, edit the content in `cv/build.cjs` and run `npm run cv` on Windows with Word installed: it writes `public/Tomasz_Grzeskowiak_CV.docx` and `.pdf`. The public version has no phone number; `node cv/build.cjs --phone "…" --out <folder>` makes a private copy with one.
 
 ## Content rules
 

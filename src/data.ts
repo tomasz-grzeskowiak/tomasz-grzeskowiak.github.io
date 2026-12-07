@@ -4,6 +4,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/tomasz-grzeskowiak",
   github: "https://github.com/tomasz-grzeskowiak",
   cv: "./Tomasz_Grzeskowiak_CV.pdf",
+  cvDocx: "./Tomasz_Grzeskowiak_CV.docx",
 };
 export type Project = {
   id: string;
