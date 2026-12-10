@@ -1,0 +1,1107 @@
+{
+  "summary": {
+    "microsoftLearn": {
+      "modules": 62,
+      "learningPaths": 23,
+      "trainingMinutes": 3073,
+      "transcriptUrl": "https://learn.microsoft.com/en-us/users/grzeskowiaktomaszmaciej-0969/transcript/dr999fx8wzq6m4w"
+    }
+  },
+  "categories": [
+    {
+      "id": "power-platform",
+      "title": "Power Platform",
+      "subtitle": "Power Apps & Power Automate",
+      "note": "Applied in practice at Omterra — Self Service Administration (Power Apps + Power Automate)"
+    },
+    {
+      "id": "data-analytics",
+      "title": "Data & Analytics",
+      "subtitle": "Power BI & Microsoft Fabric"
+    },
+    {
+      "id": "ai-machine-learning",
+      "title": "AI & Machine Learning",
+      "subtitle": "Siemens Energy / Skillsoft"
+    },
+    {
+      "id": "cloud-data-fundamentals",
+      "title": "Cloud & Data Fundamentals",
+      "subtitle": "Azure cloud concepts & core data concepts"
+    },
+    {
+      "id": "microsoft-365-copilot",
+      "title": "Microsoft 365 Copilot",
+      "subtitle": "Copilot in Word, Excel, PowerPoint, Outlook & Teams"
+    }
+  ],
+  "items": [
+    {
+      "id": "az-900",
+      "title": "Microsoft Certified: Azure Fundamentals (AZ-900)",
+      "provider": "Microsoft",
+      "type": "certification",
+      "date": "2020-12-03",
+      "category": "cloud-data-fundamentals",
+      "parent": null,
+      "featured": true,
+      "file": "certificates/microsoft/azure-fundamentals-az-900.webp",
+      "badge": "certificates/microsoft/azure-fundamentals-badge.webp",
+      "verifyUrl": "https://www.credly.com/badges/f5738321-6038-4f20-9d76-3e99400213dd"
+    },
+    {
+      "id": "build-intelligent-apps-and-portals-with-microsoft-power-apps",
+      "title": "Build intelligent apps and portals with Microsoft Power Apps",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-09-07",
+      "category": "power-platform",
+      "parent": null,
+      "file": "certificates/microsoft/build-intelligent-apps-and-portals-with-microsoft-power-apps.webp"
+    },
+    {
+      "id": "get-started-with-power-apps-canvas-apps",
+      "title": "Get started with Power Apps canvas apps",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-18",
+      "category": "power-platform",
+      "parent": "build-intelligent-apps-and-portals-with-microsoft-power-apps",
+      "file": "certificates/microsoft/get-started-with-power-apps-canvas-apps.webp"
+    },
+    {
+      "id": "customize-a-canvas-app-in-power-apps",
+      "title": "Customize a canvas app in Power Apps",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-18",
+      "category": "power-platform",
+      "parent": "build-intelligent-apps-and-portals-with-microsoft-power-apps",
+      "file": "certificates/microsoft/customize-a-canvas-app-in-power-apps.webp"
+    },
+    {
+      "id": "publish-share-and-maintain-a-canvas-app",
+      "title": "Publish, share, and maintain a canvas app",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-09-03",
+      "category": "power-platform",
+      "parent": "build-intelligent-apps-and-portals-with-microsoft-power-apps",
+      "file": "certificates/microsoft/publish-share-and-maintain-a-canvas-app.webp"
+    },
+    {
+      "id": "get-started-with-model-driven-apps-in-power-apps",
+      "title": "Get started with model-driven apps in Power Apps",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-09-03",
+      "category": "power-platform",
+      "parent": "build-intelligent-apps-and-portals-with-microsoft-power-apps",
+      "file": "certificates/microsoft/get-started-with-model-driven-apps-in-power-apps.webp"
+    },
+    {
+      "id": "configure-forms-charts-and-dashboards-in-model-driven-apps",
+      "title": "Configure forms, charts, and dashboards in model-driven apps",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-09-07",
+      "category": "power-platform",
+      "parent": "build-intelligent-apps-and-portals-with-microsoft-power-apps",
+      "file": "certificates/microsoft/configure-forms-charts-and-dashboards-in-model-driven-apps.webp"
+    },
+    {
+      "id": "core-components-of-power-pages",
+      "title": "Core components of Power Pages",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-09-07",
+      "category": "power-platform",
+      "parent": "build-intelligent-apps-and-portals-with-microsoft-power-apps",
+      "file": "certificates/microsoft/core-components-of-power-pages.webp"
+    },
+    {
+      "id": "explore-power-pages-design-studio",
+      "title": "Explore Power Pages design studio",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-09-07",
+      "category": "power-platform",
+      "parent": "build-intelligent-apps-and-portals-with-microsoft-power-apps",
+      "file": "certificates/microsoft/explore-power-pages-design-studio.webp"
+    },
+    {
+      "id": "demonstrate-the-capabilities-of-microsoft-power-apps",
+      "title": "Demonstrate the capabilities of Microsoft Power Apps",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-08-27",
+      "category": "power-platform",
+      "parent": null,
+      "file": "certificates/microsoft/demonstrate-the-capabilities-of-microsoft-power-apps.webp"
+    },
+    {
+      "id": "identify-basic-microsoft-power-apps-capabilities",
+      "title": "Identify basic Microsoft Power Apps capabilities",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-25",
+      "category": "power-platform",
+      "parent": "demonstrate-the-capabilities-of-microsoft-power-apps",
+      "file": "certificates/microsoft/identify-basic-microsoft-power-apps-capabilities.webp"
+    },
+    {
+      "id": "build-a-canvas-app",
+      "title": "Build a canvas app",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-27",
+      "category": "power-platform",
+      "parent": "demonstrate-the-capabilities-of-microsoft-power-apps",
+      "file": "certificates/microsoft/build-a-canvas-app.webp"
+    },
+    {
+      "id": "build-a-model-driven-app",
+      "title": "Build a model-driven app",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-24",
+      "category": "power-platform",
+      "parent": "demonstrate-the-capabilities-of-microsoft-power-apps",
+      "file": "certificates/microsoft/build-a-model-driven-app.webp"
+    },
+    {
+      "id": "demonstrate-the-capabilities-of-microsoft-power-automate",
+      "title": "Demonstrate the capabilities of Microsoft Power Automate",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-08-26",
+      "category": "power-platform",
+      "parent": null,
+      "file": "certificates/microsoft/demonstrate-the-capabilities-of-microsoft-power-automate.webp"
+    },
+    {
+      "id": "identify-microsoft-power-automate-components",
+      "title": "Identify Microsoft Power Automate components",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-25",
+      "category": "power-platform",
+      "parent": "demonstrate-the-capabilities-of-microsoft-power-automate",
+      "file": "certificates/microsoft/identify-microsoft-power-automate-components.webp"
+    },
+    {
+      "id": "build-a-microsoft-power-automate-flow",
+      "title": "Build a Microsoft Power Automate flow",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-26",
+      "category": "power-platform",
+      "parent": "demonstrate-the-capabilities-of-microsoft-power-automate",
+      "file": "certificates/microsoft/build-a-microsoft-power-automate-flow.webp"
+    },
+    {
+      "id": "explore-the-fundamentals-of-microsoft-power-platform",
+      "title": "Explore the fundamentals of Microsoft Power Platform",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-08-25",
+      "category": "power-platform",
+      "parent": null,
+      "file": "certificates/microsoft/explore-the-fundamentals-of-microsoft-power-platform.webp",
+      "alsoIncludes": [
+        "identify-basic-microsoft-power-apps-capabilities",
+        "identify-microsoft-power-automate-components"
+      ]
+    },
+    {
+      "id": "describe-the-business-value-of-microsoft-power-platform",
+      "title": "Describe the business value of Microsoft Power Platform",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-25",
+      "category": "power-platform",
+      "parent": "explore-the-fundamentals-of-microsoft-power-platform",
+      "file": "certificates/microsoft/describe-the-business-value-of-microsoft-power-platform.webp"
+    },
+    {
+      "id": "describe-microsoft-dataverse",
+      "title": "Describe Microsoft Dataverse",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-19",
+      "category": "power-platform",
+      "parent": "explore-the-fundamentals-of-microsoft-power-platform",
+      "file": "certificates/microsoft/describe-microsoft-dataverse.webp"
+    },
+    {
+      "id": "describe-power-platform-governance-and-administration",
+      "title": "Describe Power Platform governance and administration",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-25",
+      "category": "power-platform",
+      "parent": "explore-the-fundamentals-of-microsoft-power-platform",
+      "file": "certificates/microsoft/describe-power-platform-governance-and-administration.webp"
+    },
+    {
+      "id": "understand-features-of-copilot-studio-agents",
+      "title": "Understand features of Copilot Studio agents",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-25",
+      "category": "power-platform",
+      "parent": "explore-the-fundamentals-of-microsoft-power-platform",
+      "file": "certificates/microsoft/understand-features-of-copilot-studio-agents.webp"
+    },
+    {
+      "id": "manage-the-microsoft-power-platform-environment",
+      "title": "Manage the Microsoft Power Platform environment",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-08-25",
+      "category": "power-platform",
+      "parent": null,
+      "file": "certificates/microsoft/manage-the-microsoft-power-platform-environment.webp",
+      "alsoIncludes": [
+        "describe-microsoft-dataverse",
+        "describe-power-platform-governance-and-administration"
+      ]
+    },
+    {
+      "id": "build-and-optimize-cloud-flows-in-power-automate",
+      "title": "Build and optimize cloud flows in Power Automate",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-08-20",
+      "category": "power-platform",
+      "parent": null,
+      "file": "certificates/microsoft/build-and-optimize-cloud-flows-in-power-automate.webp"
+    },
+    {
+      "id": "get-started-with-power-automate",
+      "title": "Get started with Power Automate",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-20",
+      "category": "power-platform",
+      "parent": "build-and-optimize-cloud-flows-in-power-automate",
+      "file": "certificates/microsoft/get-started-with-power-automate.webp"
+    },
+    {
+      "id": "introduction-to-expressions-in-power-automate",
+      "title": "Introduction to expressions in Power Automate",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-20",
+      "category": "power-platform",
+      "parent": "build-and-optimize-cloud-flows-in-power-automate",
+      "file": "certificates/microsoft/introduction-to-expressions-in-power-automate.webp"
+    },
+    {
+      "id": "best-practices-for-error-handling-in-power-automate-flows",
+      "title": "Best practices for error handling in Power Automate flows",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-20",
+      "category": "power-platform",
+      "parent": "build-and-optimize-cloud-flows-in-power-automate",
+      "file": "certificates/microsoft/best-practices-for-error-handling-in-power-automate-flows.webp"
+    },
+    {
+      "id": "overview-of-http-connectors-in-power-automate",
+      "title": "Overview of HTTP connectors in Power Automate",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-20",
+      "category": "power-platform",
+      "parent": "build-and-optimize-cloud-flows-in-power-automate",
+      "file": "certificates/microsoft/overview-of-http-connectors-in-power-automate.webp"
+    },
+    {
+      "id": "troubleshoot-slow-running-flows-in-power-automate",
+      "title": "Troubleshoot slow-running flows in Power Automate",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-20",
+      "category": "power-platform",
+      "parent": "build-and-optimize-cloud-flows-in-power-automate",
+      "file": "certificates/microsoft/troubleshoot-slow-running-flows-in-power-automate.webp"
+    },
+    {
+      "id": "automate-and-extend-your-solutions-with-ai-in-microsoft-power-automate",
+      "title": "Automate and extend your solutions with AI in Microsoft Power Automate",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-08-20",
+      "category": "power-platform",
+      "parent": null,
+      "file": "certificates/microsoft/automate-and-extend-your-solutions-with-ai-in-microsoft-power-automate.webp",
+      "alsoIncludes": [
+        "get-started-with-power-automate"
+      ]
+    },
+    {
+      "id": "use-dataverse-triggers-and-actions-in-power-automate",
+      "title": "Use Dataverse triggers and actions in Power Automate",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-20",
+      "category": "power-platform",
+      "parent": "automate-and-extend-your-solutions-with-ai-in-microsoft-power-automate",
+      "file": "certificates/microsoft/use-dataverse-triggers-and-actions-in-power-automate.webp"
+    },
+    {
+      "id": "build-approval-flows-with-power-automate",
+      "title": "Build approval flows with Power Automate",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-20",
+      "category": "power-platform",
+      "parent": "automate-and-extend-your-solutions-with-ai-in-microsoft-power-automate",
+      "file": "certificates/microsoft/build-approval-flows-with-power-automate.webp"
+    },
+    {
+      "id": "create-ai-builder-prompts-using-your-own-dataverse-data",
+      "title": "Create AI Builder prompts using your own Dataverse data",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-20",
+      "category": "power-platform",
+      "parent": "automate-and-extend-your-solutions-with-ai-in-microsoft-power-automate",
+      "file": "certificates/microsoft/create-ai-builder-prompts-using-your-own-dataverse-data.webp"
+    },
+    {
+      "id": "automate-a-business-process-with-expressions-and-dataverse-actions-using-power-automate",
+      "title": "Automate a business process with expressions and Dataverse actions using Power Automate",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-08-20",
+      "category": "power-platform",
+      "parent": null,
+      "file": "certificates/microsoft/automate-a-business-process-with-expressions-and-dataverse-actions-using-power-automate.webp",
+      "alsoIncludes": [
+        "get-started-with-power-automate",
+        "introduction-to-expressions-in-power-automate",
+        "use-dataverse-triggers-and-actions-in-power-automate"
+      ]
+    },
+    {
+      "id": "create-a-canvas-app-in-power-apps",
+      "title": "Create a canvas app in Power Apps",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-08-20",
+      "category": "power-platform",
+      "parent": null,
+      "file": "certificates/microsoft/create-a-canvas-app-in-power-apps.webp",
+      "alsoIncludes": [
+        "get-started-with-power-apps-canvas-apps",
+        "customize-a-canvas-app-in-power-apps"
+      ]
+    },
+    {
+      "id": "how-to-build-the-user-interface-in-a-canvas-app-in-power-apps",
+      "title": "How to build the User Interface in a canvas app in Power Apps",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-18",
+      "category": "power-platform",
+      "parent": "create-a-canvas-app-in-power-apps",
+      "file": "certificates/microsoft/how-to-build-the-user-interface-in-a-canvas-app-in-power-apps.webp"
+    },
+    {
+      "id": "navigation-in-a-canvas-app-in-power-apps",
+      "title": "Navigation in a canvas app in Power Apps",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-18",
+      "category": "power-platform",
+      "parent": "create-a-canvas-app-in-power-apps",
+      "file": "certificates/microsoft/navigation-in-a-canvas-app-in-power-apps.webp"
+    },
+    {
+      "id": "manage-apps-in-power-apps",
+      "title": "Manage apps in Power Apps",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-20",
+      "category": "power-platform",
+      "parent": "create-a-canvas-app-in-power-apps",
+      "file": "certificates/microsoft/manage-apps-in-power-apps.webp"
+    },
+    {
+      "id": "build-a-mobile-optimized-app-from-power-apps",
+      "title": "Build a mobile-optimized app from Power Apps",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-20",
+      "category": "power-platform",
+      "parent": "create-a-canvas-app-in-power-apps",
+      "file": "certificates/microsoft/build-a-mobile-optimized-app-from-power-apps.webp"
+    },
+    {
+      "id": "learn-the-basics-of-power-bi-desktop-power-automate-and-powerapps",
+      "title": "Learn the basics of Power BI Desktop, Power Automate, and PowerApps",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-08-20",
+      "category": "power-platform",
+      "parent": null,
+      "file": "certificates/microsoft/learn-the-basics-of-power-bi-desktop-power-automate-and-powerapps.webp",
+      "alsoIncludes": [
+        "get-started-with-power-automate",
+        "get-started-with-power-apps-canvas-apps"
+      ]
+    },
+    {
+      "id": "prepare-and-visualize-data-with-microsoft-power-bi",
+      "title": "Prepare and visualize data with Microsoft Power BI",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-08-20",
+      "category": "data-analytics",
+      "parent": null,
+      "file": "certificates/microsoft/prepare-and-visualize-data-with-microsoft-power-bi.webp"
+    },
+    {
+      "id": "get-started-building-with-power-bi",
+      "title": "Get started building with Power BI",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-18",
+      "category": "data-analytics",
+      "parent": "prepare-and-visualize-data-with-microsoft-power-bi",
+      "file": "certificates/microsoft/get-started-building-with-power-bi.webp"
+    },
+    {
+      "id": "get-data-in-power-bi",
+      "title": "Get data in Power BI",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-19",
+      "category": "data-analytics",
+      "parent": "prepare-and-visualize-data-with-microsoft-power-bi",
+      "file": "certificates/microsoft/get-data-in-power-bi.webp"
+    },
+    {
+      "id": "clean-transform-and-load-data-in-power-bi",
+      "title": "Clean, transform, and load data in Power BI",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-20",
+      "category": "data-analytics",
+      "parent": "prepare-and-visualize-data-with-microsoft-power-bi",
+      "file": "certificates/microsoft/clean-transform-and-load-data-in-power-bi.webp"
+    },
+    {
+      "id": "configure-a-semantic-model",
+      "title": "Configure a semantic model",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-20",
+      "category": "data-analytics",
+      "parent": "prepare-and-visualize-data-with-microsoft-power-bi",
+      "file": "certificates/microsoft/configure-a-semantic-model.webp"
+    },
+    {
+      "id": "design-power-bi-reports",
+      "title": "Design Power BI reports",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-20",
+      "category": "data-analytics",
+      "parent": "prepare-and-visualize-data-with-microsoft-power-bi",
+      "file": "certificates/microsoft/design-power-bi-reports.webp"
+    },
+    {
+      "id": "get-started-with-copilot-in-power-bi",
+      "title": "Get started with Copilot in Power BI",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-20",
+      "category": "data-analytics",
+      "parent": "prepare-and-visualize-data-with-microsoft-power-bi",
+      "file": "certificates/microsoft/get-started-with-copilot-in-power-bi.webp"
+    },
+    {
+      "id": "introduction-to-end-to-end-analytics-using-microsoft-fabric",
+      "title": "Introduction to end-to-end analytics using Microsoft Fabric",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-19",
+      "category": "data-analytics",
+      "parent": "prepare-and-visualize-data-with-microsoft-power-bi",
+      "file": "certificates/microsoft/introduction-to-end-to-end-analytics-using-microsoft-fabric.webp"
+    },
+    {
+      "id": "prepare-data-for-analysis-with-power-bi",
+      "title": "Prepare data for analysis with Power BI",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-08-27",
+      "category": "data-analytics",
+      "parent": null,
+      "file": "certificates/microsoft/prepare-data-for-analysis-with-power-bi.webp",
+      "alsoIncludes": [
+        "get-data-in-power-bi",
+        "clean-transform-and-load-data-in-power-bi"
+      ]
+    },
+    {
+      "id": "choose-a-power-bi-model-framework",
+      "title": "Choose a Power BI model framework",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-27",
+      "category": "data-analytics",
+      "parent": "prepare-data-for-analysis-with-power-bi",
+      "file": "certificates/microsoft/choose-a-power-bi-model-framework.webp"
+    },
+    {
+      "id": "get-started-with-microsoft-data-analytics",
+      "title": "Get started with Microsoft data analytics",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-08-27",
+      "category": "data-analytics",
+      "parent": null,
+      "file": "certificates/microsoft/get-started-with-microsoft-data-analytics.webp",
+      "alsoIncludes": [
+        "get-started-building-with-power-bi",
+        "introduction-to-end-to-end-analytics-using-microsoft-fabric",
+        "get-started-with-copilot-in-power-bi"
+      ]
+    },
+    {
+      "id": "explore-the-analytics-process-that-turns-data-into-insights",
+      "title": "Explore the analytics process that turns data into insights",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-27",
+      "category": "data-analytics",
+      "parent": "get-started-with-microsoft-data-analytics",
+      "file": "certificates/microsoft/explore-the-analytics-process-that-turns-data-into-insights.webp"
+    },
+    {
+      "id": "get-started-with-microsoft-fabric",
+      "title": "Get started with Microsoft Fabric",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-08-20",
+      "category": "data-analytics",
+      "parent": null,
+      "file": "certificates/microsoft/get-started-with-microsoft-fabric.webp",
+      "alsoIncludes": [
+        "introduction-to-end-to-end-analytics-using-microsoft-fabric"
+      ]
+    },
+    {
+      "id": "get-started-with-lakehouses-in-microsoft-fabric",
+      "title": "Get started with lakehouses in Microsoft Fabric",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-19",
+      "category": "data-analytics",
+      "parent": "get-started-with-microsoft-fabric",
+      "file": "certificates/microsoft/get-started-with-lakehouses-in-microsoft-fabric.webp"
+    },
+    {
+      "id": "get-started-with-data-warehouses-in-microsoft-fabric",
+      "title": "Get started with data warehouses in Microsoft Fabric",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-19",
+      "category": "data-analytics",
+      "parent": "get-started-with-microsoft-fabric",
+      "file": "certificates/microsoft/get-started-with-data-warehouses-in-microsoft-fabric.webp"
+    },
+    {
+      "id": "get-started-with-real-time-intelligence-in-microsoft-fabric",
+      "title": "Get started with Real-Time Intelligence in Microsoft Fabric",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-19",
+      "category": "data-analytics",
+      "parent": "get-started-with-microsoft-fabric",
+      "file": "certificates/microsoft/get-started-with-real-time-intelligence-in-microsoft-fabric.webp"
+    },
+    {
+      "id": "get-started-with-data-science-in-microsoft-fabric",
+      "title": "Get started with data science in Microsoft Fabric",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-19",
+      "category": "data-analytics",
+      "parent": "get-started-with-microsoft-fabric",
+      "file": "certificates/microsoft/get-started-with-data-science-in-microsoft-fabric.webp"
+    },
+    {
+      "id": "get-started-with-sql-database-in-microsoft-fabric",
+      "title": "Get started with SQL Database in Microsoft Fabric",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-19",
+      "category": "data-analytics",
+      "parent": "get-started-with-microsoft-fabric",
+      "file": "certificates/microsoft/get-started-with-sql-database-in-microsoft-fabric.webp"
+    },
+    {
+      "id": "design-semantic-models-for-scale-in-microsoft-fabric",
+      "title": "Design semantic models for scale in Microsoft Fabric",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-20",
+      "category": "data-analytics",
+      "parent": "get-started-with-microsoft-fabric",
+      "file": "certificates/microsoft/design-semantic-models-for-scale-in-microsoft-fabric.webp"
+    },
+    {
+      "id": "understand-microsoft-fabric-iq-fundamentals",
+      "title": "Understand Microsoft Fabric IQ fundamentals",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-20",
+      "category": "data-analytics",
+      "parent": "get-started-with-microsoft-fabric",
+      "file": "certificates/microsoft/understand-microsoft-fabric-iq-fundamentals.webp"
+    },
+    {
+      "id": "use-eventstream-in-microsoft-fabric",
+      "title": "Use Eventstream in Microsoft Fabric",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-20",
+      "category": "data-analytics",
+      "parent": "get-started-with-microsoft-fabric",
+      "file": "certificates/microsoft/use-eventstream-in-microsoft-fabric.webp"
+    },
+    {
+      "id": "explore-analytics-data-stores-in-microsoft-fabric",
+      "title": "Explore analytics data stores in Microsoft Fabric",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-08-20",
+      "category": "data-analytics",
+      "parent": null,
+      "file": "certificates/microsoft/explore-analytics-data-stores-in-microsoft-fabric.webp",
+      "alsoIncludes": [
+        "introduction-to-end-to-end-analytics-using-microsoft-fabric",
+        "get-started-with-lakehouses-in-microsoft-fabric",
+        "get-started-with-data-warehouses-in-microsoft-fabric",
+        "get-started-with-real-time-intelligence-in-microsoft-fabric"
+      ]
+    },
+    {
+      "id": "discover-and-connect-to-data-in-onelake",
+      "title": "Discover and connect to data in OneLake",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-20",
+      "category": "data-analytics",
+      "parent": "explore-analytics-data-stores-in-microsoft-fabric",
+      "file": "certificates/microsoft/discover-and-connect-to-data-in-onelake.webp"
+    },
+    {
+      "id": "introduction-to-cloud-infrastructure-describe-cloud-concepts",
+      "title": "Introduction to Cloud Infrastructure: Describe cloud concepts",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-09-07",
+      "category": "cloud-data-fundamentals",
+      "parent": null,
+      "file": "certificates/microsoft/introduction-to-cloud-infrastructure-describe-cloud-concepts.webp"
+    },
+    {
+      "id": "describe-cloud-computing",
+      "title": "Describe cloud computing",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-09-07",
+      "category": "cloud-data-fundamentals",
+      "parent": "introduction-to-cloud-infrastructure-describe-cloud-concepts",
+      "file": "certificates/microsoft/describe-cloud-computing.webp"
+    },
+    {
+      "id": "describe-the-benefits-of-using-cloud-services",
+      "title": "Describe the benefits of using cloud services",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-09-07",
+      "category": "cloud-data-fundamentals",
+      "parent": "introduction-to-cloud-infrastructure-describe-cloud-concepts",
+      "file": "certificates/microsoft/describe-the-benefits-of-using-cloud-services.webp"
+    },
+    {
+      "id": "describe-cloud-service-types",
+      "title": "Describe cloud service types",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-09-07",
+      "category": "cloud-data-fundamentals",
+      "parent": "introduction-to-cloud-infrastructure-describe-cloud-concepts",
+      "file": "certificates/microsoft/describe-cloud-service-types.webp"
+    },
+    {
+      "id": "understand-data-concepts",
+      "title": "Understand data concepts",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-09-07",
+      "category": "cloud-data-fundamentals",
+      "parent": null,
+      "file": "certificates/microsoft/understand-data-concepts.webp"
+    },
+    {
+      "id": "get-started-with-data-concepts",
+      "title": "Get started with data concepts",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-09-07",
+      "category": "cloud-data-fundamentals",
+      "parent": "understand-data-concepts",
+      "file": "certificates/microsoft/get-started-with-data-concepts.webp"
+    },
+    {
+      "id": "get-started-with-data-analytics",
+      "title": "Get started with data analytics",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-09-07",
+      "category": "cloud-data-fundamentals",
+      "parent": "understand-data-concepts",
+      "file": "certificates/microsoft/get-started-with-data-analytics.webp"
+    },
+    {
+      "id": "understand-data-roles-services-and-products",
+      "title": "Understand data roles, services, and products",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-09-07",
+      "category": "cloud-data-fundamentals",
+      "parent": "understand-data-concepts",
+      "file": "certificates/microsoft/understand-data-roles-services-and-products.webp"
+    },
+    {
+      "id": "introduction-to-microsoft-azure-data-core-data-concepts",
+      "title": "Introduction to Microsoft Azure Data core data concepts",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-09-02",
+      "category": "cloud-data-fundamentals",
+      "parent": null,
+      "file": "certificates/microsoft/introduction-to-microsoft-azure-data-core-data-concepts.webp"
+    },
+    {
+      "id": "explore-core-data-concepts",
+      "title": "Explore core data concepts",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-09-02",
+      "category": "cloud-data-fundamentals",
+      "parent": "introduction-to-microsoft-azure-data-core-data-concepts",
+      "file": "certificates/microsoft/explore-core-data-concepts.webp"
+    },
+    {
+      "id": "explore-data-roles-and-services",
+      "title": "Explore data roles and services",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-09-02",
+      "category": "cloud-data-fundamentals",
+      "parent": "introduction-to-microsoft-azure-data-core-data-concepts",
+      "file": "certificates/microsoft/explore-data-roles-and-services.webp"
+    },
+    {
+      "id": "draft-analyze-and-present-with-microsoft-copilot",
+      "title": "Draft, analyze, and present with Microsoft Copilot",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-09-02",
+      "category": "microsoft-365-copilot",
+      "parent": null,
+      "file": "certificates/microsoft/draft-analyze-and-present-with-microsoft-copilot.webp"
+    },
+    {
+      "id": "get-ready-to-work-with-microsoft-copilot",
+      "title": "Get ready to work with Microsoft Copilot",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-09-02",
+      "category": "microsoft-365-copilot",
+      "parent": "draft-analyze-and-present-with-microsoft-copilot",
+      "file": "certificates/microsoft/get-ready-to-work-with-microsoft-copilot.webp"
+    },
+    {
+      "id": "build-effective-presentations-with-ai",
+      "title": "Build effective presentations with AI",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-31",
+      "category": "microsoft-365-copilot",
+      "parent": "draft-analyze-and-present-with-microsoft-copilot",
+      "file": "certificates/microsoft/build-effective-presentations-with-ai.webp"
+    },
+    {
+      "id": "draft-impactful-documents-using-ai",
+      "title": "Draft impactful documents using AI",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-31",
+      "category": "microsoft-365-copilot",
+      "parent": "draft-analyze-and-present-with-microsoft-copilot",
+      "file": "certificates/microsoft/draft-impactful-documents-using-ai.webp"
+    },
+    {
+      "id": "make-your-meetings-more-productive-with-ai",
+      "title": "Make your meetings more productive with AI",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-09-02",
+      "category": "microsoft-365-copilot",
+      "parent": "draft-analyze-and-present-with-microsoft-copilot",
+      "file": "certificates/microsoft/make-your-meetings-more-productive-with-ai.webp"
+    },
+    {
+      "id": "uncover-new-data-insights-with-ai",
+      "title": "Uncover new data insights with AI",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-31",
+      "category": "microsoft-365-copilot",
+      "parent": "draft-analyze-and-present-with-microsoft-copilot",
+      "file": "certificates/microsoft/uncover-new-data-insights-with-ai.webp"
+    },
+    {
+      "id": "from-inbox-to-impact-improve-your-email-workflows-with-ai",
+      "title": "From inbox to impact: Improve your email workflows with AI",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-31",
+      "category": "microsoft-365-copilot",
+      "parent": "draft-analyze-and-present-with-microsoft-copilot",
+      "file": "certificates/microsoft/from-inbox-to-impact-improve-your-email-workflows-with-ai.webp"
+    },
+    {
+      "id": "optimize-business-processes-with-microsoft-copilot",
+      "title": "Optimize business processes with Microsoft Copilot",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-08-31",
+      "category": "microsoft-365-copilot",
+      "parent": null,
+      "file": "certificates/microsoft/optimize-business-processes-with-microsoft-copilot.webp",
+      "alsoIncludes": [
+        "draft-impactful-documents-using-ai",
+        "build-effective-presentations-with-ai",
+        "from-inbox-to-impact-improve-your-email-workflows-with-ai",
+        "uncover-new-data-insights-with-ai"
+      ]
+    },
+    {
+      "id": "unlock-productivity-and-unleash-creativity-with-ai-powered-chat",
+      "title": "Unlock productivity and unleash creativity with AI powered chat",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-31",
+      "category": "microsoft-365-copilot",
+      "parent": "optimize-business-processes-with-microsoft-copilot",
+      "file": "certificates/microsoft/unlock-productivity-and-unleash-creativity-with-ai-powered-chat.webp"
+    },
+    {
+      "id": "ms-4021-copilot-immersion-experience",
+      "title": "MS-4021 Copilot Immersion Experience",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-09-02",
+      "category": "microsoft-365-copilot",
+      "parent": null,
+      "file": "certificates/microsoft/ms-4021-copilot-immersion-experience.webp",
+      "alsoIncludes": [
+        "get-ready-to-work-with-microsoft-copilot",
+        "unlock-productivity-and-unleash-creativity-with-ai-powered-chat"
+      ]
+    },
+    {
+      "id": "introduction-to-ai-skills-for-nonprofits",
+      "title": "Introduction to AI Skills for nonprofits",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-08-31",
+      "category": "microsoft-365-copilot",
+      "parent": null,
+      "file": "certificates/microsoft/introduction-to-ai-skills-for-nonprofits.webp",
+      "alsoIncludes": [
+        "draft-impactful-documents-using-ai",
+        "uncover-new-data-insights-with-ai",
+        "unlock-productivity-and-unleash-creativity-with-ai-powered-chat"
+      ]
+    },
+    {
+      "id": "work-smarter-with-ai-module",
+      "title": "Work smarter with AI",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-08-31",
+      "category": "microsoft-365-copilot",
+      "parent": "introduction-to-ai-skills-for-nonprofits",
+      "file": null,
+      "url": "https://learn.microsoft.com/en-us/training/modules/explore-microsoft-copilot-business-users/"
+    },
+    {
+      "id": "work-smarter-with-ai",
+      "title": "Work smarter with AI",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-08-31",
+      "category": "microsoft-365-copilot",
+      "parent": null,
+      "file": "certificates/microsoft/work-smarter-with-ai.webp",
+      "alsoIncludes": [
+        "work-smarter-with-ai-module"
+      ]
+    },
+    {
+      "id": "ai-foundations-digital-technical-v0",
+      "title": "AI Foundations – For Digital & Technical Profiles (V0)",
+      "provider": "Siemens Energy – Skillsoft",
+      "type": "curriculum",
+      "date": "2026-12-09",
+      "category": "ai-machine-learning",
+      "parent": null,
+      "file": "certificates/siemens/ai-foundations-digital-technical-profiles-v0.webp"
+    },
+    {
+      "id": "supervised-unsupervised-deep-learning",
+      "title": "Supervised, Unsupervised & Deep Learning",
+      "provider": "Siemens Energy – Skillsoft",
+      "type": "course",
+      "date": "2026-12-09",
+      "category": "ai-machine-learning",
+      "parent": "ai-foundations-digital-technical-v0",
+      "file": "certificates/siemens/supervised-unsupervised-deep-learning.webp"
+    },
+    {
+      "id": "computer-vision-ai-computer-vision",
+      "title": "Computer Vision: AI & Computer Vision",
+      "provider": "Siemens Energy – Skillsoft",
+      "type": "course",
+      "date": "2026-12-09",
+      "category": "ai-machine-learning",
+      "parent": "ai-foundations-digital-technical-v0",
+      "file": "certificates/siemens/computer-vision-ai-and-computer-vision.webp"
+    },
+    {
+      "id": "python-introduction",
+      "title": "Python Introduction",
+      "provider": "Siemens Energy – Skillsoft",
+      "type": "course",
+      "date": "2026-12-09",
+      "category": "ai-machine-learning",
+      "parent": "ai-foundations-digital-technical-v0",
+      "file": "certificates/siemens/python-introduction.webp"
+    },
+    {
+      "id": "recognizing-hallucinations-inaccuracies-and-bias-in-ai",
+      "title": "Recognizing Hallucinations, Inaccuracies, and Bias in AI",
+      "provider": "Siemens Energy – Skillsoft",
+      "type": "course",
+      "date": "2026-12-09",
+      "category": "ai-machine-learning",
+      "parent": "ai-foundations-digital-technical-v0",
+      "file": "certificates/siemens/recognizing-hallucinations-inaccuracies-and-bias-in-ai.webp"
+    },
+    {
+      "id": "ai-fundamentals-digital-technical-core",
+      "title": "AI Fundamentals for Digital & Technical Profiles – Core Curriculum",
+      "provider": "Siemens Energy – Skillsoft",
+      "type": "curriculum",
+      "date": "2026-12-09",
+      "category": "ai-machine-learning",
+      "parent": null,
+      "file": "certificates/siemens/ai-fundamentals-digital-technical-profiles-core.webp"
+    },
+    {
+      "id": "fundamentals-of-ai-ml-foundational-data-science-methods",
+      "title": "Fundamentals of AI & ML: Foundational Data Science Methods",
+      "provider": "Siemens Energy – Skillsoft",
+      "type": "course",
+      "date": "2026-12-09",
+      "category": "ai-machine-learning",
+      "parent": "ai-fundamentals-digital-technical-core",
+      "file": "certificates/siemens/fundamentals-of-ai-ml-foundational-data-science-methods.webp"
+    },
+    {
+      "id": "fundamentals-of-ai-ml-advanced-data-science-methods",
+      "title": "Fundamentals of AI & ML: Advanced Data Science Methods",
+      "provider": "Siemens Energy – Skillsoft",
+      "type": "course",
+      "date": "2026-12-09",
+      "category": "ai-machine-learning",
+      "parent": "ai-fundamentals-digital-technical-core",
+      "file": "certificates/siemens/fundamentals-of-ai-ml-advanced-data-science-methods.webp"
+    },
+    {
+      "id": "finetuning-your-chatgpt-prompts",
+      "title": "Finetuning Your ChatGPT Prompts",
+      "provider": "Siemens Energy – Skillsoft",
+      "type": "course",
+      "date": "2026-12-09",
+      "category": "ai-machine-learning",
+      "parent": "ai-fundamentals-digital-technical-core",
+      "file": "certificates/siemens/finetuning-your-chatgpt-prompts.webp"
+    },
+    {
+      "id": "implementing-robotic-process-automation",
+      "title": "Implementing Robotic Process Automation",
+      "provider": "Siemens Energy – Skillsoft",
+      "type": "course",
+      "date": "2026-12-09",
+      "category": "ai-machine-learning",
+      "parent": "ai-fundamentals-digital-technical-core",
+      "file": "certificates/siemens/implementing-robotic-process-automation.webp"
+    },
+    {
+      "id": "ai-foundations-business-v0",
+      "title": "AI Foundations – For Business & Non-technical Profiles (V0)",
+      "provider": "Siemens Energy – Skillsoft",
+      "type": "curriculum",
+      "date": "2026-12-09",
+      "category": "ai-machine-learning",
+      "parent": null,
+      "file": "certificates/siemens/ai-foundations-business-non-technical-profiles-v0.webp",
+      "alsoIncludes": [
+        "recognizing-hallucinations-inaccuracies-and-bias-in-ai"
+      ]
+    },
+    {
+      "id": "developing-an-ai-ml-data-strategy-aspects-of-a-robust-ai-strategy",
+      "title": "Developing an AI/ML Data Strategy: Aspects of a Robust AI Strategy",
+      "provider": "Siemens Energy – Skillsoft",
+      "type": "course",
+      "date": "2026-12-09",
+      "category": "ai-machine-learning",
+      "parent": "ai-foundations-business-v0",
+      "file": "certificates/siemens/developing-an-ai-ml-data-strategy.webp"
+    },
+    {
+      "id": "exploring-prompt-engineering-techniques",
+      "title": "Exploring Prompt Engineering Techniques",
+      "provider": "Siemens Energy – Skillsoft",
+      "type": "course",
+      "date": "2026-12-09",
+      "category": "ai-machine-learning",
+      "parent": "ai-foundations-business-v0",
+      "file": "certificates/siemens/exploring-prompt-engineering-techniques.webp"
+    },
+    {
+      "id": "ai-fundamentals-business-core",
+      "title": "AI Fundamentals for Business & Non-technical Profiles – Core Curriculum",
+      "provider": "Siemens Energy – Skillsoft",
+      "type": "curriculum",
+      "date": "2026-12-09",
+      "category": "ai-machine-learning",
+      "parent": null,
+      "file": "certificates/siemens/ai-fundamentals-business-non-technical-profiles-core.webp"
+    }
+  ]
+}
