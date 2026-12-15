@@ -112,6 +112,7 @@ It is a progressive web app in React and TypeScript on Supabase: Postgres with R
     tags: [".NET", "Arduino", "MQTT", "gRPC", "PostgreSQL", "Machine Learning"],
     color: "green",
     icon: "plant",
+    repo: "https://github.com/tomasz-grzeskowiak/plantify",
     details:
       "Plantify combines a sensor-equipped smart pot, a web dashboard and machine-learning predictions. The team implemented environmental monitoring, plant profiles and automated watering based on predicted pump duration. My documented contribution includes database design and IoT implementation: sensor payloads, MQTT communication and watering commands. Historical charts were only partially implemented; alerts, misting and manual watering remained future work.",
   },
