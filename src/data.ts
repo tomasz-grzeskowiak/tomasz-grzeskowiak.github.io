@@ -66,6 +66,25 @@ How it works: every AIS ship position the Danish Maritime Authority received in 
 The result: the share of boats out halves at a mean wave height of 1.46 m (95 % interval 1.41–1.50 m), so the 1.5 m from the literature holds in practice. The North Sea farms are workable on about a third of the days in winter and three quarters from April to August. Only aggregated counts are published: no vessel identifiers or single tracks, and at least 3 vessels behind every published number, checked by a test. A sister project to Danish Power Watch.`,
   },
   {
+    id: "rebite",
+    areas: ["software"],
+    badge: "Mobile web app",
+    thumb: "covers/rebite.svg",
+    title: "ReBite",
+    category: "Personal project · 2026 · Individual",
+    role: "Sole developer.",
+    description: "A food diary for takeaway orders: what you ordered, whether you’d order it again and what to change next time. Installs on any phone.",
+    tags: ["React", "TypeScript", "Supabase", "PostgreSQL", "PWA", "Tailwind CSS", "Vitest"],
+    color: "sand",
+    icon: "utensils",
+    repo: "https://github.com/tomasz-grzeskowiak/rebite",
+    demo: "https://rebite-woad.vercel.app",
+    details:
+      `Order takeaway from Wolt or Just Eat often enough and you forget which dish was great and which one you swore never to order again. ReBite remembers for you: log a meal in a few seconds with a star rating, one of three verdicts (ANOTHER!, Maybe, Never again) and a note for next time. Type a dish you’ve had before and your last rating and note come straight back.
+
+It is a progressive web app in React and TypeScript on Supabase: Postgres with Row Level Security, sign-in with an email link or code instead of a password, and private photo storage. It installs on Android and iPhone, opens instantly from a copy of the diary kept on the phone, and on Android a restaurant can be shared from the delivery app straight into a new entry. The code is open source under the MIT license; anyone can sign in to the live app with an email address and keep a private diary of their own.`,
+  },
+  {
     id: "bestiary",
     areas: ["software"],
     badge: "Live demo",
@@ -376,6 +395,17 @@ export const studies: Record<
       "The model has to fit the question: a plain S-curve read the lack of work in winter as a lower wave limit (0.89 m), and a ceiling for calm-weather activity fixed that. And privacy has to be designed in from the first step, not checked at the end: counts per area with at least 3 vessels, and never a total that would reveal the rest.",
     outcome: "Live website. Wave limit 1.46 m (95 % interval 1.41–1.50 m) from 2,465 vessel-days at Horns Rev; on four months it had not seen, the wave curve predicted the number of boats out to within 0.6 a day, against 1.6 for “same as yesterday”.",
   },
+  rebite: {
+    challenge: "Delivery apps remember what you ordered, but not whether it was any good, so the disappointing dish gets ordered twice and the great one gets forgotten.",
+    solution:
+      "A mobile-first diary: every order is a dish, a restaurant, a rating and a verdict, shown as favourites, restaurant pages and a searchable history, with your last verdict brought back when you log the same dish.",
+    contribution:
+      "Built on my own: the idea, the data model and security policies, the React app, sign-in, tests and deployment. The chef artwork was generated with AI for the project.",
+    architecture: ["React + TypeScript PWA", "Supabase Auth: email link or code", "Postgres with Row Level Security", "Private photo storage", "Vercel"],
+    learning:
+      "An app installed on an iPhone home screen keeps its own storage, apart from Safari, so the sign-in link in an email logs you in to the wrong place. A one-time code typed into the app itself fixes it.",
+    outcome: "Live on Vercel and in use, installable on Android and iPhone, with 25 unit tests in Vitest.",
+  },
   bestiary: {
     challenge: "At the table, players and game masters need to find a monster and read its stats in seconds.",
     solution:
@@ -444,7 +474,7 @@ export const skills: [string, string, string[]][] = [
 export const workStyle = ["Systematic", "Organised", "Pragmatic", "Knowledge sharing"];
 
 // ── Screenshots on project pages (files live in /public/shots) ──
-export type Shot = { src: string; caption: string; wide?: boolean; video?: boolean; tall?: boolean; chart?: boolean };
+export type Shot = { src: string; caption: string; anim?: boolean; wide?: boolean; video?: boolean; tall?: boolean; chart?: boolean };
 export const galleries: Record<string, { note: string; shots: Shot[]; title?: string; eyebrow?: string }> = {
   "dk-power-watch": {
     eyebrow: "DASHBOARD AND FINDINGS",
@@ -500,6 +530,23 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
       { src: "plantify-watering", caption: "Testing automatic watering: the pump moves water from the tank into the pot", video: true, tall: true },
       { src: "plantify-board", caption: "The sensor board: temperature and humidity, light, soil moisture, an ultrasonic water-level sensor and Wi-Fi", tall: true },
       { src: "plantify-workbench", caption: "Building it: firmware on the laptop, pump, tubing and sensors on the bench", tall: true },
+    ],
+  },
+  rebite: {
+    eyebrow: "THE APP",
+    title: "What it looks like",
+    note: "Captured with Playwright on a 390 px phone screen, in demo mode with sample orders. Click any image to open it full size.",
+    shots: [
+      { src: "rb-overview", caption: "Home, a new order that brings back what you thought last time, the ANOTHER! reaction and a restaurant page with an Order again button", wide: true },
+      { src: "rb-flow", caption: "Logging a meal in about 15 seconds, recorded in the app: name, restaurant, five stars, ANOTHER! and the chef’s reaction, then Save", anim: true, wide: true },
+      { src: "rb-add", caption: "Logging a meal: name, restaurant, stars and a verdict are enough; ANOTHER! adds it to Favourites with a cheer from the chef" },
+      { src: "rb-reactions", caption: "The chef reacts to every rating and verdict: five stars, Never again (flagged the next time you open that restaurant) and a maybe" },
+      { src: "rb-chef", caption: "The chef’s animated reactions for ANOTHER! and five stars, shown full screen in the app", anim: true },
+      { src: "rb-stickers", caption: "The chef’s sticker set: ANOTHER!, so good, a maybe, ordered, never again and welcome" },
+      { src: "rb-history", caption: "History with search and filters, grouped by month, and Favourites: every dish whose latest verdict is ANOTHER!" },
+      { src: "rb-restaurant", caption: "One restaurant: what to order again, maybe or skip, a link back to the delivery app, and the reminder when you log the same dish" },
+      { src: "rb-dark", caption: "Dark theme, following the phone’s setting or chosen in Profile" },
+      { src: "rb-signin", caption: "Sign-in with an email link or code, no password; Profile with theme, currency, chef reactions and a download of the whole diary" },
     ],
   },
   bestiary: {
@@ -572,6 +619,31 @@ export const deepDives: Record<string, DeepDive> = {
     },
     testing: "53 offline tests for the AIS parser, visits, weather, the wave limit and workable days, the next-day test, the farm dictionary and the privacy rules, run in CI on every push; a second workflow publishes the website.",
     source: "Simplified view of the pipeline, from public data to the published aggregates.",
+  },
+  rebite: {
+    features: [
+      { icon: "utensils", title: "Logged in seconds", body: "Meal, restaurant, stars and a verdict; photo, platform, date and price are optional. Restaurants and dishes you’ve ordered before are suggested as you type." },
+      { icon: "refresh", title: "Remembers what you thought", body: "Type a dish you’ve had before and your last rating, verdict and note appear before you rate it again, so you know what to change." },
+      { icon: "globe", title: "Order again", body: "Restaurant pages split dishes into order again, maybe and skip, with a link back to Wolt or Uber Eats. On Android, sharing a restaurant from the delivery app starts a new entry." },
+      { icon: "monitor", title: "An app on the phone", body: "Installable on Android and iPhone, opens instantly and can be browsed offline, light and dark themes, and the chef’s reactions stand still with Reduce motion." },
+    ],
+    engineering: [
+      { title: "Security in the database", body: "Every meal and photo belongs to one user, and Postgres Row Level Security enforces it, so the public key in the browser can’t read anyone else’s diary. Photos are shrunk to 1280 px in the browser, kept in a private bucket and served through short-lived signed URLs.", mine: true },
+      { title: "Passwordless sign-in that works on iPhone", body: "Supabase emails a sign-in link and a one-time code. A home-screen app on iPhone has its own storage apart from Safari, where the link would open, so the code typed into the app signs in the app itself.", mine: true },
+      { title: "One interface, two stores", body: "The screens talk to a small MealStore interface with a Supabase implementation and a localStorage one, so without keys the whole app runs as a demo. The latest list is also kept on the device, so the app opens instantly and works offline for reading.", mine: true },
+      { title: "Tested and deployed on every push", body: "25 Vitest unit tests cover formatting, dish grouping, both stores and reading links shared from delivery apps. Vercel builds and deploys every push to main.", mine: true },
+    ],
+    diagram: {
+      nodes: [
+        { icon: "monitor", tier: "Phone · PWA", title: "ReBite", parts: ["React + TypeScript", "Diary cached on the device"] },
+        { icon: "lock", tier: "Supabase", title: "Auth", parts: ["Email link or code", "No passwords"] },
+        { icon: "database", tier: "Supabase", title: "Postgres", parts: ["Meals table", "Row Level Security"] },
+        { icon: "layers", tier: "Supabase", title: "Storage", parts: ["Private photo bucket", "Signed URLs"] },
+      ],
+      links: ["sign in", "read and write", "photos"],
+    },
+    testing: "25 unit tests with Vitest and happy-dom for formatting, dish grouping, both stores and parsing of shared links.",
+    source: "Simplified view of the app and its Supabase backend. The app itself is hosted on Vercel.",
   },
   bestiary: {
     features: [

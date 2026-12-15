@@ -136,3 +136,13 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 - The CV is now a Word document in the portfolio style (white, navy, brass; Georgia headings), built by `cv/build.cjs` and saved as PDF by Word (`npm run cv`). It replaces the HTML CV (`cv/cv.html`, `cv/build.mjs`).
 - Downloadable as PDF and Word on the Experience page and in the contact card; new thumbnail.
 - Content: Omterra internship, five selected projects (DK Offshore Watch, Danish Power Watch, Self-Service Platform, Plantify, ML notebooks), grouped skills. The public CV has no phone number.
+
+## v3.2 — Certifications & Training
+- New "Certifications & Training" section on the Experience page: AZ-900 with its Credly badge, 85 Microsoft Learn certificates and 14 Siemens Energy / Skillsoft courses, grouped by topic. Every certificate opens as an image in the browser; none is downloaded.
+- The CV is offered as PDF only; the Word download is gone (`npm run cv` still writes both files).
+
+## v3.3 — ReBite
+- New project: ReBite, a food diary for takeaway orders (React, TypeScript, Supabase, PWA). Card first in "My own projects", with a cover, case study, system diagram, features and engineering highlights, plus links to the live app and the MIT-licensed code.
+- Gallery with screenshots from the app's demo mode and animated WebP: logging a meal from start to finish, the chef's reactions and the sticker set. Gallery images marked `anim` switch to a still frame with Reduce motion.
+- An odd last card in "My own projects" spans the full row.
+- Fix: on phones the Previous/Next pager on project pages no longer covers the page header.
