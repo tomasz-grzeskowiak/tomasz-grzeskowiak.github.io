@@ -1650,3 +1650,11 @@ html:not([data-theme="light"]) .cert-feature { background: #1f2430; border-color
   .ct-row { flex-direction: column; gap: 3px; }
   .ct-mods { padding-left: 14px; gap: 12px; }
 }
+/* v3.3: an odd last card in "My own projects" spans the full row */
+.study-grid.own-more > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 901px) {
+  .study-grid.own-more > :last-child:nth-child(odd) .project.row .thumb { width: calc(23% - 14px); }
+  .study-grid.own-more > :last-child:nth-child(odd) .project.row .project-copy { max-width: 620px; }
+}
+/* The phone menu rule `nav { position: absolute }` also caught the project pager; keep the pager in the page flow */
+@media (max-width: 640px) { nav.pager { position: static; box-shadow: none; } }

@@ -98,7 +98,10 @@ export default function ProjectPage({ p }: { p: Project }) {
                   <video src={`./shots/${sh.src}.mp4`} poster={`./shots/${sh.src}-poster.webp`} muted loop autoPlay playsInline aria-label={sh.caption} />
                 ) : (
                   <a href={`./shots/${sh.src}.webp`} target="_blank" rel="noopener noreferrer">
-                    <img src={`./shots/${sh.src}.webp`} alt={sh.caption} loading="lazy" />
+                    <picture>
+                      {sh.anim && <source srcSet={`./shots/${sh.src}-still.webp`} media="(prefers-reduced-motion: reduce)" />}
+                      <img src={`./shots/${sh.src}.webp`} alt={sh.caption} loading="lazy" />
+                    </picture>
                   </a>
                 )}
                 <figcaption>{sh.caption}</figcaption>
