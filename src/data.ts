@@ -104,6 +104,25 @@ Around that case sits the toolkit a project assistant uses every week: a 20-shee
 It is a progressive web app in React and TypeScript on Supabase: Postgres with Row Level Security, sign-in with an email link or code instead of a password, and private photo storage. It installs on Android and iPhone, opens instantly from a copy of the diary kept on the phone, and on Android a restaurant can be shared from the delivery app straight into a new entry. The code is open source under the MIT license; anyone can sign in to the live app with an email address and keep a private diary of their own.`,
   },
   {
+    id: "witch-and-whiskers",
+    areas: ["software"],
+    badge: "Play in the browser",
+    thumb: "covers/witch-and-whiskers.webp",
+    title: "Witch & Whiskers",
+    category: "Personal project · 2026 · Individual",
+    role: "Idea, story and game design; code written together with Claude.",
+    description: "A cosy turn-based roguelike in pixel art: a little witch and her cat chase a chaos creature through a cellar that changes every time.",
+    tags: ["JavaScript", "HTML Canvas", "Web Audio", "Python", "Pillow", "Playwright", "GitHub Actions"],
+    color: "purple",
+    icon: "paw",
+    repo: "https://github.com/tomasz-grzeskowiak/witch-and-whiskers",
+    demo: "https://tomasz-grzeskowiak.github.io/witch-and-whiskers/",
+    details:
+      `Elisabeth, a little witch in training, and her black cat Whiskers chase Grimble, a small chaos creature who stole the Family Grimoire, down into the magical cellar under the family kitchen. Every attempt builds nine floors from 20 themed rooms, with household monsters, four bosses who talk back and nine strangers on the stairs. When Elisabeth falls, Whiskers spends one of his nine lives to bring her home, and she tries again a little stronger.
+
+The game is plain JavaScript with no framework and no runtime dependencies, built into one 600 KB HTML file that also works offline. The rules live apart from the drawing and run in Node too, so a bot can play many attempts in seconds to check the balance, and a test builds 400 seeded routes to prove every floor can be finished. I came up with the idea, the story and the design, and directed the work; the code and texts were written together with Claude, and most sprites were made with an AI image generator and cleaned up into 32 px pixel art by a Python script.`,
+  },
+  {
     id: "bestiary",
     areas: ["software"],
     badge: "Live demo",
@@ -438,6 +457,17 @@ export const studies: Record<
       "An app installed on an iPhone home screen keeps its own storage, apart from Safari, so the sign-in link in an email logs you in to the wrong place. A one-time code typed into the app itself fixes it.",
     outcome: "Live on Vercel and in use, installable on Android and iPhone, with 25 unit tests in Vitest.",
   },
+  "witch-and-whiskers": {
+    challenge: "Make a small game that is cosy and funny, easy to understand from the first screen, and still worth replaying.",
+    solution:
+      "A turn-based roguelike where nothing moves while you think: a cellar built anew from a seed on every attempt, a cat with a mind of his own, charm or hex sides for every spell, and a kitchen home base that keeps your progress.",
+    contribution:
+      "My idea, story, characters and game design, and the direction of every change. The code and texts were written together with Claude; most sprites and the kitchen picture come from an AI image generator, cut and reduced to pixel art by my Python tools.",
+    architecture: ["Rules engine in JavaScript, also runs in Node", "Canvas drawing, texts and sound", "Python sprite and build tools", "One HTML file", "GitHub Pages"],
+    learning:
+      "Keeping the rules separate from the drawing pays off twice: the same code runs a balance bot in Node, and a route checker can prove that 400 random cellars can all be finished.",
+    outcome: "Playable in any browser and on a phone, published by GitHub Actions on every push, with a v1.0.0 release you can download as one file.",
+  },
   bestiary: {
     challenge: "At the table, players and game masters need to find a monster and read its stats in seconds.",
     solution:
@@ -596,6 +626,21 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
       { src: "rb-signin", caption: "Sign-in with an email link or code, no password; Profile with theme, currency, chef reactions and a download of the whole diary" },
     ],
   },
+  "witch-and-whiskers": {
+    eyebrow: "THE GAME",
+    title: "What it looks like",
+    note: "Screenshots and a recording of real play from the published game. Click any image to open it full size.",
+    shots: [
+      { src: "ww-kitchen", caption: "The kitchen, the family’s home base: Mama and Nana teach upgrades, and the trophy shelf fills with things brought home from the cellar", wide: true },
+      { src: "ww-play", caption: "A few turns in Nana’s Jam Pantry: Flame on a slime, Catnip sends Whiskers at a grumpy jam, and the broom finishes a bat", anim: true },
+      { src: "ww-board", caption: "Nana’s Jam Pantry: sticky jam on the floor, jars to break and a grumpy jam; every tool explains itself on the right" },
+      { src: "ww-boss", caption: "Professor Patchwork, a teddy bear sewn from failed experiments, introduces himself before the fight" },
+      { src: "ww-stranger", caption: "Madame Opaline, one of nine strangers on the stairs, offers a fortune or a look at the next rooms" },
+      { src: "ww-grimble", caption: "The Heart Beneath the House: the final fight with Grimble, who borrows a trick from every boss you met" },
+      { src: "ww-title", caption: "The title screen: one little witch, one mischievous cat, nine lives" },
+      { src: "ww-phone", caption: "The whole game works on a phone: tap the board in the direction you want to go", wide: true },
+    ],
+  },
   bestiary: {
     note: "Captured from the live app with Playwright, using D&D 5e SRD data.",
     shots: [
@@ -717,6 +762,31 @@ export const deepDives: Record<string, DeepDive> = {
     },
     testing: "25 unit tests with Vitest and happy-dom for formatting, dish grouping, both stores and parsing of shared links.",
     source: "Simplified view of the app and its Supabase backend. The app itself is hosted on Vercel.",
+  },
+  "witch-and-whiskers": {
+    features: [
+      { icon: "layers", title: "A cellar that is never the same", body: "Every attempt builds nine floors from 20 themed rooms, each with its own monsters and tricks: lightning every fourth turn, clocks that stop time, a cave lit only by the candles you light." },
+      { icon: "paw", title: "A cat with a mind of his own", body: "Whiskers hunts, naps, gets scared and sulks. Swap places with him, or throw Catnip and he knocks monsters into lava, water or jam. His nine lives bring Elisabeth home after a defeat." },
+      { icon: "dice", title: "Bosses, strangers and four endings", body: "King Jellybelly, Queen Silka, King Rattlebones and Professor Patchwork talk back; nine strangers on the stairs offer deals; charms or hexes decide which of four endings you get." },
+      { icon: "monitor", title: "Easy to pick up", body: "Turn-based, so nothing moves while you think. Everything on the board explains itself, new things get a tip, it plays on a phone and saves after every move." },
+    ],
+    engineering: [
+      { title: "Rules apart from the drawing", body: "The engine file holds only the rules and runs in the browser and in Node. Every event goes through one function, and all texts live in the UI layer, so the rules can be tested and played by a bot without a screen." },
+      { title: "Seeded, checked generation", body: "The route and every floor come from the attempt’s seed, so the same seed gives the same game. A test builds 400 routes and checks that rooms don’t repeat, bosses sit on the right floors and every monster, jar and staircase can be reached." },
+      { title: "Balance by bot", body: "A bot plays 150 players’ worth of attempts in seconds. The target, which the current numbers meet: half of them win after three defeats or fewer, hard enough to need the cat’s lives and never stuck." },
+      { title: "A pixel-art pipeline in Python", body: "Python and Pillow cut AI-generated sprite sheets into clean 32 and 48 px sprites with a 20-colour palette, draw two characters in code and pack everything into one atlas and one HTML file. Saves are upgraded step by step, so progress is never lost.", mine: true },
+    ],
+    diagram: {
+      nodes: [
+        { icon: "code", tier: "Rules · JavaScript", title: "engine.js", parts: ["Seeded rooms and floors", "Runs in Node too"] },
+        { icon: "monitor", tier: "Browser", title: "ui.js", parts: ["Canvas drawing", "Texts, sound, saves"] },
+        { icon: "layers", tier: "Build · Python", title: "Tools", parts: ["Sprite atlas", "One HTML file"] },
+        { icon: "globe", tier: "Hosting", title: "GitHub Pages", parts: ["Published on every push", "v1.0.0 release"] },
+      ],
+      links: ["events", "packed", "deployed"],
+    },
+    testing: "A route checker over 400 seeds, a balance bot, and Playwright browser tests for items, saving, encounters, charms, hexes and endings.",
+    source: "Simplified view of how the game is built and published.",
   },
   bestiary: {
     features: [

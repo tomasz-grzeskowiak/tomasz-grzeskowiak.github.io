@@ -159,3 +159,7 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 ## v3.6 — project order
 - "My own projects": BrickOps and ReBite as the large pair on top, Danish Power Watch and DK Offshore Watch side by side below, then Bestiary and Plantify.
 - Fix: large project pairs stack on phones instead of squeezing into two narrow columns.
+
+## v3.7 — Witch & Whiskers
+- New project: Witch & Whiskers, a cosy turn-based roguelike in pixel art, playable in the browser.
+- Cover from the game's title art, eight-image gallery with a recording of real play, case study and deep dive.

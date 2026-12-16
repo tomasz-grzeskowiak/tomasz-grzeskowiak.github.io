@@ -7,10 +7,10 @@ import Reveal from "./Reveal";
 
 const byId = (id: string) => projects.find((p) => p.id === id)!;
 // Visibility order: own projects, then work, then university projects (oldest last).
-// My own projects: BrickOps and ReBite first, the two energy projects side by side below, then Bestiary and Plantify.
+// My own projects: BrickOps and ReBite first, the two energy projects side by side below, then Bestiary, Plantify and Witch & Whiskers.
 const featured = ["brickops", "rebite"].map(byId);
 const energy = ["dk-power-watch", "dk-offshore-watch"].map(byId);
-const ownMore = ["bestiary", "plantify"].map(byId);
+const ownMore = ["bestiary", "plantify", "witch-and-whiskers"].map(byId);
 const work = ["self-service", "analytics"].map(byId);
 const more = ["self-service-docs", "eq-docs", "design"].map(byId);
 const study = ["ml-coursework", "viacalendar", "sep2", "sep1"].map(byId);
