@@ -66,6 +66,25 @@ How it works: every AIS ship position the Danish Maritime Authority received in 
 The result: the share of boats out halves at a mean wave height of 1.46 m (95 % interval 1.41–1.50 m), so the 1.5 m from the literature holds in practice. The North Sea farms are workable on about a third of the days in winter and three quarters from April to August. Only aggregated counts are published: no vessel identifiers or single tracks, and at least 3 vessels behind every published number, checked by a test. A sister project to Danish Power Watch.`,
   },
   {
+    id: "brickops",
+    areas: ["data", "automation"],
+    badge: "Live case study",
+    thumb: "covers/brickops.svg",
+    title: "BrickOps",
+    category: "Personal project · 2026 · Individual",
+    role: "Sole developer.",
+    description: "A project support kit for a manufacturing project: Excel, Power BI, governance and an interactive case study, all built on one dataset.",
+    tags: ["Excel", "Power BI", "DAX", "Power Query", "Python", "React", "TypeScript", "Power Platform"],
+    color: "purple",
+    icon: "chart",
+    repo: "https://github.com/tomasz-grzeskowiak/brickops",
+    demo: "https://tomasz-grzeskowiak.github.io/brickops/",
+    details:
+      `BrickOps follows one fictional strategic project from operating data to a steering committee decision. A moulding hall grew from 32 to 44 injection moulding machines, and the conveyor to sorting became the bottleneck: machines stop for 12.6% of their run time. Project PRJ-001 replaces the conveyor loop, which raises throughput by 14.5% for an expected €620k a year, a 3.0-year payback and an NPV of €2.3M.
+
+Around that case sits the toolkit a project assistant uses every week: a 20-sheet Excel workbook, a five-page Power BI report, a weekly status report and template, stage gates, RACI and process maps, SharePoint and Power Platform designs, an AI-assisted admin workflow with a person in the loop, and a steering committee deck. Every file comes from one synthetic dataset and one calculation module, so a number means the same thing everywhere. All companies, people and figures are fictional.`,
+  },
+  {
     id: "rebite",
     areas: ["software"],
     badge: "Mobile web app",
@@ -396,6 +415,18 @@ export const studies: Record<
       "The model has to fit the question: a plain S-curve read the lack of work in winter as a lower wave limit (0.89 m), and a ceiling for calm-weather activity fixed that. And privacy has to be designed in from the first step, not checked at the end: counts per area with at least 3 vessels, and never a total that would reveal the rest.",
     outcome: "Live website. Wave limit 1.46 m (95 % interval 1.41–1.50 m) from 2,465 vessel-days at Horns Rev; on four months it had not seen, the wave curve predicted the number of boats out to within 0.6 a day, against 1.6 for “same as yesterday”.",
   },
+  brickops: {
+    challenge:
+      "A strategic manufacturing project needs more than a plan: weekly status, risks, change requests and figures a steering committee can trust, consistent across Excel, Power BI and the slides.",
+    solution:
+      "One synthetic dataset and one calculation module generate every deliverable: an advanced Excel workbook, a Power BI report, a status report and governance pack, a steering committee deck, Power Platform designs and a case study website.",
+    contribution:
+      "Built on my own: the scenario, the data generator and capacity model, the Excel and Power BI builds, the governance documents, the Power Platform designs, the AI workflow and the website.",
+    architecture: ["Python generator, seed 42", "Calculation module", "Excel workbook + Power BI", "Status report, governance and deck", "React case study site"],
+    learning:
+      "A figure is only useful if it means the same thing everywhere. Generating every file from one dataset, and testing the website's TypeScript port against the Python results, made that true.",
+    outcome: "Public on GitHub with a live case study site; every push lints, tests, builds and deploys it.",
+  },
   rebite: {
     challenge: "Delivery apps remember what you ordered, but not whether it was any good, so the disappointing dish gets ordered twice and the great one gets forgotten.",
     solution:
@@ -532,6 +563,22 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
       { src: "plantify-workbench", caption: "Building it: firmware on the laptop, pump, tubing and sensors on the bench", tall: true },
     ],
   },
+  brickops: {
+    eyebrow: "THE KIT",
+    title: "What it looks like",
+    note: "From the live case study site, the Excel workbook, the Power BI report and the steering committee deck. All data is synthetic. Click any image to open it full size.",
+    shots: [
+      { src: "bo-flow", caption: "Material Flow Lab: switching scenarios moves the bottleneck from the conveyor to moulding, then to sorting, with throughput and the business case recalculated live", anim: true, wide: true },
+      { src: "bo-home", caption: "The case in one card: 104.5 boxes an hour today, 119.6 after the upgrade, and this week's decision for the steering committee" },
+      { src: "bo-case-study", caption: "The case study in nine steps, from moulding 101 and the equipment data to the decision" },
+      { src: "bo-portfolio", caption: "Portfolio view of 22 projects across 6 sites: budget against forecast and actual cost, health by the governance rules" },
+      { src: "bo-governance", caption: "Governance: the weekly cycle from register update to steering committee, a 5×5 risk heatmap and the live risk form" },
+      { src: "bo-powerbi", caption: "Power BI, Executive Overview: one of five pages on a star schema with 35 documented DAX measures", chart: true },
+      { src: "bo-excel", caption: "Excel dashboard: structured tables with dynamic arrays, PivotTables with slicers, Scenario Manager and Power Query", chart: true },
+      { src: "bo-deck", caption: "Steering committee deck, executive summary: ten slides from the problem to one decision", chart: true },
+      { src: "bo-mobile", caption: "The whole case study works on a phone" },
+    ],
+  },
   rebite: {
     eyebrow: "THE APP",
     title: "What it looks like",
@@ -619,6 +666,32 @@ export const deepDives: Record<string, DeepDive> = {
     },
     testing: "53 offline tests for the AIS parser, visits, weather, the wave limit and workable days, the next-day test, the farm dictionary and the privacy rules, run in CI on every push; a second workflow publishes the website.",
     source: "Simplified view of the pipeline, from public data to the published aggregates.",
+  },
+  brickops: {
+    features: [
+      { icon: "chart", title: "One dataset, every format", body: "22 projects, 6 sites, 72 risks and 12 months of equipment data, the same in the Excel workbook, the Power BI report, the deck, the status report and the website." },
+      { icon: "workflow", title: "Material Flow Lab", body: "Sliders and scenarios for the moulding hall and the transport line. An animated line shows where the bottleneck sits, and the business case is recalculated as you go." },
+      { icon: "lock", title: "Governance that runs every week", body: "Status rules, six stage gates, RACI, a 5×5 risk register and change requests with approval levels, plus a weekly status report and its template." },
+      { icon: "layers", title: "Power Platform designs", body: "SharePoint lists, four Power Automate flows and a Power Apps risk register written in Power Fx. Designed, not deployed; the website has a working web version of the form." },
+      { icon: "science", title: "AI with a person in the loop", body: "Meeting notes turn into decisions, actions and a draft status report, and a validator checks the AI draft against the project data before a person reviews it." },
+    ],
+    engineering: [
+      { title: "Excel built by code, finished in Excel", body: "Python (xlsxwriter) builds the 20 sheets; Excel automation then adds PivotTables, slicers, Power Query, Scenario Manager and What-If data tables. A verifier compares the values Excel calculated with the Python results.", mine: true },
+      { title: "Power BI as a project in Git", body: "A PBIP/PBIR project with a star schema, a calculated date table and 35 documented DAX measures. Opened and refreshed in Power BI Desktop, with its measures checked against the Excel totals.", mine: true },
+      { title: "One calculation, two languages", body: "The capacity model and business case live in one Python module. The website uses a TypeScript port, and 13 Vitest tests check it against reference results from Python.", mine: true },
+      { title: "Clean files, automatic deploy", body: "Office files are scrubbed of personal metadata before they are packaged for download. GitHub Actions lints, tests, builds and publishes the site on every push.", mine: true },
+    ],
+    diagram: {
+      nodes: [
+        { icon: "database", tier: "Python", title: "Generator", parts: ["Synthetic dataset", "Calculation module"] },
+        { icon: "chart", tier: "Analytics", title: "Excel + Power BI", parts: ["20-sheet workbook", "35 DAX measures"] },
+        { icon: "book", tier: "Governance", title: "Reports and deck", parts: ["Weekly status report", "Steering committee deck"] },
+        { icon: "monitor", tier: "Web · React", title: "Case study site", parts: ["Material Flow Lab", "Downloads"] },
+      ],
+      links: ["JSON + CSV", "same figures", "files to download"],
+    },
+    testing: "13 Vitest tests check the TypeScript calculations against Python reference results; a workbook verifier checks Excel's calculated values and its pivots, slicers, scenarios and Power Query.",
+    source: "Simplified view of how one dataset feeds every deliverable.",
   },
   rebite: {
     features: [
