@@ -146,3 +146,7 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 - Gallery with screenshots from the app's demo mode and animated WebP: logging a meal from start to finish, the chef's reactions and the sticker set. Gallery images marked `anim` switch to a still frame with Reduce motion.
 - An odd last card in "My own projects" spans the full row.
 - Fix: on phones the Previous/Next pager on project pages no longer covers the page header.
+
+## v3.4 — How I work
+- About me has a "How I work" section: six traits from my Predictive Index and Praice soft-skill assessments, each backed by something I have done, and an "At my best with" strip.
+- The four work-style tags left the "Beyond work" card; the unused home-page `traits` list is replaced by `howIWork`.

@@ -472,7 +472,6 @@ export const skills: [string, string, string[]][] = [
   ["Languages", "globe", ["English · C1", "Polish · native", "Danish · A2"]],
 ];
 
-export const workStyle = ["Systematic", "Organised", "Pragmatic", "Knowledge sharing"];
 
 // ── Screenshots on project pages (files live in /public/shots) ──
 export type Shot = { src: string; caption: string; anim?: boolean; wide?: boolean; video?: boolean; tall?: boolean; chart?: boolean };
@@ -972,10 +971,14 @@ export const volunteering = {
   period: "2013 — 2016",
 };
 
-// Home page: how I work, each trait with something that backs it up.
-export const traits: [string, string, string][] = [
-  ["Systematic", "route", "Health checks, runbooks and root-cause analysis from three years of 24/7 production support at Atos."],
-  ["Organised", "calendar", "Scrum Master in three university projects: clear plans, boards and hand-offs that keep a team moving."],
-  ["Pragmatic", "workflow", "The simplest solution that works, then measured: automation where it saves real hours, not for its own sake."],
-  ["Knowledge sharing", "book", "Technical documentation for users, administrators and developers, and design guidelines for the team."],
+// About page: how I work. Traits from my Predictive Index and Praice soft-skill assessments (2026), each backed by something I have done.
+export type WorkTrait = { icon: string; title: string; body: string; proof: string };
+export const howIWork: WorkTrait[] = [
+  { icon: "route", title: "Order out of chaos", body: "I map the problem, set up a clear structure and see the work through to the end.", proof: "Scrum Master in three university projects; runbooks and root-cause analysis for around 500 SQL Server instances at Atos." },
+  { icon: "workflow", title: "Routine is for machines", body: "Details matter to me, but repetitive manual work makes me impatient, so I automate it.", proof: "Self-Service Administration at Omterra, built with Power Apps and Power Automate." },
+  { icon: "lock", title: "Careful where it counts", body: "I check before I act and test before I ship, especially when real data and real users are involved.", proof: "Three years of 24/7 production support; 83 tests in Bestiary, 25 in ReBite, security enforced in the database." },
+  { icon: "users", title: "Better together", body: "I work with and through people: I listen, share the credit and put the team’s goal first.", proof: "Group projects at VIA and a two-person team at Omterra, where I am the primary developer." },
+  { icon: "book", title: "Knowledge sharing", body: "I explain complex things simply and write them down, so others can carry on without me.", proof: "Documentation for users, administrators and developers, and design guidelines for the team." },
+  { icon: "graduation", title: "Quick to learn", body: "New fields don’t scare me: I get up to speed fast and turn what I learn into working results.", proof: "From biotechnology and physiotherapy to databases and machine learning; around 100 certificates and courses, from Azure to Power Platform." },
 ];
+export const atMyBest = ["Clear goals", "Room to learn", "A team to build with", "Problems worth automating"];

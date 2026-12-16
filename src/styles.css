@@ -1658,3 +1658,14 @@ html:not([data-theme="light"]) .cert-feature { background: #1f2430; border-color
 }
 /* The phone menu rule `nav { position: absolute }` also caught the project pager; keep the pager in the page flow */
 @media (max-width: 640px) { nav.pager { position: static; box-shadow: none; } }
+
+/* v3.4: How I work on the About page */
+.work-card { padding: 34px; }
+.work-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.work-list .feature { flex-direction: column; gap: 0; }
+.work-list .feature .case-icon { margin-bottom: 14px; }
+.work-list .proof { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 13px; line-height: 1.5; }
+.best-with { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+.best-with .work-tags { margin-top: 0; }
+@media (max-width: 980px) { .work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .work-card { padding: 22px; } .work-list { grid-template-columns: 1fr; } }

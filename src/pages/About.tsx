@@ -1,5 +1,6 @@
 import { Download, HeartHandshake, Mail } from "lucide-react";
-import { profile, volunteering, workStyle } from "../data";
+import { atMyBest, howIWork, profile, volunteering } from "../data";
+import { iconFor } from "../components/icons";
 import Reveal from "../components/Reveal";
 import Story from "../components/Story";
 import Underline from "../components/Underline";
@@ -11,7 +12,7 @@ const interests = [
   ["Botany", "Plants at home, and the reason Plantify waters them on its own."],
 ];
 
-// About me: a personal introduction, the "My story" presentation, and life beyond work.
+// About me: a personal introduction, how I work, the "My story" presentation, and life beyond work.
 export default function About({ onFinish }: { onFinish: () => void }) {
   return (
     <>
@@ -44,6 +45,39 @@ export default function About({ onFinish }: { onFinish: () => void }) {
         </div>
       </Reveal>
 
+      <section id="how-i-work">
+        <SectionHead
+          eyebrow="HOW I WORK"
+          title={<>How I <Underline>work</Underline>.</>}
+          note="Six traits from my Predictive Index and Praice soft-skill assessments, each backed by something I’ve done."
+        />
+        <Reveal className="card work-card">
+          <div className="feature-list work-list">
+            {howIWork.map((t) => {
+              const I = iconFor(t.icon);
+              return (
+                <div key={t.title} className="feature">
+                  <span className="case-icon"><I size={18} /></span>
+                  <div>
+                    <h3>{t.title}</h3>
+                    <p>{t.body}</p>
+                    <p className="proof">{t.proof}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="best-with">
+            <span className="eyebrow">AT MY BEST WITH</span>
+            <div className="tags work-tags">
+              {atMyBest.map((w) => (
+                <span key={w}>{w}</span>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
       <section id="my-story">
         <SectionHead
           eyebrow="PRESENTATION"
@@ -65,11 +99,6 @@ export default function About({ onFinish }: { onFinish: () => void }) {
               </li>
             ))}
           </ul>
-          <div className="tags work-tags">
-            {workStyle.map((w) => (
-              <span key={w}>{w}</span>
-            ))}
-          </div>
         </Reveal>
         <Reveal className="card edu-card" delay={0.08}>
           <span className="eyebrow about-label">VOLUNTEERING</span>
