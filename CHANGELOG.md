@@ -150,3 +150,8 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 ## v3.4 — How I work
 - About me has a "How I work" section: six traits from my Predictive Index and Praice soft-skill assessments, each backed by something I have done, and an "At my best with" strip.
 - The four work-style tags left the "Beyond work" card; the unused home-page `traits` list is replaced by `howIWork`.
+
+## v3.5 — BrickOps
+- New project: BrickOps, a project support kit for a fictional manufacturing project (Excel, Power BI, governance, Power Platform designs, an interactive case study). First card in "My own projects", with a cover, case study, system diagram, features, engineering highlights and links to the live site and code.
+- Gallery from the live site, the Excel workbook, the Power BI report and the deck, with an animated Material Flow Lab (still frame with Reduce motion).
+- On dark project cards the "Open the live demo" button is brass so it stands out.

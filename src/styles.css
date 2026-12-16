@@ -1669,3 +1669,5 @@ html:not([data-theme="light"]) .cert-feature { background: #1f2430; border-color
 .best-with .work-tags { margin-top: 0; }
 @media (max-width: 980px) { .work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .work-card { padding: 22px; } .work-list { grid-template-columns: 1fr; } }
+/* v3.5: on a dark project card the primary button turns brass so it stands out */
+.purple .repo-links .button.primary, html:not([data-theme="light"]) .purple .repo-links .button.primary { background: #d8c39f; border-color: #d8c39f; color: #1d2230; }
