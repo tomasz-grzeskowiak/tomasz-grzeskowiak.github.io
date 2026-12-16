@@ -1671,3 +1671,7 @@ html:not([data-theme="light"]) .cert-feature { background: #1f2430; border-color
 @media (max-width: 640px) { .work-card { padding: 22px; } .work-list { grid-template-columns: 1fr; } }
 /* v3.5: on a dark project card the primary button turns brass so it stands out */
 .purple .repo-links .button.primary, html:not([data-theme="light"]) .purple .repo-links .button.primary { background: #d8c39f; border-color: #d8c39f; color: #1d2230; }
+/* v3.6: second large pair (energy projects) below BrickOps and ReBite */
+.feature-bento.energy-pair { margin-top: 16px; }
+/* the pair rule above beat the phone rule, so pairs stack on narrow screens again */
+@media (max-width: 760px) { .feature-bento.pair { grid-template-columns: 1fr; } }
