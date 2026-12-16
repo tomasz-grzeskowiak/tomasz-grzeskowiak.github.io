@@ -7,8 +7,10 @@ import Reveal from "./Reveal";
 
 const byId = (id: string) => projects.find((p) => p.id === id)!;
 // Visibility order: own projects, then work, then university projects (oldest last).
-const featured = ["dk-power-watch", "dk-offshore-watch"].map(byId);
-const ownMore = ["brickops", "rebite", "bestiary", "plantify"].map(byId);
+// My own projects: BrickOps and ReBite first, the two energy projects side by side below, then Bestiary and Plantify.
+const featured = ["brickops", "rebite"].map(byId);
+const energy = ["dk-power-watch", "dk-offshore-watch"].map(byId);
+const ownMore = ["bestiary", "plantify"].map(byId);
 const work = ["self-service", "analytics"].map(byId);
 const more = ["self-service-docs", "eq-docs", "design"].map(byId);
 const study = ["ml-coursework", "viacalendar", "sep2", "sep1"].map(byId);
@@ -44,6 +46,13 @@ export default function ProjectsGrid() {
       </Reveal>
       <div className="feature-bento pair">
         {featured.map((p, i) => (
+          <Reveal key={p.id} delay={i * 0.06}>
+            <ProjectCard p={p} variant="large" dim={!matches(p)} />
+          </Reveal>
+        ))}
+      </div>
+      <div className="feature-bento pair energy-pair">
+        {energy.map((p, i) => (
           <Reveal key={p.id} delay={i * 0.06}>
             <ProjectCard p={p} variant="large" dim={!matches(p)} />
           </Reveal>

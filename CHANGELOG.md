@@ -155,3 +155,7 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 - New project: BrickOps, a project support kit for a fictional manufacturing project (Excel, Power BI, governance, Power Platform designs, an interactive case study). First card in "My own projects", with a cover, case study, system diagram, features, engineering highlights and links to the live site and code.
 - Gallery from the live site, the Excel workbook, the Power BI report and the deck, with an animated Material Flow Lab (still frame with Reduce motion).
 - On dark project cards the "Open the live demo" button is brass so it stands out.
+
+## v3.6 — project order
+- "My own projects": BrickOps and ReBite as the large pair on top, Danish Power Watch and DK Offshore Watch side by side below, then Bestiary and Plantify.
+- Fix: large project pairs stack on phones instead of squeezing into two narrow columns.
