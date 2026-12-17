@@ -59,7 +59,8 @@ React 19 · TypeScript · Vite · Tailwind CSS 4 · Motion · Lucide icons · Ne
 
 - **One data file.** All content lives in [`src/data.ts`](src/data.ts): profile, experience, skills, projects, case studies, galleries and deep dives. Adding a project means adding data, not markup.
 - **Hash routing.** `#/`, `#/projects`, `#/experience`, `#/about` and `#/project/<id>`, so every page works on GitHub Pages without a server and can be linked directly.
-- **Static and fast.** No backend and no tracking. Images are WebP, covers are hand-made SVG.
+- **Share pages.** Link previews (LinkedIn, Slack, Teams, messengers) never see the part of a link after `#`, so a small Vite plugin in [`vite.config.ts`](vite.config.ts) writes a page for every project at `/p/<id>/` with its own title, description and preview picture, and sends visitors on to the project. The **Copy link to share** button on a project page copies that link.
+- **Static and fast.** No backend and no tracking. Images are WebP, covers are hand-made SVG. The serif font is cut down to the weights and letters the site uses ([`scripts/subset-fonts.py`](scripts/subset-fonts.py)), so a first visit loads about 160 KB of fonts instead of 430 KB, and the text looks the same.
 - **Deployed by GitHub Actions.** [`deploy.yml`](.github/workflows/deploy.yml) type-checks, builds and publishes `dist/` to GitHub Pages on every push to `main`.
 
 ![Experience: the CV at the top](docs/screenshots/experience.webp)
@@ -73,6 +74,7 @@ npm install
 npm run dev       # development server
 npm run build     # type check and production build in dist/
 npm run preview   # serve the production build
+npm run og        # redraw the link preview pictures in public/og/ (uses Microsoft Edge)
 ```
 
 Uses Node.js 22, the same version as the deploy workflow.
@@ -86,11 +88,14 @@ src/
   pages/            Home, Projects, Experience, About, ProjectPage
   components/       project cards, system diagrams, timeline, presentation player, animations
   styles.css        theme variables (light and dark) and all styles
+  fonts.css, fonts/ small Newsreader files made by scripts/subset-fonts.py
 public/
   covers/           project covers (SVG)
+  og/               link preview pictures, 1200 x 630 (home.jpg and one per project)
   shots/            screenshots and charts on project pages (WebP)
   Tomasz_Grzeskowiak_CV.pdf
 cv/                 CV generator (Word file), its photo and the Word-to-PDF script
+scripts/            og-cards.cjs (link preview pictures) and subset-fonts.py (small font files)
 docs/screenshots/   screenshots for this README
 ```
 

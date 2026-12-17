@@ -288,7 +288,7 @@ const S: Scene[] = [
       <It x={560} y={430} s={1} a="fade" d={0.6} step={st}><div className="st-arrow">→</div></It>
       <It x={650} y={240} s={2} a="drop" step={st}><Turbine /></It>
       <It x={500} y={680} w={540} s={2} a="fade" d={0.3} step={st}>
-        <div className="st-org">Omterra</div>
+        <div className="st-org">Omterra<small>formerly Siemens Gamesa · Siemens Energy</small></div>
       </It>
       <It x={1000} y={260} w={500} s={3} a="right" step={st}>
         <Card>

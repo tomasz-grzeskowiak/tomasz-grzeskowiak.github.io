@@ -1060,7 +1060,7 @@ export const deepDives: Record<string, DeepDive> = {
 // ── Current internship highlight on the homepage ──
 export const internship = {
   title: "Digitalization Developer",
-  org: "Omterra",
+  org: "Omterra (formerly Siemens Gamesa · Siemens Energy)",
   meta: "Internship · 2026",
   summary:
     "I build internal tools and automation on the Power Platform, with a strong focus on access, governance and documentation.",

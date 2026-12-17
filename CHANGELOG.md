@@ -177,3 +177,10 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 
 ## v3.10 — Daffy
 - Witch & Whiskers: Daffy, a little lost mutt, in the overview, the features and the gallery (a new picture of what he does), and the gallery retaken from the new version of the game.
+
+## v3.11 — Easier to share, quicker to load
+- Home: three selected projects under "What I do" (BrickOps, ReBite and Witch & Whiskers), a "See my work" button and a "Download CV" button in the hero, and an up-to-date text on the Projects card.
+- Omterra is named as "Omterra (formerly Siemens Gamesa · Siemens Energy)" in the hero, on the Experience page, in About me, in the presentation, in the page description and in the CV (PDF, Word file and the thumbnail made again).
+- Link previews: a 1200 × 630 picture for the site (photo, name and role) instead of the square photo, and one for every project in `public/og/`, drawn by `npm run og`.
+- Share pages: every project has a link at `/p/<id>/` that shows its own title, description and picture in LinkedIn, Slack, Teams and messengers, then opens the project. A "Copy link to share" button on each project page copies it.
+- Fonts: the serif font is cut down to the weights and letters the site uses (`scripts/subset-fonts.py`). A first visit loads 157 KB of fonts instead of 432 KB, and the text looks the same.

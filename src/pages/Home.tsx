@@ -1,4 +1,4 @@
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight, Download, Play } from "lucide-react";
 import { profile, projects } from "../data";
 import Reveal from "../components/Reveal";
 
@@ -15,13 +15,14 @@ const timeline = [
   ["2019", "SQL Server DBA", "Atos"],
 ];
 const covers = ["dkpower", "offshore", "plantify"];
+// Selected work: three of my own projects, in the same order as on the projects page.
+const picks = ["brickops", "rebite", "witch-and-whiskers"].map((id) => projects.find((p) => p.id === id)!);
 
-// Home: name and role, what I do, one case study, and the way to the other pages.
+// Home: name and role, what I do, three projects and one case study, and the way to the other pages.
 export default function Home() {
   const links = [
     ["GitHub", profile.github],
     ["LinkedIn", profile.linkedin],
-    ["Download CV", profile.cv],
     ["Email", profile.email && "mailto:" + profile.email],
   ].filter((l): l is [string, string] => Boolean(l[1]));
   return (
@@ -36,9 +37,19 @@ export default function Home() {
             <p className="ed-role">Software Engineer, specialising in Machine Learning &amp; AI Engineering</p>
             <p className="ed-edu">BEng Software Engineering<i>·</i>VIA University College</p>
             <p className="ed-lead">
-              Digitalization Developer at Omterra, with three years of enterprise IT behind me as a SQL Server DBA. I build
-              reliable data and automation for wind energy.
+              Digitalization Developer at Omterra (formerly Siemens Gamesa · Siemens Energy), with three years of enterprise
+              IT behind me as a SQL Server DBA. I build reliable data and automation for wind energy.
             </p>
+            <div className="ed-actions">
+              <a className="button primary" href="#/projects">
+                See my work <ArrowRight size={16} />
+              </a>
+              {profile.cv && (
+                <a className="button" href={profile.cv} download="Tomasz_Grzeskowiak_CV.pdf">
+                  <Download size={16} /> Download CV
+                </a>
+              )}
+            </div>
             <p className="ed-links">
               {links.map(([label, href], i) => (
                 <span key={label}>
@@ -46,7 +57,6 @@ export default function Home() {
                   <a
                     href={href}
                     {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    {...(label === "Download CV" ? { download: "Tomasz_Grzeskowiak_CV.pdf" } : {})}
                   >
                     {label}
                   </a>
@@ -69,6 +79,30 @@ export default function Home() {
             <p className="ed-tools">{tools}</p>
           </Reveal>
         ))}
+      </section>
+
+      <section id="selected-work" className="ed-work">
+        <div className="ed-head">
+          <h2>Selected work</h2>
+          <p>Three of my own projects, live to try. All {projects.length} are on the projects page.</p>
+        </div>
+        <div className="explore-grid">
+          {picks.map((p, i) => (
+            <Reveal key={p.id} delay={i * 0.06} className="explore-wrap">
+              <a className="card explore-tile work-tile" href={"#/project/" + p.id}>
+                <div className="explore-art work-art" aria-hidden="true">
+                  <img src={`./${p.thumb}`} alt="" />
+                </div>
+                <div className="explore-copy">
+                  <span className="eyebrow">{p.badge}</span>
+                  <h3>{p.title}</h3>
+                  <p>{p.description}</p>
+                  <span className="explore-link">View the case study <ArrowRight size={15} /></span>
+                </div>
+              </a>
+            </Reveal>
+          ))}
+        </div>
       </section>
 
       <Reveal>
@@ -104,7 +138,7 @@ export default function Home() {
               <div className="explore-copy">
                 <span className="eyebrow">{projects.length} projects</span>
                 <h3>Projects</h3>
-                <p>Data and energy, a live D&amp;D app, IoT and ML, enterprise tools and university systems.</p>
+                <p>Manufacturing support, a food diary app, a pixel-art game, energy forecasts, enterprise tools and university systems.</p>
                 <span className="explore-link">See all projects <ArrowRight size={15} /></span>
               </div>
             </a>
