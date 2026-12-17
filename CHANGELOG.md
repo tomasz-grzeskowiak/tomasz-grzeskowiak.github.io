@@ -173,3 +173,4 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 - Five new pictures in the game's gallery, made by the game's own screenshot tool: eight rooms with their tricks, a sheet of everyone who lives in the cellar, the twelve items, the skill choice between a charm and a hex, and the game in Polish.
 - Two more features on the page: charms and hexes, and things to find.
 - A short dedication at the end of the project overview.
+- Witch & Whiskers credits reworded: my design, development and play-testing first, AI-assisted development named once as the way it was built.
