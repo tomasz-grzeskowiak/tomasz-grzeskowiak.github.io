@@ -462,7 +462,7 @@ export const studies: Record<
     solution:
       "A turn-based roguelike where nothing moves while you think: a cellar built anew from a seed on every attempt, a cat with a mind of his own, charm or hex sides for every spell that lead to four endings, a kitchen home base that keeps your progress, and a Daily Cellar that is the same for everybody.",
     contribution:
-      "Everything, built on my own with AI-assisted development: the idea, the story and characters, the game design and the balance targets, a specification for every feature, and play-testing and review of every change. I also set up the quality checks: the route checker, the balance bot and the browser tests.",
+      "Everything, on my own: the idea, the story and characters, the game design and the balance targets, a specification for every feature, and play-testing and review of every change. I also set up the quality checks: the route checker, the balance bot and the browser tests.",
     architecture: ["Rules engine in JavaScript, also runs in Node", "Canvas drawing, texts and sound", "Python sprite and build tools", "One HTML file", "GitHub Pages"],
     learning:
       "Keeping the rules separate from the drawing pays off twice: the same code runs a balance bot in Node, and a route checker can prove that 400 random cellars can all be finished.",
