@@ -110,7 +110,7 @@ It is a progressive web app in React and TypeScript on Supabase: Postgres with R
     thumb: "covers/witch-and-whiskers.webp",
     title: "Witch & Whiskers",
     category: "Personal project · 2026 · Individual",
-    role: "Idea, story and game design; code written together with Claude.",
+    role: "Sole developer and game designer, building with AI-assisted development.",
     description: "A cosy turn-based roguelike in pixel art: a little witch and her cat chase a chaos creature through a cellar that changes every time. In English and Polish.",
     tags: ["JavaScript", "HTML Canvas", "Web Audio", "Python", "Pillow", "Playwright", "GitHub Actions"],
     color: "purple",
@@ -120,7 +120,7 @@ It is a progressive web app in React and TypeScript on Supabase: Postgres with R
     details:
       `The Little Witch, a witch in training, and her black cat Whiskers chase Grimble, a small chaos creature who stole the Family Grimoire, down into the magical cellar under the family kitchen. Every attempt builds nine floors from 20 themed rooms, with household monsters, four bosses who talk back and nine strangers on the stairs. When she falls, Whiskers spends one of his nine lives to bring her home, and she tries again a little stronger. Four endings decide where Grimble ends up: at the family table, back in his jar, as Keeper of the Cellar, or, in the secret one, given one of the cat's lives. A Daily Cellar gives everybody the same cellar each day, and the whole game switches between English and Polish.
 
-The game is plain JavaScript with no framework and no runtime dependencies, built into one 700 KB HTML file that also works offline. The rules live apart from the drawing and run in Node too, so a bot can play many attempts in seconds to check the balance, and a test builds 400 seeded routes to prove every floor can be finished. I came up with the idea, the story and the design, and directed the work; the code and texts were written together with Claude. Most sprites were made with an AI image generator and cleaned up into 32 px pixel art by a Python script; Grimble, Professor Patchwork and the classic monsters are drawn in code. The game is for Elżbietka, my niece and goddaughter: the real little witch.`,
+The game is plain JavaScript with no framework and no runtime dependencies, built into one 700 KB HTML file that also works offline. The rules live apart from the drawing and run in Node too, so a bot can play many attempts in seconds to check the balance, and a test builds 400 seeded routes to prove every floor can be finished. I designed the whole game, from the story and characters to the rules and the balance targets, and built it with AI-assisted development: I specified every feature, play-tested and reviewed every change, and set up the checks that keep it working. Most sprites start as AI-generated art that a Python pipeline turns into 32 px pixel art; Grimble, Professor Patchwork and the classic monsters are drawn in code. The game is for Elżbietka, my niece and goddaughter: the real little witch.`,
   },
   {
     id: "bestiary",
@@ -462,7 +462,7 @@ export const studies: Record<
     solution:
       "A turn-based roguelike where nothing moves while you think: a cellar built anew from a seed on every attempt, a cat with a mind of his own, charm or hex sides for every spell that lead to four endings, a kitchen home base that keeps your progress, and a Daily Cellar that is the same for everybody.",
     contribution:
-      "My idea, story, characters and game design, and the direction of every change. The code and texts were written together with Claude; most sprites and the kitchen picture come from an AI image generator, cut and reduced to pixel art by my Python tools.",
+      "Everything, built on my own with AI-assisted development: the idea, the story and characters, the game design and the balance targets, a specification for every feature, and play-testing and review of every change. I also set up the quality checks: the route checker, the balance bot and the browser tests.",
     architecture: ["Rules engine in JavaScript, also runs in Node", "Canvas drawing, texts and sound", "Python sprite and build tools", "One HTML file", "GitHub Pages"],
     learning:
       "Keeping the rules separate from the drawing pays off twice: the same code runs a balance bot in Node, and a route checker can prove that 400 random cellars can all be finished.",
@@ -780,9 +780,9 @@ export const deepDives: Record<string, DeepDive> = {
       { icon: "monitor", title: "Easy to pick up", body: "Turn-based, so nothing moves while you think. Everything on the board explains itself, new things get a tip, it plays on a phone and saves after every move." },
     ],
     engineering: [
-      { title: "Rules apart from the drawing", body: "The engine file holds only the rules and runs in the browser and in Node. Every event goes through one function, and all texts live in the UI layer, so the rules can be tested and played by a bot without a screen." },
-      { title: "Seeded, checked generation", body: "The route and every floor come from the attempt’s seed, so the same seed gives the same game. The Daily Cellar seeds from the date, so everybody plays the same cellar without a server. A test builds 400 routes and checks that rooms don’t repeat, bosses sit on the right floors and every monster, jar and staircase can be reached." },
-      { title: "Balance by bot", body: "A bot plays 150 players’ worth of attempts in seconds. The target, which the current numbers meet for gentle, mighty and mixed players alike: half of them win after three defeats or fewer, hard enough to need the cat’s lives and never stuck. It also measures how long boss fights last." },
+      { title: "Rules apart from the drawing", body: "The engine file holds only the rules and runs in the browser and in Node. Every event goes through one function, and all texts live in the UI layer, so the rules can be tested and played by a bot without a screen.", mine: true },
+      { title: "Seeded, checked generation", body: "The route and every floor come from the attempt’s seed, so the same seed gives the same game. The Daily Cellar seeds from the date, so everybody plays the same cellar without a server. A test builds 400 routes and checks that rooms don’t repeat, bosses sit on the right floors and every monster, jar and staircase can be reached.", mine: true },
+      { title: "Balance by bot", body: "A bot plays 150 players’ worth of attempts in seconds. The target, which the current numbers meet for gentle, mighty and mixed players alike: half of them win after three defeats or fewer, hard enough to need the cat’s lives and never stuck. It also measures how long boss fights last.", mine: true },
       { title: "A pixel-art pipeline in Python", body: "Python and Pillow cut AI-generated sprite sheets into clean 32 and 48 px sprites with a 20-colour palette, draw Grimble, Professor Patchwork and the classic monsters in code, and pack everything into one atlas and one HTML file. Saves are upgraded step by step, so progress is never lost.", mine: true },
     ],
     diagram: {
