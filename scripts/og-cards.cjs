@@ -1,5 +1,5 @@
 // Draws the link preview pictures (1200 x 630) that LinkedIn, Slack, Teams and messengers show for a link:
-// public/og/home.jpg for the site, and public/og/<id>.jpg for every project (used by the pages in /p/<id>/).
+// public/og/portfolio.jpg for the site, and public/og/<id>.jpg for every project (used by the pages in /p/<id>/).
 // Run after changing a project's title, description or cover:  npm run og   (uses Microsoft Edge)
 const fs = require("fs");
 const path = require("path");
@@ -54,7 +54,19 @@ p{font-size:22px;line-height:1.5;color:#525866;margin-top:18px;display:-webkit-b
 .cover{width:468px;aspect-ratio:16/10;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(29,34,48,.55);transform:rotate(1.5deg);background:#fff}
 .cover img{width:100%;height:100%;object-fit:cover;display:block}
 .photo{width:400px;height:520px;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(29,34,48,.5)}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}`;
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.pf-card{position:relative;width:1200px;height:630px;display:grid;grid-template-columns:600px 600px;overflow:hidden;color:#f7f3ee;
+  background:radial-gradient(900px 620px at 8% 0%,#2c3346 0%,transparent 62%),radial-gradient(700px 520px at 100% 100%,#3a3020 0%,transparent 62%),linear-gradient(160deg,#141823,#1d2230)}
+.pf-copy{display:flex;flex-direction:column;padding:72px 0 62px 76px}
+.pf-copy .rule{background:#d8c39f}
+.pf-copy .eyebrow{color:#d8c39f;font-size:15px}
+.pf-copy h1{font:400 140px/.92 News,Georgia,serif;letter-spacing:-.04em;margin-top:30px;color:#f7f3ee}
+.pf-role{font:italic 400 36px/1.2 News,Georgia,serif;color:#d8c39f;margin-top:26px}
+.pf-copy p{font-size:22px;color:rgba(247,243,238,.74);margin-top:14px}
+.pf-url{margin-top:auto;font:500 16px/1 Mono,monospace;letter-spacing:.04em;color:rgba(247,243,238,.62)}
+.pf-fan{position:relative}
+.pf-fan img{position:absolute;left:50%;top:50%;width:390px;aspect-ratio:16/10;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 34px 60px -22px rgba(0,0,0,.75);transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r))}`;
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const page = (copy, art) => `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body><div class="card"><div class="copy">${copy}</div><div class="art">${art}</div></div></body></html>`;
@@ -73,16 +85,16 @@ const image = (file) => dataUrl(path.join(ROOT, "public", file), file.endsWith("
     console.log("wrote public/og/" + name);
   };
 
+  // The site's own card: a title and three project covers, no portrait.
+  const fan = [["brickops.svg", "-18px", "-112px", "-7deg"], ["dkpower.svg", "70px", "-4px", "4deg"], ["rebite.svg", "0px", "112px", "-2deg"]]
+    .map(([f, x, y, r]) => `<img src="${image("covers/" + f)}" style="--x:${x};--y:${y};--r:${r}" alt="">`).join("");
   await shoot(
-    page(
-      `<div class="rule"></div><div class="eyebrow">Portfolio</div>
-       <h1 class="name">Tomasz<br>Grześkowiak</h1>
-       <div class="role">Software Engineer, specialising in Machine Learning &amp; AI Engineering</div>
-       <p>Digitalization Developer at Omterra (formerly Siemens Gamesa · Siemens Energy), with three years as a SQL Server DBA at Atos before that.</p>
-       <div class="foot"><span>tomasz-grzeskowiak.github.io</span></div>`,
-      `<div class="photo"><img src="${image("portrait.webp")}" alt=""></div>`,
-    ),
-    "home.jpg",
+    `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body><div class="pf-card">
+      <div class="pf-copy"><div class="rule"></div><div class="eyebrow">Tomasz Grześkowiak</div><h1>Portfolio</h1>
+        <div class="pf-role">Data, AI &amp; enterprise automation</div><p>Software engineer: projects, case studies and CV</p>
+        <div class="pf-url">tomasz-grzeskowiak.github.io</div></div>
+      <div class="pf-fan">${fan}</div></div></body></html>`,
+    "portfolio.jpg",
   );
   for (const p of projects) {
     await shoot(

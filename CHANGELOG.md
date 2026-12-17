@@ -184,3 +184,12 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 - Link previews: a 1200 × 630 picture for the site (photo, name and role) instead of the square photo, and one for every project in `public/og/`, drawn by `npm run og`.
 - Share pages: every project has a link at `/p/<id>/` that shows its own title, description and picture in LinkedIn, Slack, Teams and messengers, then opens the project. A "Copy link to share" button on each project page copies it.
 - Fonts: the serif font is cut down to the weights and letters the site uses (`scripts/subset-fonts.py`). A first visit loads 157 KB of fonts instead of 432 KB, and the text looks the same.
+
+## v3.12 — My story, rebuilt
+- My story (About me) plays by itself in about 1½ minutes. A click or the space bar pauses it, Back, Next and the chapter dots still work, and a thin line shows when the next step comes. With "reduce motion" turned on, it waits for Play.
+- Eight chapters instead of nine, each labelled "Chapter N · years". Documentation and design guidelines are now part of the Omterra chapter.
+- Real project covers instead of the smiley boxes: VIA Pets, VIA Hotel, VIA Calendar and Plantify in chapter 4, and a new chapter 6 with my own projects (Danish Power Watch, DK Offshore Watch, BrickOps, ReBite, the D&D bestiary and Witch & Whiskers).
+- The last slide has buttons: See my projects, Download CV and Email me.
+- A text version: the default on phones, and "Read as text" on bigger screens, with the project covers as links. The words of both versions come from `story` in `src/data.ts`.
+- The play button on the poster no longer covers the photo.
+- Link preview for the site (`public/og/portfolio.jpg`): the word "Portfolio", the field and three project covers, instead of the photo.

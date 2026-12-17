@@ -82,7 +82,7 @@ export default function About({ onFinish }: { onFinish: () => void }) {
         <SectionHead
           eyebrow="PRESENTATION"
           title={<>My <Underline>story</Underline>.</>}
-          note="Nine short chapters: my background, my journey and what drives me."
+          note="Eight short chapters: my background, my work, my own projects and what’s next."
         />
         <Reveal>
           <Story onFinish={onFinish} />
