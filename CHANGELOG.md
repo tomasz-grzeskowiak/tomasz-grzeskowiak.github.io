@@ -168,3 +168,7 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 - The game's page follows version 1.1: the Little Witch, four endings by name, the Daily Cellar, English and Polish, the split kitchen shop, a 700 KB file and the v1.1.0 release.
 - Gallery retaken from the new version, with a Daily Cellar screenshot in place of the title screen, and the gameplay clip recorded as browser video so the new board motion shows.
 - Balance text: gentle, mighty and mixed players now need about the same number of tries.
+
+## v3.9 — Witch & Whiskers in more detail
+- Five new pictures in the game's gallery, made by the game's own screenshot tool: eight rooms with their tricks, a sheet of everyone who lives in the cellar, the twelve items, the skill choice between a charm and a hex, and the game in Polish.
+- Two more features on the page: charms and hexes, and things to find.
