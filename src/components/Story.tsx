@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
-import { ArrowLeft, ArrowRight, Maximize, Minimize, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, Download, FileText, Mail, Maximize, Minimize, Pause, Play, RotateCcw } from "lucide-react";
+import { profile, projects, story } from "../data";
 
 /* ───────────────────────────── Palette ───────────────────────────── */
 const K = {
@@ -19,6 +20,7 @@ function It({ s = 0, u, a = "up", d = 0, x, y, w, z, step, children, className =
     <div
       className={`st-it st-${a}${on ? " on" : ""}${gone ? " gone" : ""} ${className}`}
       style={{ left: x, top: y, width: w, zIndex: z, ["--d" as string]: `${d}s`, ...style }}
+      inert={!on}
     >
       {children}
     </div>
@@ -40,18 +42,6 @@ const Eyes = ({ cx, cy, g = 26, r = 7 }: { cx: number; cy: number; g?: number; r
 const Smile = ({ cx, cy, w = 16 }: { cx: number; cy: number; w?: number }) => (
   <path d={`M${cx - w / 2} ${cy} q${w / 2} ${w * 0.45} ${w} 0`} stroke={K.ink} strokeWidth="3.5" fill="none" strokeLinecap="round" />
 );
-
-function Box({ w, h, c, dc, label }: { w: number; h: number; c: string; dc: string; label?: string }) {
-  return (
-    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
-      <rect width={w} height={h} rx={Math.min(24, h * 0.22)} fill={c} />
-      <rect width={w} height={Math.max(14, h * 0.14)} rx={Math.max(7, h * 0.07)} fill={dc} />
-      <Eyes cx={w / 2} cy={h * 0.52} g={Math.min(34, w * 0.22)} r={Math.min(9, h * 0.07 + 3)} />
-      <Smile cx={w / 2} cy={h * 0.52 + 20} w={Math.min(20, w * 0.12)} />
-      {label && <text x={w / 2} y={h - 12} textAnchor="middle" fontSize="15" fontWeight="800" fill={K.ink} opacity=".75">{label}</text>}
-    </svg>
-  );
-}
 
 const Flask = () => (
   <svg width="230" height="300" viewBox="0 0 230 300" aria-hidden="true">
@@ -109,30 +99,6 @@ const Cap = () => (
     <circle cx="190" cy="126" r="11" fill={K.peach} />
   </svg>
 );
-function Pot() {
-  return (
-    <svg width="260" height="340" viewBox="0 0 260 340" aria-hidden="true">
-      <path d="M130 170 C 128 120, 126 80, 132 30" stroke="#2f6b3a" strokeWidth="7" fill="none" strokeLinecap="round" />
-      {[[92, 105, -35], [172, 80, 30], [98, 50, -20], [160, 135, 40], [136, 22, 5]].map(([x, y, r], i) => (
-        <ellipse key={i} cx={x} cy={y} rx="44" ry="21" fill={i % 2 ? K.greenD : K.green} transform={`rotate(${r} ${x} ${y})`} />
-      ))}
-      <rect x="28" y="168" width="204" height="26" rx="9" fill="#6b7077" />
-      <path d="M38 190 L222 190 L202 320 Q200 332 188 332 L72 332 Q60 332 58 320 Z" fill="#5b6066" />
-      {Array.from({ length: 14 }).map((_, i) => <line key={i} x1={52 + i * 12.5} y1="196" x2={62 + i * 10.5} y2="326" stroke="#4a4f55" strokeWidth="3" />)}
-      <rect x="95" y="240" width="70" height="66" rx="10" fill="#2d3135" />
-      <rect x="99" y="268" width="62" height="34" rx="7" fill="#3fbf7a" className="st-water" />
-    </svg>
-  );
-}
-function Waves() {
-  return (
-    <svg width="120" height="180" viewBox="0 0 120 180" aria-hidden="true">
-      {[30, 52, 74].map((r, k) => (
-        <path key={r} d={`M20 ${90 - r} A ${r} ${r} 0 0 1 20 ${90 + r}`} stroke={K.green} strokeWidth="7" fill="none" strokeLinecap="round" className="st-wave" style={{ ["--fd" as string]: `${k * 0.35}s` }} />
-      ))}
-    </svg>
-  );
-}
 function Turbine() {
   return (
     <svg width="230" height="420" viewBox="0 0 230 420" aria-hidden="true">
@@ -180,26 +146,55 @@ const Stat = ({ v, l }: { v: string; l: string }) => (
   <div className="st-stat"><b>{v}</b><span>{l}</span></div>
 );
 
+/* A project's own cover, title and a short line (its badge unless told otherwise). */
+function project(id: string) {
+  const p = projects.find((x) => x.id === id);
+  if (!p) throw new Error(`Unknown project: ${id}`);
+  return p;
+}
+const Tile = ({ id, line }: { id: string; line?: string }) => {
+  const p = project(id);
+  return (
+    <figure className="st-cover">
+      <img src={p.thumb} alt="" />
+      <figcaption><b>{p.title}</b><span>{line ?? p.badge}</span></figcaption>
+    </figure>
+  );
+};
+
 /* ───────────────────────────── Scenes ───────────────────────────── */
-type Scene = { name: string; steps: number; render: (step: number) => ReactNode };
-const chapters = [
+// The words come from `story` in data.ts, which the text version shows too. `times` says how long
+// each step stays on screen while the presentation plays by itself (one entry per step, from 0).
+const C = story;
+type Ctx = { poster: boolean; done: () => void };
+type Scene = { steps: number; times: number[]; render: (step: number, ctx: Ctx) => ReactNode };
+const timeline = [
   { y: "2011", t: "Science" }, { y: "2019", t: "Enterprise IT" }, { y: "2024", t: "Denmark & VIA" },
-  { y: "2026", t: "Industry" }, { y: "Now", t: "What's next" },
+  { y: "2026", t: "Industry" }, { y: "Now", t: "What’s next" },
 ];
+const STUDY: [string, string][] = [["sep1", "2024 · Java"], ["sep2", "2025 · Client/server"], ["viacalendar", "2025 · C# + Java, gRPC"]];
+const OWN = C[6].projects ?? [];
+const STAGE_COVERS = [...STUDY.map(([id]) => id), "plantify", ...OWN].map((id) => project(id).thumb ?? "");
 
 const S: Scene[] = [
   {
-    name: "Hello", steps: 2, render: (st) => (<>
-      <It x={110} y={190} a="fade" step={st}><div className="st-kick">A personal introduction</div></It>
+    steps: 2, times: [3000, 2500, 3500], render: (st, { poster }) => (<>
+      <It x={110} y={190} a="fade" step={st}><div className="st-kick">{C[0].kicker}</div></It>
       <It x={110} y={235} d={0.1} step={st}><div className="st-hero">Hi, I’m <span>Tomasz.</span></div></It>
       <It x={110} y={420} d={0.25} step={st}><div className="st-sub">Data · AI · Enterprise automation</div></It>
-      <It x={110} y={500} s={1} step={st}>
-        <div className="st-row"><Pill>Science background</Pill><Pill>Enterprise IT</Pill><Pill>Software engineering</Pill></div>
-      </It>
+      {poster ? (
+        <It x={110} y={496} step={st}>
+          <span className="st-playpill"><i><Play fill="currentColor" size={28} /></i>Play my story <small>{LEN}</small></span>
+        </It>
+      ) : (
+        <It x={110} y={500} s={1} step={st}>
+          <div className="st-row"><Pill>Science background</Pill><Pill>Enterprise IT</Pill><Pill>Software engineering</Pill></div>
+        </It>
+      )}
       <It x={1080} y={150} a="pop" d={0.2} step={st}><Float><Orbit size={400} /></Float></It>
       <It x={110} y={640} w={1380} s={2} a="fade" step={st}>
         <div className="st-chapters">
-          {chapters.map((c, i) => (
+          {timeline.map((c, i) => (
             <div key={c.t} className="st-ch" style={{ ["--d" as string]: `${0.15 + i * 0.12}s` }}>
               <span className="st-ch-dot">{c.y}</span><span>{c.t}</span>
             </div>
@@ -209,8 +204,8 @@ const S: Scene[] = [
     </>),
   },
   {
-    name: "Science and people", steps: 3, render: (st) => (<>
-      <Head k="Chapter 1 · Where it started" t="From science to people" step={st} />
+    steps: 3, times: [2500, 3200, 3500, 3500], render: (st) => (<>
+      <Head k={C[1].kicker} t={C[1].title} step={st} />
       <It x={120} y={300} a="pop" step={st}><Float><Flask /></Float></It>
       <It x={360} y={300} a="pop" d={0.15} step={st}><Float fd={0.8}><Helix /></Float></It>
       <It x={330} y={640} s={2} a="pop" step={st}><Float fd={0.4}><Heart /></Float></It>
@@ -220,14 +215,14 @@ const S: Scene[] = [
       <It x={760} y={450} w={740} s={2} a="right" step={st}>
         <Card><div className="st-yr">2013–2020</div><h3>Massage therapy · MSc Physiotherapy</h3><p>Working with people, and seeing problems from their side.</p></Card>
       </It>
-      <It x={760} y={650} w={740} s={3} step={st}>
+      <It x={760} y={690} w={740} s={3} step={st}>
         <div className="st-cap">Complex systems first, <em>then the human side of problems.</em></div>
       </It>
     </>),
   },
   {
-    name: "Enterprise IT", steps: 3, render: (st) => (<>
-      <Head k="Chapter 2 · 2019–2022" t="SQL Server DBA at Atos" step={st} />
+    steps: 3, times: [2500, 3000, 3000, 4000], render: (st) => (<>
+      <Head k={C[2].kicker} t={C[2].title} step={st} />
       <It x={140} y={250} a="drop" step={st}><Rack /></It>
       <It x={560} y={270} s={1} a="pop" step={st}><Stat v="~500" l="SQL Server instances in the environment I supported" /></It>
       <It x={1030} y={270} s={2} a="pop" step={st}><Stat v="12 TB+" l="the largest databases I looked after" /></It>
@@ -238,11 +233,11 @@ const S: Scene[] = [
     </>),
   },
   {
-    name: "Denmark and VIA", steps: 3, render: (st) => (<>
-      <Head k="Chapter 3 · A new chapter" t="Back to university, in Denmark" step={st} />
+    steps: 3, times: [2200, 3000, 3500, 3500], render: (st) => (<>
+      <Head k={C[3].kicker} t={C[3].title} step={st} />
       <It x={0} y={0} s={1} a="fade" step={st} z={0}>
         <svg width="1600" height="900" aria-hidden="true">
-          <path id="flight" d="M330 650 C 420 430, 640 380, 760 330" stroke="rgba(255,255,255,.45)" strokeWidth="5" strokeDasharray="4 14" strokeLinecap="round" fill="none" />
+          <path d="M330 650 C 420 430, 640 380, 760 330" stroke="rgba(255,255,255,.45)" strokeWidth="5" strokeDasharray="4 14" strokeLinecap="round" fill="none" />
           <circle r="11" fill={K.peach}><animateMotion dur="2.6s" repeatCount="indefinite" path="M330 650 C 420 430, 640 380, 760 330" /></circle>
         </svg>
       </It>
@@ -258,39 +253,32 @@ const S: Scene[] = [
     </>),
   },
   {
-    name: "Learning by building", steps: 3, render: (st) => (<>
-      <Head k="Chapter 4 · Learning by building" t="Every semester, a bigger system" step={st} />
-      {[["VIA Pets", K.peach, K.peachD], ["VIA Hotel", K.sky, K.skyD], ["VIA Calendar", K.lav, K.lavD]].map(([n, c, dc], i) => (
-        <It key={n} x={110 + i * 210} y={560 - i * 110} s={1} a="drop" d={i * 0.15} step={st}>
-          <Float fd={i * 0.5}><Box w={170} h={130} c={c} dc={dc} label={n} /></Float>
-        </It>
+    steps: 3, times: [2200, 4500, 3500, 3500], render: (st) => (<>
+      <Head k={C[4].kicker} t={C[4].title} step={st} />
+      {STUDY.map(([id, line], i) => (
+        <It key={id} x={110 + i * 330} y={600 - i * 85} w={300} s={1} a="drop" d={i * 0.18} step={st}><Tile id={id} line={line} /></It>
       ))}
-      <It x={110} y={730} w={700} s={1} a="fade" d={0.5} step={st}><div className="st-note">Java → client/server → distributed C# + Java with gRPC</div></It>
-      <It x={860} y={300} s={2} a="pop" step={st}><Float><Pot /></Float></It>
-      <It x={1110} y={340} s={2} a="fade" d={0.4} step={st}><Waves /></It>
-      <It x={1240} y={300} w={280} s={2} a="right" d={0.5} step={st}>
-        <Card><div className="st-yr">2026 · Plantify</div><h3>Smart pot</h3><p>Sensors, MQTT, .NET, gRPC and machine learning.</p></Card>
-      </It>
-      <It x={860} y={700} w={660} s={3} step={st}>
-        <div className="st-row" style={{ justifyContent: "flex-start" }}><Pill c={K.green}>IoT</Pill><Pill c={K.sky}>Backend</Pill><Pill c={K.lav}>Machine learning</Pill><Pill c={K.peach}>Scrum Master</Pill></div>
+      <It x={1100} y={330} w={400} s={2} a="pop" step={st}><Tile id="plantify" line="2026 · IoT + machine learning" /></It>
+      <It x={110} y={262} w={980} s={3} step={st}>
+        <div className="st-row"><Pill c={K.green}>IoT</Pill><Pill c={K.sky}>Backend</Pill><Pill c={K.lav}>Machine learning</Pill><Pill c={K.peach}>Scrum Master in three projects</Pill></div>
       </It>
     </>),
   },
   {
-    name: "Industry", steps: 3, render: (st) => (<>
-      <Head k="Chapter 5 · 2026" t="From university to industry" step={st} />
-      <It x={100} y={280} w={420} s={1} a="left" step={st}>
+    steps: 4, times: [2200, 3000, 3200, 4000, 4000], render: (st) => (<>
+      <Head k={C[5].kicker} t={C[5].title} step={st} />
+      <It x={100} y={260} w={420} s={1} a="left" step={st}>
         <Card>
           <div className="st-yr">Recruitment case</div><h3>Power BI reporting</h3>
           <div className="st-bars">{[60, 90, 45, 110, 80, 130].map((h, i) => <i key={i} style={{ height: h, ["--d" as string]: `${0.3 + i * 0.1}s` }} />)}</div>
         </Card>
       </It>
-      <It x={560} y={430} s={1} a="fade" d={0.6} step={st}><div className="st-arrow">→</div></It>
-      <It x={650} y={240} s={2} a="drop" step={st}><Turbine /></It>
-      <It x={500} y={680} w={540} s={2} a="fade" d={0.3} step={st}>
+      <It x={560} y={410} s={1} a="fade" d={0.6} step={st}><div className="st-arrow">→</div></It>
+      <It x={650} y={215} s={2} a="drop" step={st}><Turbine /></It>
+      <It x={500} y={650} w={540} s={2} a="fade" d={0.3} step={st}>
         <div className="st-org">Omterra<small>formerly Siemens Gamesa · Siemens Energy</small></div>
       </It>
-      <It x={1000} y={260} w={500} s={3} a="right" step={st}>
+      <It x={1000} y={230} w={500} s={3} a="right" step={st}>
         <Card>
           <div className="st-yr">Digitalization Developer</div><h3>Self-service and automation</h3>
           {["Onboarding", "Access management", "Offboarding"].map((t, i) => (
@@ -298,58 +286,48 @@ const S: Scene[] = [
           ))}
         </Card>
       </It>
+      <It x={100} y={782} s={4} a="pop" step={st}><div className="st-mdtag">.md</div></It>
+      <It x={245} y={770} w={1255} s={4} d={0.15} step={st}>
+        <div className="st-cap" style={{ textAlign: "left" }}>Documentation and design guidelines, <em>for people and for AI tools.</em></div>
+      </It>
     </>),
   },
   {
-    name: "Beyond code", steps: 2, render: (st) => (<>
-      <Head k="Chapter 6 · Beyond writing code" t="Making solutions easy to use and maintain" step={st} />
-      {[0, 1, 2].map((i) => (
-        <It key={i} x={170 + i * 34} y={300 + i * 20} a="drop" d={i * 0.12} step={st} z={i}>
-          <div className="st-page">{[140, 110, 150, 90, 130, 100].map((w, k) => <i key={k} style={{ width: w }} />)}</div>
+    steps: 2, times: [2500, 4500, 5000], render: (st) => (<>
+      <Head k={C[6].kicker} t={C[6].title} step={st} />
+      {OWN.map((id, i) => (
+        <It key={id} x={90 + (i % 3) * 380} y={235 + Math.floor(i / 3) * 312} w={340} s={1 + Math.floor(i / 3)} a="pop" d={(i % 3) * 0.15} step={st}>
+          <Tile id={id} />
         </It>
       ))}
-      <It x={540} y={330} s={0} a="fade" d={0.5} step={st}><div className="st-mdtag">.md</div></It>
-      <It x={860} y={290} s={1} a="pop" step={st}>
-        <Card w={260} style={{ textAlign: "center" }}><div className="st-aa">Aa</div><p>Design guidelines</p></Card>
-      </It>
-      {[K.lav, K.green, K.peach, K.sky].map((c, i) => (
-        <It key={c} x={1160 + i * 22} y={280 + i * 70} s={1} a="right" d={0.2 + i * 0.1} step={st}>
-          <div className="st-swatch" style={{ background: c }} />
-        </It>
-      ))}
-      <It x={170} y={760} w={1300} s={2} step={st}>
-        <div className="st-cap" style={{ textAlign: "left" }}>Documentation for users, administrators and developers, and guidelines written <em>for people and for AI tools.</em></div>
+      <It x={1275} y={235} a="pop" d={0.2} step={st}><Float cls="st-float st-tilt"><D20 /></Float></It>
+      <It x={1260} y={540} w={260} s={2} a="right" d={0.45} step={st}>
+        <div className="st-stack"><div className="st-yr">Interests</div><Pill c={K.lav}>Fantasy</Pill><Pill c={K.sky}>Science fiction</Pill><Pill c={K.peach}>Games</Pill><Pill c={K.green}>Botany</Pill></div>
       </It>
     </>),
   },
   {
-    name: "For fun", steps: 2, render: (st) => (<>
-      <Head k="Chapter 7 · Building for fun" t="Fantasy, science fiction, games and botany" step={st} />
-      <It x={160} y={300} a="pop" step={st}><Float cls="st-float st-tilt"><D20 /></Float></It>
-      <It x={460} y={330} a="pop" d={0.15} step={st}><Float fd={0.6}><Box w={150} h={120} c={K.green} dc={K.greenD} label="botany" /></Float></It>
-      <It x={300} y={590} a="pop" d={0.3} step={st}><Float fd={1.1}><Box w={150} h={120} c={K.sky} dc={K.skyD} label="sci-fi" /></Float></It>
-      <It x={860} y={260} w={600} s={1} a="right" step={st}>
-        <Card>
-          <div className="st-mm">Monster Manual</div>
-          <div className="st-statgrid">{[["STR", 21], ["DEX", 9], ["CON", 15], ["INT", 18], ["WIS", 15], ["CHA", 18]].map(([k, v]) => <div key={k}><b>{k}</b><span>{v}</span></div>)}</div>
-        </Card>
-      </It>
-      <It x={860} y={640} w={600} s={2} step={st}>
-        <div className="st-cap" style={{ textAlign: "left" }}>A D&D bestiary connects my interests <em>with software.</em></div>
-      </It>
-    </>),
-  },
-  {
-    name: "Let's build", steps: 1, render: (st) => (<>
-      <It x={110} y={210} a="fade" step={st}><div className="st-kick">What drives me</div></It>
-      <It x={110} y={255} w={900} d={0.1} step={st}><div className="st-hero" style={{ fontSize: 112 }}>Let’s build <span>something.</span></div></It>
-      <It x={110} y={560} w={860} s={1} step={st}>
+    steps: 1, times: [2500, 0], render: (st, { done }) => (<>
+      <It x={110} y={220} a="fade" step={st}><div className="st-kick">{C[7].kicker}</div></It>
+      <It x={110} y={265} w={900} d={0.1} step={st}><div className="st-hero" style={{ fontSize: 112 }}>Let’s build <span>something.</span></div></It>
+      <It x={110} y={520} w={900} s={1} step={st}>
         <div className="st-row" style={{ justifyContent: "flex-start" }}><Pill c={K.lav}>Structured</Pill><Pill c={K.green}>Practical</Pill><Pill c={K.sky}>Reliable</Pill><Pill c={K.peach}>Team player</Pill></div>
       </It>
-      <It x={1080} y={220} a="pop" d={0.2} step={st}><Float><Orbit size={380} /></Float></It>
+      <It x={110} y={640} w={960} s={1} d={0.25} step={st}>
+        <div className="st-actions" onClick={(e) => e.stopPropagation()}>
+          <a className="st-btn primary" href="#/projects" onClick={(e) => { e.preventDefault(); done(); }}>See my projects <ArrowRight size={28} /></a>
+          <a className="st-btn" href={profile.cv} download><Download size={26} /> Download CV</a>
+          <a className="st-btn" href={`mailto:${profile.email}`}><Mail size={26} /> Email me</a>
+        </div>
+      </It>
+      <It x={1080} y={250} a="pop" d={0.2} step={st}><Float><Orbit size={380} /></Float></It>
     </>),
   },
 ];
+
+// How long the whole presentation plays, to the nearest half minute ("1½ min").
+const HALVES = Math.max(1, Math.round(S.reduce((sum, s) => sum + s.times.reduce((a, b) => a + b, 0), 0) / 30000));
+const LEN = `${Math.floor(HALVES / 2) || ""}${HALVES % 2 ? "½" : ""} min`;
 
 /* ───────────────────────────── Player ───────────────────────────── */
 function useFit(ref: RefObject<HTMLDivElement | null>) {
@@ -366,33 +344,100 @@ function useFit(ref: RefObject<HTMLDivElement | null>) {
   return k;
 }
 
+function useMedia(query: string) {
+  const [on, setOn] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const change = () => setOn(mq.matches);
+    change();
+    mq.addEventListener("change", change);
+    return () => mq.removeEventListener("change", change);
+  }, [query]);
+  return on;
+}
+
+const exitFull = async () => {
+  if (document.fullscreenElement) await document.exitFullscreen().catch(() => undefined);
+};
+
 const STARS = Array.from({ length: 60 }).map((_, i) => {
   const r = (n: number) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
   return { x: r(1) * 1600, y: r(2) * 900, s: 2 + r(3) * 3.5, d: r(4) * 4 };
 });
 
-function Stage({ scene, step, playing }: { scene: number; step: number; playing: boolean }) {
+function Stage({ scene, step, ctx, children }: { scene: number; step: number; ctx: Ctx; children?: ReactNode }) {
   const wrap = useRef<HTMLDivElement>(null);
   const k = useFit(wrap);
   return (
     <div className="st-wrap" ref={wrap}>
       <div className="st-stage" style={{ transform: `translate(-50%, -50%) scale(${k})` }}>
         {STARS.map((s, i) => <i key={i} className="st-star" style={{ left: s.x, top: s.y, width: s.s, height: s.s, ["--fd" as string]: `${s.d}s` }} />)}
-        <section key={playing ? scene : "poster"} className="st-scene" aria-label={S[scene].name}>
-          {S[scene].render(step)}
+        <section key={ctx.poster ? "poster" : scene} className="st-scene" aria-label={C[scene].title}>
+          {S[scene].render(step, ctx)}
         </section>
       </div>
+      {children}
+    </div>
+  );
+}
+
+/* The same story as plain text: the default on phones, and one click away on bigger screens. */
+function StoryText({ onPlay, onProjects }: { onPlay: () => void; onProjects: () => void }) {
+  const end = C.length - 1;
+  return (
+    <div className="st-text">
+      <div className="st-text-top">
+        <span>{C.length} chapters</span>
+        <button type="button" className="button" onClick={onPlay}><Play size={15} /> Watch the presentation · {LEN}</button>
+      </div>
+      <ol className="st-tl">
+        {C.map((c, i) => (
+          <li key={c.title}>
+            <div className="st-tl-kick">{c.kicker}</div>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+            {c.projects && (
+              <div className="st-tl-work">
+                {c.projects.map((id) => {
+                  const p = project(id);
+                  return (
+                    <a key={id} href={"#/project/" + id}>
+                      <img src={p.thumb} alt="" loading="lazy" decoding="async" />
+                      <span>{p.title}</span>
+                    </a>
+                  );
+                })}
+              </div>
+            )}
+            {i === end && (
+              <div className="st-tl-actions">
+                <a className="button primary" href="#/projects" onClick={(e) => { e.preventDefault(); onProjects(); }}>See my projects <ArrowRight size={16} /></a>
+                <a className="button" href={profile.cv} download><Download size={16} /> Download CV</a>
+                <a className="button" href={`mailto:${profile.email}`}><Mail size={16} /> Email me</a>
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
 
 export default function Story({ onFinish }: { onFinish: () => void }) {
+  const narrow = useMedia("(max-width: 700px)");
+  const reduce = useMedia("(prefers-reduced-motion: reduce)");
+  const [pick, setPick] = useState<"show" | "text" | null>(null);
+  const mode = pick ?? (narrow ? "text" : "show");
   const [playing, setPlaying] = useState(false);
+  const [auto, setAuto] = useState(false);
   const [si, setSi] = useState(0);
   const [st, setSt] = useState(0);
   const [full, setFull] = useState(false);
+  const [seen, setSeen] = useState(true);
   const root = useRef<HTMLDivElement>(null);
   const last = S.length - 1;
+  const atEnd = si === last && st === S[last].steps;
+  const running = playing && auto && !atEnd && seen;
 
   const next = useCallback(() => {
     if (st < S[si].steps) setSt(st + 1);
@@ -402,22 +447,15 @@ export default function Story({ onFinish }: { onFinish: () => void }) {
     if (st > 0) setSt(st - 1);
     else if (si > 0) { setSi(si - 1); setSt(S[si - 1].steps); }
   }, [si, st]);
+  const toggle = useCallback(() => { if (!atEnd) setAuto((a) => !a); }, [atEnd]);
 
-  useEffect(() => {
-    if (!playing) return;
-    const key = (e: KeyboardEvent) => {
-      if (!root.current?.contains(document.activeElement)) return;
-      if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); next(); }
-      if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prev(); }
-    };
-    const fs = () => setFull(Boolean(document.fullscreenElement));
-    window.addEventListener("keydown", key);
-    document.addEventListener("fullscreenchange", fs);
-    return () => { window.removeEventListener("keydown", key); document.removeEventListener("fullscreenchange", fs); };
-  }, [playing, next, prev]);
-
-  useEffect(() => { if (playing) root.current?.focus({ preventScroll: true }); }, [playing]);
-
+  // Plays by itself, unless the visitor asked the system for less motion: then it waits for Play.
+  const start = () => { setSi(0); setSt(0); setPlaying(true); setAuto(!reduce); };
+  const replay = () => { setSi(0); setSt(0); setAuto(true); };
+  const done = async () => { await exitFull(); setPlaying(false); setAuto(false); onFinish(); };
+  const toText = async () => { await exitFull(); setAuto(false); setPick("text"); };
+  const bringIn = useRef(false);
+  const toShow = () => { bringIn.current = true; setPick("show"); start(); };
   const toggleFull = async () => {
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
@@ -425,41 +463,96 @@ export default function Story({ onFinish }: { onFinish: () => void }) {
     } catch { setFull(false); }
   };
 
-  const start = () => { setSi(0); setSt(0); setPlaying(true); };
-  const atEnd = si === last && st === S[last].steps;
+  // Arrows step through; space pauses and plays, unless a button or link has the focus.
+  useEffect(() => {
+    if (!playing || mode !== "show") return;
+    const key = (e: KeyboardEvent) => {
+      const r = root.current, el = document.activeElement;
+      if (!r || !(el instanceof HTMLElement) || !r.contains(el)) return;
+      if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); next(); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prev(); }
+      else if (e.key === " " && !el.closest("a, button")) { e.preventDefault(); toggle(); }
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [playing, mode, next, prev, toggle]);
+
+  useEffect(() => {
+    const fs = () => setFull(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", fs);
+    return () => document.removeEventListener("fullscreenchange", fs);
+  }, []);
+
+  // The presentation holds while it is mostly scrolled out of view.
+  useEffect(() => {
+    const el = root.current;
+    if (!el || !playing) return;
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [playing, mode]);
+
+  // Focus the player when it starts; coming from the text version, also scroll it fully into view.
+  useEffect(() => {
+    if (!playing || mode !== "show") return;
+    root.current?.focus({ preventScroll: true });
+    if (bringIn.current) {
+      bringIn.current = false;
+      root.current?.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+    }
+  }, [playing, mode, reduce]);
+
+  // Fetch the project covers early, so they are ready when their chapter comes up.
+  useEffect(() => {
+    if (!playing) return;
+    for (const src of STAGE_COVERS) { const im = new Image(); im.src = src; }
+  }, [playing]);
+
+  if (mode === "text") return <StoryText onPlay={toShow} onProjects={onFinish} />;
 
   return (
-    <div className={"st-root" + (full ? " is-full" : "")} ref={root} tabIndex={-1} aria-label="Interactive personal presentation">
+    <div className={"st-root" + (full ? " is-full" : "")} ref={root} tabIndex={-1} aria-label={`My story, a presentation in ${S.length} chapters`}>
       {playing ? (
-        <div className="st-click" onClick={next}>
-          <Stage scene={si} step={st} playing />
+        <div className="st-click" onClick={toggle}>
+          <Stage scene={si} step={st} ctx={{ poster: false, done }}>
+            {!atEnd && (
+              <i key={`${si}.${st}`} className={"st-prog" + (running ? "" : " held")} style={{ animationDuration: `${S[si].times[st]}ms` }} onAnimationEnd={next} aria-hidden="true" />
+            )}
+            {!auto && !atEnd && <span className="st-paused" aria-hidden="true"><Pause size={13} /> Paused</span>}
+          </Stage>
         </div>
       ) : (
-        <button type="button" className="st-poster" onClick={start} aria-label="Play My Story presentation">
-          <Stage scene={0} step={S[0].steps} playing={false} />
-          <span className="st-play"><Play fill="currentColor" size={40} /></span>
+        <button type="button" className="st-poster" onClick={start} aria-label={`Play the presentation, about ${LEN}`}>
+          <Stage scene={0} step={S[0].steps} ctx={{ poster: true, done }} />
         </button>
       )}
 
       <div className="st-bar">
         {playing ? (
           <>
-            <button onClick={prev} disabled={si === 0 && st === 0} aria-label="Previous step"><ArrowLeft size={16} /> Back</button>
-            <button onClick={next} disabled={atEnd} aria-label="Next step">Next <ArrowRight size={16} /></button>
+            <button type="button" onClick={prev} disabled={si === 0 && st === 0} aria-label="Previous step"><ArrowLeft size={16} /> Back</button>
+            {atEnd ? (
+              <button type="button" className="st-main" onClick={replay}><RotateCcw size={16} /> Replay</button>
+            ) : (
+              <button type="button" className="st-main" onClick={toggle}>{auto ? <><Pause size={16} /> Pause</> : <><Play size={16} /> Play</>}</button>
+            )}
+            <button type="button" onClick={next} disabled={atEnd} aria-label="Next step">Next <ArrowRight size={16} /></button>
             <div className="st-dots" role="tablist" aria-label="Chapters">
-              {S.map((s, i) => (
-                <button key={s.name} role="tab" aria-selected={i === si} aria-label={`${i + 1}. ${s.name}`} title={`${i + 1}. ${s.name}`}
+              {S.map((_, i) => (
+                <button key={i} type="button" role="tab" aria-selected={i === si} aria-label={`${i + 1}. ${C[i].title}`} title={`${i + 1}. ${C[i].title}`}
                   className={i === si ? "cur" : i < si ? "done" : ""} onClick={() => { setSi(i); setSt(0); }} />
               ))}
             </div>
             <span className="st-count">{si + 1} / {S.length}</span>
-            <button onClick={toggleFull} aria-label="Toggle full screen">{full ? <Minimize size={16} /> : <Maximize size={16} />}</button>
-            {atEnd && <button className="st-explore" onClick={async () => { if (document.fullscreenElement) await document.exitFullscreen(); setPlaying(false); onFinish(); }}>Explore portfolio →</button>}
+            <button type="button" onClick={toText} title="Read as text"><FileText size={16} /> Text</button>
+            {document.fullscreenEnabled && (
+              <button type="button" onClick={toggleFull} aria-label="Toggle full screen">{full ? <Minimize size={16} /> : <Maximize size={16} />}</button>
+            )}
           </>
         ) : (
           <>
-            <span>Click to play</span>
-            <span className="st-count">{S.length} chapters · click or use the arrow keys · full screen available</span>
+            <span className="st-hint">{S.length} chapters · about {LEN} · plays by itself, click to pause</span>
+            <button type="button" onClick={toText}><FileText size={16} /> Read as text</button>
           </>
         )}
       </div>

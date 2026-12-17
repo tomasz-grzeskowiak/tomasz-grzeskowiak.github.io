@@ -292,16 +292,18 @@ The game is plain JavaScript with no framework and no runtime dependencies, buil
       "A team-built desktop management application for animals, customers, sales and kennel bookings, connected to a customer-facing website through XML data exchange. The project demonstrates object-oriented programming, file-based persistence, GUI design and web integration.",
   },
 ];
-export const scenes = [
-  ["Hello, I’m Tomasz.", "A software engineering student with an unconventional journey into technology.", "user", "purple"],
-  ["From science to people.", "2011–2016 · BEng Biotechnology, then massage therapy and an MSc in Physiotherapy: complex systems first, then the human side of problems.", "science", "green"],
-  ["Enterprise IT.", "2019–2022 · SQL Server Database Administrator at Atos: around 500 instances, databases over 12 TB and 24/7 on-call.", "database", "blue"],
-  ["A new chapter in Denmark.", "2024–2028 (expected) · BEng Software Engineering at VIA University College, specialising in Machine Learning and AI Engineering.", "graduation", "sand"],
-  ["Learning by building.", "Team projects in distributed systems, from VIA Calendar to Plantify, where embedded systems, IoT, backend and machine learning meet.", "plant", "green"],
-  ["From university to industry.", "2026 · A Power BI recruitment case led to my digitalization internship at Omterra, building enterprise self-service and automation.", "workflow", "purple"],
-  ["Beyond writing code.", "Technical documentation and design guidelines that make solutions easier to use and maintain.", "book", "blue"],
-  ["Building for fun.", "Fantasy, science fiction, games and botany, and a D&D bestiary that connects them with software.", "dice", "sand"],
-  ["Let’s build something.", "I value structured work, practical problem-solving, reliability and constructive teamwork. Explore my projects.", "heart", "purple"],
+// "My story" on the About page, one entry per chapter. The presentation animates them; the text version
+// (the default on phones, or "Read as text") lists them. `projects` are ids whose covers the text version shows.
+export type StoryChapter = { kicker: string; title: string; text: string; projects?: string[] };
+export const story: StoryChapter[] = [
+  { kicker: "A personal introduction", title: "Hi, I’m Tomasz.", text: "Data, AI and enterprise automation, with a science background, enterprise IT experience and software engineering studies behind it." },
+  { kicker: "Chapter 1 · 2011–2020", title: "From science to people", text: "A BEng in Biotechnology, then massage therapy and an MSc in Physiotherapy: complex systems first, then the human side of problems." },
+  { kicker: "Chapter 2 · 2019–2022", title: "SQL Server DBA at Atos", text: "Around 500 SQL Server instances, databases over 12 TB and 24/7 on-call for production systems: Always On, migrations, backup and recovery, performance, SSIS and SSRS." },
+  { kicker: "Chapter 3 · 2024", title: "Back to university, in Denmark", text: "BEng Software Engineering at VIA University College in Horsens (2024–2028, expected), specialising in Machine Learning and AI Engineering." },
+  { kicker: "Chapter 4 · 2024–2026", title: "Every semester, a bigger system", text: "From VIA Pets in Java to the client/server VIA Hotel and the distributed VIA Calendar in C# and Java with gRPC, then Plantify: a smart pot with sensors, MQTT, .NET and machine learning. Scrum Master in three of these team projects.", projects: ["sep1", "sep2", "viacalendar", "plantify"] },
+  { kicker: "Chapter 5 · 2026", title: "From university to industry", text: "A Power BI recruitment case led to my internship as a Digitalization Developer at Omterra (formerly Siemens Gamesa · Siemens Energy): self-service onboarding, access management and offboarding, with documentation and design guidelines for people and for AI tools.", projects: ["analytics", "self-service", "self-service-docs", "design"] },
+  { kicker: "Chapter 6 · 2026", title: "Built in my own time", text: "In my own time I build what I am curious about: energy data and forecasts, a project kit for manufacturing, a food diary app, a D&D bestiary and a pixel-art game.", projects: ["dk-power-watch", "dk-offshore-watch", "brickops", "rebite", "bestiary", "witch-and-whiskers"] },
+  { kicker: "Now · What’s next", title: "Let’s build something.", text: "I value structured work, practical problem-solving, reliability and constructive teamwork. See my projects, download my CV or write to me." },
 ];
 
 export const studies: Record<
