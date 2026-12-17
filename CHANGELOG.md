@@ -163,3 +163,8 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 ## v3.7 — Witch & Whiskers
 - New project: Witch & Whiskers, a cosy turn-based roguelike in pixel art, playable in the browser.
 - Cover from the game's title art, eight-image gallery with a recording of real play, case study and deep dive.
+
+## v3.8 — Witch & Whiskers 1.1
+- The game's page follows version 1.1: the Little Witch, four endings by name, the Daily Cellar, English and Polish, the split kitchen shop, a 700 KB file and the v1.1.0 release.
+- Gallery retaken from the new version, with a Daily Cellar screenshot in place of the title screen, and the gameplay clip recorded as browser video so the new board motion shows.
+- Balance text: gentle, mighty and mixed players now need about the same number of tries.
