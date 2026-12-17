@@ -174,3 +174,6 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 - Two more features on the page: charms and hexes, and things to find.
 - A short dedication at the end of the project overview.
 - Witch & Whiskers credits reworded: my design, development and play-testing first, AI-assisted development named once as the way it was built.
+
+## v3.10 — Daffy
+- Witch & Whiskers: Daffy, a little lost mutt, in the overview, the features and the gallery (a new picture of what he does), and the gallery retaken from the new version of the game.
