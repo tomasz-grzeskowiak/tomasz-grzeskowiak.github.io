@@ -147,11 +147,11 @@ const cv = new Document({
     ...header({ photo: path.join(__dirname, "photo.jpg"), phone: PHONE }),
 
     section("Profile"),
-    p(t("Software engineer with three years of enterprise IT behind me as a SQL Server database administrator at Atos, now building data and automation solutions as a Digitalization Developer at Omterra. I study Software Engineering at VIA University College, specialising in Machine Learning and AI Engineering, and build my own data projects on public energy data. Analytical and structured, used to 24/7 responsibility for production systems and to daily work with application owners, service managers and providers."), { spacing: { after: 40, line: 276 } }),
+    p(t("Software engineer with three years of enterprise IT behind me as a SQL Server database administrator at Atos, now building data and automation solutions as a Digitalization Developer at Omterra (formerly Siemens Gamesa · Siemens Energy). I study Software Engineering at VIA University College, specialising in Machine Learning and AI Engineering, and build my own data projects on public energy data. Analytical and structured, used to 24/7 responsibility for production systems and to daily work with application owners, service managers and providers."), { spacing: { after: 40, line: 276 } }),
 
     section("Experience"),
     entry("Digitalization Developer", "2026 — now", { before: 60, badge: "NOW" }),
-    org("Omterra", "Internship"),
+    org("Omterra (formerly Siemens Gamesa · Siemens Energy)", "Internship"),
     bullet("Self-service platform: ", "built onboarding and offboarding (granting, transferring and removing access). Primary developer in a two-person team."),
     bullet("Documentation: ", "technical documentation for end users, administrators and developers; analysis of existing code."),
     bullet("Automation: ", "design guidelines for the team and process automation, including automated technical documentation."),

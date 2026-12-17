@@ -1,4 +1,51 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-export default defineConfig({base:'./',plugins:[react(),tailwindcss()]});
+import { projects } from './src/data';
+
+const SITE = 'https://tomasz-grzeskowiak.github.io/';
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// A small page for each project at /p/<id>/. Link previews (LinkedIn, Slack, Teams, messengers) never see the part
+// of a link after "#", so they read this page's title, description and picture (public/og/<id>.jpg, from
+// npm run og). A visitor is sent straight on to the project.
+function sharePages(): Plugin {
+  return {
+    name: 'share-pages',
+    apply: 'build',
+    generateBundle() {
+      for (const p of projects) {
+        const title = esc(`${p.title} — Tomasz Grześkowiak`);
+        const text = esc(p.description);
+        const url = `${SITE}p/${p.id}/`;
+        const target = `../../#/project/${p.id}`;
+        const source = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${title}</title>
+<meta name="description" content="${text}" />
+<link rel="canonical" href="${url}" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Tomasz Grześkowiak" />
+<meta property="og:title" content="${title}" />
+<meta property="og:description" content="${text}" />
+<meta property="og:url" content="${url}" />
+<meta property="og:image" content="${SITE}og/${p.id}.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="${esc(p.title)}: ${esc(p.category)}" />
+<meta name="twitter:card" content="summary_large_image" />
+<script>location.replace(${JSON.stringify(target)})</script>
+</head>
+<body><p><a href="${target}">${esc(p.title)}</a></p></body>
+</html>
+`;
+        this.emitFile({ type: 'asset', fileName: `p/${p.id}/index.html`, source });
+      }
+    },
+  };
+}
+
+export default defineConfig({ base: './', plugins: [react(), tailwindcss(), sharePages()] });

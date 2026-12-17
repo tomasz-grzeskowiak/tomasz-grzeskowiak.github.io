@@ -1,4 +1,5 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Globe, Lock, Target, Lightbulb, UserRound, Flag, GraduationCap } from "lucide-react";
+import { useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Globe, Link2, Lock, Target, Lightbulb, UserRound, Flag, GraduationCap } from "lucide-react";
 import { Github } from "../components/BrandIcons";
 import { deepDives, galleries, projects, studies, type Project } from "../data";
 import SystemDiagram from "../components/SystemDiagram";
@@ -6,6 +7,27 @@ import { iconFor } from "../components/icons";
 import Art from "../components/Art";
 import Reveal from "../components/Reveal";
 import { archIcon } from "../components/icons";
+
+// Copies the project's share link (/p/<id>/), which shows the project's own title and picture in link previews.
+function ShareLink({ id }: { id: string }) {
+  const [copied, setCopied] = useState(false);
+  const url = new URL(`p/${id}/`, location.href.split("#")[0]).href;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.prompt("Copy this link:", url);
+    }
+  };
+  return (
+    <button type="button" className="button repo-link share-link" onClick={copy} title={url}>
+      {copied ? <Check size={15} /> : <Link2 size={15} />}
+      <span aria-live="polite">{copied ? "Link copied" : "Copy link to share"}</span>
+    </button>
+  );
+}
 
 export default function ProjectPage({ p }: { p: Project }) {
   const s = studies[p.id];
@@ -37,8 +59,7 @@ export default function ProjectPage({ p }: { p: Project }) {
             ))}
           </div>
           {p.role && <p className="role"><UserRound size={15} /> {p.role}</p>}
-          {(p.repo || p.demo) && (
-            <div className="repo-links">
+          <div className="repo-links">
               {p.demo && (
                 <a className="button primary repo-link" href={p.demo} target="_blank" rel="noopener noreferrer">
                   <Globe /> Open the live demo <ArrowUpRight size={15} />
@@ -49,8 +70,8 @@ export default function ProjectPage({ p }: { p: Project }) {
                   <Github /> View the code on GitHub <ArrowUpRight size={15} />
                 </a>
               )}
+              <ShareLink id={p.id} />
             </div>
-          )}
         </div>
         {p.thumb ? (
           <div className="detail-cover"><img src={`./${p.thumb}`} alt="" /></div>
