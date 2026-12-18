@@ -210,3 +210,4 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 ## v3.15 — Witch & Whiskers: a tidier cast
 - New pictures of the enemies, the things to find and the rooms after the rework of the game's cast: doubles removed, an alarm clock, counting sheep and a union cupcake added, books and wisps drawn as families.
 - Fifteen things to find instead of twelve; captions updated.
+- The download is the game's new v1.3.0 release.
