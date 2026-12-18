@@ -944,11 +944,12 @@ html[data-theme="light"] .career-stats strong { color: var(--accent); }
 .project.row .tags { margin-top: 12px; }
 .project.row .read-more { margin-top: 12px; }
 
-/* Filtering dims the projects outside the chosen area */
+/* Filtering moves the chosen projects to the top and fades the rest below them */
 .project { transition: transform 0.35s var(--ease), box-shadow 0.35s, opacity 0.4s, filter 0.4s; }
 .doc-item { transition: background 0.2s, border-color 0.2s, transform 0.3s var(--ease), opacity 0.4s, filter 0.4s; }
-.project.dim, .doc-item.dim { opacity: 0.22; filter: grayscale(0.85); }
-.project.dim:hover, .doc-item.dim:hover { opacity: 0.6; }
+.project.dim { opacity: 0.45; filter: grayscale(0.7); }
+.project.dim:hover, .project.dim:focus-visible { opacity: 1; filter: none; }
+.move { min-width: 0; height: 100%; }
 .docs-row.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 /* Profile card: tilt and light follow the cursor; skills appear one by one */
@@ -1630,10 +1631,10 @@ html:not([data-theme="light"]) .cert-feature { background: #1f2430; border-color
   .ct-mods { padding-left: 14px; gap: 12px; }
 }
 /* v3.3: an odd last card in "My own projects" spans the full row */
-.study-grid.own-more > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.study-grid.own-more > :last-child:nth-child(odd), .study-grid > .full { grid-column: 1 / -1; }
 @media (min-width: 901px) {
-  .study-grid.own-more > :last-child:nth-child(odd) .project.row .thumb { width: calc(23% - 14px); }
-  .study-grid.own-more > :last-child:nth-child(odd) .project.row .project-copy { max-width: 620px; }
+  .study-grid.own-more > :last-child:nth-child(odd) .project.row .thumb, .study-grid > .full .project.row .thumb { width: calc(23% - 14px); }
+  .study-grid.own-more > :last-child:nth-child(odd) .project.row .project-copy, .study-grid > .full .project.row .project-copy { max-width: 620px; }
 }
 /* The phone menu rule `nav { position: absolute }` also caught the project pager; keep the pager in the page flow */
 @media (max-width: 640px) { nav.pager { position: static; box-shadow: none; } }
