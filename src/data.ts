@@ -22,6 +22,7 @@ export type Project = {
   areas?: string[];
   repo?: string;
   demo?: string;
+  related?: { id: string; text: string };
 };
 export const projects: Project[] = [
   {
@@ -79,10 +80,33 @@ The result: the share of boats out halves at a mean wave height of 1.46 m (95 % 
     icon: "chart",
     repo: "https://github.com/tomasz-grzeskowiak/brickops",
     demo: "https://tomasz-grzeskowiak.github.io/brickops/",
+    related: { id: "brickops-handbook", text: "The documentation has its own case study:" },
     details:
       `BrickOps follows one fictional strategic project from operating data to a steering committee decision. A moulding hall grew from 32 to 44 injection moulding machines, and the conveyor to sorting became the bottleneck: machines stop for 12.6% of their run time. Project PRJ-001 replaces the conveyor loop, which raises throughput by 14.5% for an expected €620k a year, a 3.0-year payback and an NPV of €2.3M.
 
 Around that case sits the toolkit a project assistant uses every week: a 20-sheet Excel workbook, a five-page Power BI report, a weekly status report and template, stage gates, RACI and process maps, SharePoint and Power Platform designs, an AI-assisted admin workflow with a person in the loop, and a steering committee deck. Every file comes from one synthetic dataset and one calculation module, so a number means the same thing everywhere. All companies, people and figures are fictional.`,
+  },
+  {
+    id: "brickops-handbook",
+    areas: ["docs"],
+    badge: "Live documentation",
+    thumb: "covers/handbook.svg",
+    title: "BrickOps Handbook",
+    category: "Personal project · 2026 · Individual",
+    role: "Sole developer.",
+    description: "The documentation of the BrickOps project: guides for three readers, and a reference generated from the Power BI model.",
+    tags: ["MkDocs", "Markdown", "Python", "Power BI", "Mermaid", "GitHub Actions"],
+    color: "blue",
+    icon: "book",
+    repo: "https://github.com/tomasz-grzeskowiak/brickops/tree/main/handbook",
+    demo: "https://tomasz-grzeskowiak.github.io/brickops/docs/",
+    related: { id: "brickops", text: "This is the documentation of" },
+    details:
+      `BrickOps is my project support kit for manufacturing: an Excel workbook, a Power BI report, governance rules and Power Platform designs. The handbook documents it for three readers. Project teams learn what to do each week, the project management office learns how to run and change the rules, and developers see how every file is built.
+
+The site has 39 pages of three kinds. 17 are written for the handbook. Another 12 are Markdown files that already live in the repository and are converted during the build, so there is no second copy to maintain. The last 10 are generated from the Power BI project: every DAX measure with its formula, what it is built from, what uses it and which report pages show it.
+
+It is a public example of the kind of documentation I write at work, where the sites themselves are internal. All companies, people and figures are fictional.`,
   },
   {
     id: "rebite",
@@ -448,6 +472,18 @@ export const studies: Record<
       "A figure is only useful if it means the same thing everywhere. Generating every file from one dataset, and testing the website's TypeScript port against the Python results, made that true.",
     outcome: "Public on GitHub with a live case study site; every push lints, tests, builds and deploys it.",
   },
+  "brickops-handbook": {
+    challenge:
+      "BrickOps has many parts and several kinds of reader. Its rules were spread over a dozen Markdown files, and the DAX formulas could be read only inside the Power BI model.",
+    solution:
+      "One MkDocs site with a guide per reader. Existing Markdown is published from where it lives, and the measure, table and report pages are generated from the Power BI project.",
+    contribution:
+      "Built on my own: the structure, the guides, the Python code that converts and generates pages, the consistency checks and the deployment.",
+    architecture: ["Markdown and Power BI project", "Python page generator", "MkDocs Material, strict build", "GitHub Pages"],
+    learning:
+      "Documentation is also a test. Putting the rules next to each other showed that two documents gave a different approval limit for change requests than the governance rule.",
+    outcome: "Live next to the BrickOps site. A broken link, or a KPI described in two ways, stops the release.",
+  },
   rebite: {
     challenge: "Delivery apps remember what you ordered, but not whether it was any good, so the disappointing dish gets ordered twice and the great one gets forgotten.",
     solution:
@@ -611,6 +647,17 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
       { src: "bo-mobile", caption: "The whole case study works on a phone" },
     ],
   },
+  "brickops-handbook": {
+    eyebrow: "THE SITE",
+    title: "What it looks like",
+    note: "From the live handbook. All data is synthetic. Click any image to open it full size.",
+    shots: [
+      { src: "hb-home", caption: "The home page sends each reader to their own guide" },
+      { src: "hb-measure", caption: "A generated measure page: the DAX formula, what it is built from, what uses it and where it is shown" },
+      { src: "hb-risk", caption: "User guide: how to record and score a risk. The matrix is drawn from the same rating bands as the calculations" },
+      { src: "hb-process", caption: "Administrator guide: process maps as diagrams written in text, here in dark mode" },
+    ],
+  },
   rebite: {
     eyebrow: "THE APP",
     title: "What it looks like",
@@ -745,6 +792,31 @@ export const deepDives: Record<string, DeepDive> = {
     },
     testing: "13 Vitest tests check the TypeScript calculations against Python reference results; a workbook verifier checks Excel's calculated values and its pivots, slicers, scenarios and Power Query.",
     source: "Simplified view of how one dataset feeds every deliverable.",
+  },
+  "brickops-handbook": {
+    features: [
+      { icon: "users", title: "A guide per reader", body: "Project teams, the project management office and developers each get their own section, organised by what they need to do." },
+      { icon: "book", title: "One source per page", body: "Governance rules and Power Platform designs are published from the files that define them. An icon on each page opens its source on GitHub." },
+      { icon: "database", title: "Reference from the model", body: "35 DAX measures, 11 tables, 15 relationships and five report pages, read from the Power BI project at every build." },
+      { icon: "workflow", title: "Lineage both ways", body: "From a measure to its columns and report pages, and from a column or a chart back to the measures behind it." },
+    ],
+    engineering: [
+      { title: "Generated during the build", body: "MkDocs hooks add the published and generated pages in memory. Nothing generated is committed, so it cannot become outdated.", mine: true },
+      { title: "Sources checked against each other", body: "The build compares the semantic model, the report, the CSV files and the KPI dictionary. If a definition, a column or a link does not match, the build stops.", mine: true },
+      { title: "Two Markdown dialects", body: "The documents are written for GitHub. A small converter adjusts lists, links and diagram colours, so the same file reads well in both places.", mine: true },
+      { title: "No outside requests", body: "Fonts and the diagram library are served from the site itself, so reading it does not contact other services.", mine: true },
+    ],
+    diagram: {
+      nodes: [
+        { icon: "book", tier: "Sources", title: "Repository", parts: ["Guides in Markdown", "Power BI project"] },
+        { icon: "code", tier: "Python", title: "Page generator", parts: ["Converter", "Reference and checks"] },
+        { icon: "layers", tier: "Build", title: "MkDocs Material", parts: ["Search and navigation", "Strict mode"] },
+        { icon: "globe", tier: "Publish", title: "Handbook", parts: ["GitHub Pages"] },
+      ],
+      links: ["read", "pages", "deploy"],
+    },
+    testing: "17 pytest tests cover the converter, the generator and the checks. The deploy workflow runs them before the strict build.",
+    source: "Simplified view of how the handbook is built.",
   },
   rebite: {
     features: [
