@@ -687,19 +687,6 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
       { src: "hotel-database", caption: "The database: rooms, reservations, dining, people and their accounts", wide: true, chart: true },
     ],
   },
-  sep1: {
-    note: "The desktop app for staff, and the website for customers in the version kept in my files. All names are sample data. Click any image to open it full size.",
-    shots: [
-      { src: "pets-catalogue", caption: "The website: the catalogue of pets, with a choice by type of animal" },
-      { src: "pets-kennel", caption: "The website: free kennel places for every day, with the price" },
-      { src: "pets-list", caption: "The app: all animals, in the shop or in the kennel" },
-      { src: "pets-sale", caption: "The app: registering a sale, with an optional discount" },
-      { src: "pets-publish", caption: "The app: one click puts a pet on the website or takes it off" },
-      { src: "pets-phone", caption: "The catalogue on a phone", tall: true },
-      { src: "pets-phone-kennel", caption: "The kennel calendar on a phone", tall: true },
-      { src: "pets-classes", caption: "The class diagram: pets, customers, sales and kennel bookings as separate modules, with the interface kept apart", wide: true, chart: true },
-    ],
-  },
   plantify: {
     note: "App screenshots: the React frontend running locally with sample data in place of the backend and ML. Photos and video: from building and testing the pot.",
     shots: [
