@@ -21,6 +21,8 @@ The site has four pages, each made for one question a recruiter or a team lead m
 
 Every project has its own page with the problem, the solution, my part, a system diagram, the engineering decisions, screenshots or charts, and what I learned.
 
+![Selected work on the home page](docs/screenshots/home-work.webp)
+
 ![Projects: my own projects first](docs/screenshots/projects.webp)
 
 ## Featured projects
