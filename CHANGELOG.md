@@ -219,3 +219,6 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 ## v3.17 — BrickOps Handbook
 - New project: the BrickOps Handbook, the MkDocs documentation of BrickOps, with its own cover, screenshots and system diagram.
 - A project page can point to a related project (`related` in `src/data.ts`); BrickOps and its handbook link to each other.
+
+## v3.18 — SQL Server Reliability Lab
+- New project: a SQL Server that is broken on purpose every night, recovered and measured, with its own cover, screenshots of the results page and system diagram. First card under the energy projects, in Automation and Data & AI.
