@@ -226,3 +226,7 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 ## v3.19 — Home: the eye-catchers first
 - Witch & Whiskers, playing by itself, has the big dark section (a still picture with "reduce motion"); Plantify, Danish Power Watch and the SQL Server Reliability Lab are the three cards.
 - BrickOps, ReBite and DK Offshore Watch are the covers on the Projects tile.
+
+## v3.20 — Projects: new order
+- The SQL Server Reliability Lab and ReBite come first, BrickOps and its handbook share the second row, the energy projects follow.
+- BrickOps and the handbook belong to the same areas, and stay side by side with a filter on too.

@@ -7,15 +7,16 @@ import Reveal from "./Reveal";
 
 const byId = (id: string) => projects.find((p) => p.id === id)!;
 // Visibility order: own projects, then work, then university projects (oldest last).
-// My own projects: BrickOps and ReBite first, the two energy projects side by side below, then the SQL Server lab, BrickOps Handbook, Bestiary, Plantify and Witch & Whiskers.
-const featured = ["brickops", "rebite"].map(byId);
+// My own projects: the SQL Server lab and ReBite first, then BrickOps with its handbook, the two energy projects, and Bestiary, Plantify and Witch & Whiskers.
+const featured = ["sql-reliability-lab", "rebite"].map(byId);
+const brick = ["brickops", "brickops-handbook"].map(byId); // always side by side
 const energy = ["dk-power-watch", "dk-offshore-watch"].map(byId);
-const ownMore = ["sql-reliability-lab", "brickops-handbook", "bestiary", "plantify", "witch-and-whiskers"].map(byId);
+const ownMore = ["bestiary", "plantify", "witch-and-whiskers"].map(byId);
 const work = ["self-service", "analytics"].map(byId);
 const more = ["self-service-docs", "eq-docs", "design"].map(byId);
 const study = ["ml-coursework", "viacalendar", "sep2", "sep1"].map(byId);
 // The same order in one list, for when a filter is on
-const ordered = [...featured, ...energy, ...ownMore, ...work, ...more, ...study];
+const ordered = [...featured, ...brick, ...energy, ...ownMore, ...work, ...more, ...study];
 
 const FILTERS: [string, string][] = [
   ["all", "All"],
@@ -24,6 +25,15 @@ const FILTERS: [string, string][] = [
   ["software", "Software"],
   ["docs", "Documentation"],
 ];
+
+// In two columns the BrickOps pair must start in the left one: if it would not, its neighbour moves in front of it (or behind it at the end of the list).
+function keepPair(list: Project[]) {
+  const i = list.indexOf(brick[0]);
+  if (i % 2 !== 1) return list;
+  const rest = list.filter((p) => !brick.includes(p));
+  const at = i < rest.length ? i + 1 : i - 1;
+  return [...rest.slice(0, at), ...brick, ...rest.slice(at)];
+}
 
 // Glides a project from its old place on the page to its new one when the filter changes.
 function Move({ id, className = "", children }: { id: string; className?: string; children: ReactNode }) {
@@ -53,7 +63,7 @@ export default function ProjectsGrid() {
   const matches = (p: Project) => filter === "all" || (p.areas ?? []).includes(filter);
   const count = (key: string) => (key === "all" ? projects.length : projects.filter((p) => (p.areas ?? []).includes(key)).length);
   const label = FILTERS.find(([key]) => key === filter)![1];
-  const found = ordered.filter(matches);
+  const found = keepPair(ordered.filter(matches));
   return (
     <MotionConfig reducedMotion="user">
       <LayoutGroup>
@@ -73,7 +83,7 @@ export default function ProjectsGrid() {
             <h3 className="group-title first">{label} <span>{found.length} projects</span></h3>
             <Rows key="found" list={found} />
             <h3 className="group-title">Other projects <span>Outside {label}</span></h3>
-            <Rows key="rest" list={ordered.filter((p) => !matches(p))} dim />
+            <Rows key="rest" list={keepPair(ordered.filter((p) => !matches(p)))} dim />
           </>
         ) : (
           <>
@@ -87,7 +97,14 @@ export default function ProjectsGrid() {
                 </Reveal>
               ))}
             </div>
-            <div className="feature-bento pair energy-pair">
+            <div className="feature-bento pair next-pair">
+              {brick.map((p, i) => (
+                <Reveal key={p.id} delay={i * 0.06}>
+                  <Move id={p.id}><ProjectCard p={p} variant="large" /></Move>
+                </Reveal>
+              ))}
+            </div>
+            <div className="feature-bento pair next-pair">
               {energy.map((p, i) => (
                 <Reveal key={p.id} delay={i * 0.06}>
                   <Move id={p.id}><ProjectCard p={p} variant="large" /></Move>

@@ -67,26 +67,6 @@ How it works: every AIS ship position the Danish Maritime Authority received in 
 The result: the share of boats out halves at a mean wave height of 1.46 m (95 % interval 1.41–1.50 m), so the 1.5 m from the literature holds in practice. The North Sea farms are workable on about a third of the days in winter and three quarters from April to August. Only aggregated counts are published: no vessel identifiers or single tracks, and at least 3 vessels behind every published number, checked by a test. A sister project to Danish Power Watch.`,
   },
   {
-    id: "brickops",
-    areas: ["data", "automation"],
-    badge: "Live case study",
-    thumb: "covers/brickops.svg",
-    title: "BrickOps",
-    category: "Personal project · 2026 · Individual",
-    role: "Sole developer.",
-    description: "A project support kit for a manufacturing project: Excel, Power BI, governance and an interactive case study, all built on one dataset.",
-    tags: ["Excel", "Power BI", "DAX", "Power Query", "Python", "React", "TypeScript", "Power Platform"],
-    color: "purple",
-    icon: "chart",
-    repo: "https://github.com/tomasz-grzeskowiak/brickops",
-    demo: "https://tomasz-grzeskowiak.github.io/brickops/",
-    related: { id: "brickops-handbook", text: "The documentation has its own case study:" },
-    details:
-      `BrickOps follows one fictional strategic project from operating data to a steering committee decision. A moulding hall grew from 32 to 44 injection moulding machines, and the conveyor to sorting became the bottleneck: machines stop for 12.6% of their run time. Project PRJ-001 replaces the conveyor loop, which raises throughput by 14.5% for an expected €620k a year, a 3.0-year payback and an NPV of €2.3M.
-
-Around that case sits the toolkit a project assistant uses every week: a 20-sheet Excel workbook, a five-page Power BI report, a weekly status report and template, stage gates, RACI and process maps, SharePoint and Power Platform designs, an AI-assisted admin workflow with a person in the loop, and a steering committee deck. Every file comes from one synthetic dataset and one calculation module, so a number means the same thing everywhere. All companies, people and figures are fictional.`,
-  },
-  {
     id: "sql-reliability-lab",
     areas: ["automation", "data"],
     badge: "Tested every night",
@@ -107,8 +87,28 @@ How it works: a small web shop runs in Docker and takes orders without a break. 
 In the first run on GitHub, three of the four failures cost no orders at all. The lost server cost the 59 orders placed since the last log backup, which is the point: the time between log backups decides what such a loss costs. The database is small and the script reacts at once, so the method carries over to a real system, the seconds do not.`,
   },
   {
+    id: "brickops",
+    areas: ["data", "automation", "docs"],
+    badge: "Live case study",
+    thumb: "covers/brickops.svg",
+    title: "BrickOps",
+    category: "Personal project · 2026 · Individual",
+    role: "Sole developer.",
+    description: "A project support kit for a manufacturing project: Excel, Power BI, governance and an interactive case study, all built on one dataset.",
+    tags: ["Excel", "Power BI", "DAX", "Power Query", "Python", "React", "TypeScript", "Power Platform"],
+    color: "purple",
+    icon: "chart",
+    repo: "https://github.com/tomasz-grzeskowiak/brickops",
+    demo: "https://tomasz-grzeskowiak.github.io/brickops/",
+    related: { id: "brickops-handbook", text: "The documentation has its own case study:" },
+    details:
+      `BrickOps follows one fictional strategic project from operating data to a steering committee decision. A moulding hall grew from 32 to 44 injection moulding machines, and the conveyor to sorting became the bottleneck: machines stop for 12.6% of their run time. Project PRJ-001 replaces the conveyor loop, which raises throughput by 14.5% for an expected €620k a year, a 3.0-year payback and an NPV of €2.3M.
+
+Around that case sits the toolkit a project assistant uses every week: a 20-sheet Excel workbook, a five-page Power BI report, a weekly status report and template, stage gates, RACI and process maps, SharePoint and Power Platform designs, an AI-assisted admin workflow with a person in the loop, and a steering committee deck. Every file comes from one synthetic dataset and one calculation module, so a number means the same thing everywhere. All companies, people and figures are fictional.`,
+  },
+  {
     id: "brickops-handbook",
-    areas: ["docs"],
+    areas: ["docs", "automation", "data"],
     badge: "Live documentation",
     thumb: "covers/handbook.svg",
     title: "BrickOps Handbook",
