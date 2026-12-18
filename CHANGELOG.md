@@ -230,3 +230,9 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 ## v3.20 — Projects: new order
 - The SQL Server Reliability Lab and ReBite come first, BrickOps and its handbook share the second row, the energy projects follow.
 - BrickOps and the handbook belong to the same areas, and stay side by side with a filter on too.
+
+## v3.21 — Better descriptions, many more pictures
+- Machine Learning Notebooks: new description built around the six questions, and seventeen charts and code cells in place of three.
+- VIA Calendar, VIA Hotel and VIA Pets have galleries again: two recordings of the running apps, every main screen, the database and class diagrams, and the request routing I wrote for VIA Calendar.
+- Bestiary (a recorded walkthrough, dark theme, phone), SQL Server Reliability Lab (dark mode, earlier runs) and BrickOps Handbook (search, data model, two guides) got more pictures.
+- Longer, clearer overviews for Plantify, the three VIA projects and four work case studies. Work projects still have no screenshots on purpose.
