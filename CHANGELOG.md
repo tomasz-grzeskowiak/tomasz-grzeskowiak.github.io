@@ -211,3 +211,6 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 - New pictures of the enemies, the things to find and the rooms after the rework of the game's cast: doubles removed, an alarm clock, counting sheep and a union cupcake added, books and wisps drawn as families.
 - Fifteen things to find instead of twelve; captions updated.
 - The download is the game's new v1.3.0 release.
+
+## v3.16 — Project filter
+- Choosing an area on the Projects page moves its projects to the top, under a heading with their number; the rest follow below, faded, under "Other projects". The cards glide to their new places (they jump there with "reduce motion").
