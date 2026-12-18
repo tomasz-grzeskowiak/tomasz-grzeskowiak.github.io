@@ -203,6 +203,6 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 
 ## v3.14 — Witch & Whiskers: new bosses
 - Witch & Whiskers: three new bosses (Mother Fluff, Lady Earl Grey with her knight Sir Kettle, and Baron Von Wardrobe), a miniboss (Lady Looking Glass) and new monsters; 22 rooms instead of 20.
-- The picture of everyone in the cellar is now two: Enemies and Friends.
-- New pictures from the game: the rooms, the board, Grimble, the cards, the stranger, the Daily Cellar and Daffy.
+- The picture of everyone in the cellar is now two, Enemies and Friends, each one plain grid; Daffy sits among the friends, without a picture of his own.
+- New pictures from the game: the rooms, the board, Grimble, the cards, the stranger and the Daily Cellar.
 - The download is the game's new v1.2.0 release, and the game file is about 900 KB.
