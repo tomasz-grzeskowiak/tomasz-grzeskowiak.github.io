@@ -15,8 +15,8 @@ const timeline = [
   ["2019", "SQL Server DBA", "Atos"],
 ];
 const covers = ["dkpower", "offshore", "plantify"];
-// Selected work: three of my own projects, in the same order as on the projects page.
-const picks = ["brickops", "rebite", "witch-and-whiskers"].map((id) => projects.find((p) => p.id === id)!);
+// Selected work: three projects as cards; BrickOps has the big section below them.
+const picks = ["plantify", "rebite", "witch-and-whiskers"].map((id) => projects.find((p) => p.id === id)!);
 
 // Home: name and role, what I do, three projects and one case study, and the way to the other pages.
 export default function Home() {
@@ -84,7 +84,7 @@ export default function Home() {
       <section id="selected-work" className="ed-work">
         <div className="ed-head">
           <h2>Selected work</h2>
-          <p>Three of my own projects, live to try. All {projects.length} are on the projects page.</p>
+          <p>A team project, an app and a game. All {projects.length} are on the projects page.</p>
         </div>
         <div className="explore-grid">
           {picks.map((p, i) => (
@@ -106,16 +106,16 @@ export default function Home() {
       </section>
 
       <Reveal>
-        <a className="ed-case" href="#/project/dk-power-watch">
+        <a className="ed-case" href="#/project/brickops">
           <div className="ed-case-shot">
-            <img src="./shots/dk-dashboard.webp" alt="Danish Power Watch dashboard" />
+            <img src="./shots/bo-home.webp" alt="BrickOps case study: throughput today and after the upgrade" />
           </div>
           <div className="ed-case-copy">
             <small>CASE STUDY · OWN PROJECT</small>
-            <h2>Danish Power Watch — forecasting tomorrow’s grid.</h2>
+            <h2>BrickOps — from factory data to a decision.</h2>
             <p>
-              When is Danish electricity cleanest and cheapest tomorrow? A daily forecast built on Energinet’s open data, with an
-              honest look at how accurate the model really was.
+              A fictional moulding hall has outgrown its conveyor. An interactive case study, an Excel workbook, a Power BI
+              report and a steering committee deck, all built on one synthetic dataset.
             </p>
             <span className="ed-case-link">Read the case <ArrowRight size={15} /></span>
           </div>
