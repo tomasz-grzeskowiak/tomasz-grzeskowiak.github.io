@@ -87,6 +87,26 @@ The result: the share of boats out halves at a mean wave height of 1.46 m (95 % 
 Around that case sits the toolkit a project assistant uses every week: a 20-sheet Excel workbook, a five-page Power BI report, a weekly status report and template, stage gates, RACI and process maps, SharePoint and Power Platform designs, an AI-assisted admin workflow with a person in the loop, and a steering committee deck. Every file comes from one synthetic dataset and one calculation module, so a number means the same thing everywhere. All companies, people and figures are fictional.`,
   },
   {
+    id: "sql-reliability-lab",
+    areas: ["automation", "data"],
+    badge: "Tested every night",
+    thumb: "covers/sqllab.svg",
+    title: "SQL Server Reliability Lab",
+    category: "Personal project · 2026 · Individual",
+    role: "Sole developer, with AI-assisted development.",
+    description: "A SQL Server that is broken on purpose every night, recovered by a script and measured: how long was it down, and what was lost?",
+    tags: ["SQL Server", "T-SQL", "Docker", "Python", "GitHub Actions", "Disaster recovery"],
+    color: "blue",
+    icon: "database",
+    repo: "https://github.com/tomasz-grzeskowiak/sql-reliability-lab",
+    demo: "https://tomasz-grzeskowiak.github.io/sql-reliability-lab/",
+    details: `For three years at Atos I looked after SQL Server databases in production, on call around the clock. A backup job that reports success does not answer the question that counts in an emergency: will it restore, how fast, and what will be missing? This lab answers it every night, on a real SQL Server.
+
+How it works: a small web shop runs in Docker and takes orders without a break. Then a drill breaks it: the server is killed, a table is deleted, a data page is damaged on disk, or the whole server disappears with its disks. A script recovers the shop with what an operator would have, and a fifth test restores the backups on a second server. GitHub Actions runs all five every night and publishes the result, also when a drill fails.
+
+In the first run on GitHub, three of the four failures cost no orders at all. The lost server cost the 59 orders placed since the last log backup, which is the point: the time between log backups decides what such a loss costs. The database is small and the script reacts at once, so the method carries over to a real system, the seconds do not.`,
+  },
+  {
     id: "brickops-handbook",
     areas: ["docs"],
     badge: "Live documentation",
@@ -472,6 +492,17 @@ export const studies: Record<
       "A figure is only useful if it means the same thing everywhere. Generating every file from one dataset, and testing the website's TypeScript port against the Python results, made that true.",
     outcome: "Public on GitHub with a live case study site; every push lints, tests, builds and deploys it.",
   },
+  "sql-reliability-lab": {
+    challenge: "Backups are often trusted because the job is green, not because anybody restored them. How do you know that a database will come back after a crash, a mistake, a bad disk or the loss of a whole server, and how many confirmed orders would be missing?",
+    solution:
+      "Practise it, every night, and measure from the customer’s side. A client places orders all the time and writes down each one the shop confirmed. After every failure and recovery that list is compared with the database, so lost orders are counted and downtime is the real gap between two confirmed orders.",
+    contribution:
+      "The project turns the work I did as a SQL Server DBA into something that runs and can be checked: log backups and restore chains, point-in-time and page restore, recovery on a second server, integrity checks, the nightly workflow and the results page. The five tests follow the failures a DBA has to be ready for.",
+    architecture: ["Client placing orders", "SQL Server primary, in Docker", "Full, differential and log backups", "Standby server for restores", "Results page on GitHub Pages"],
+    learning:
+      "A check is worth little until it has said no. One check caught an error in the measurement itself: the failure was time-stamped a moment too early, while the server was still confirming orders. And a damaged copy of a backup is part of every run, because the restore test has to refuse it.",
+    outcome: "Public lab with a nightly run. First run on GitHub Actions, 18 December 2026: all five tests passed, with 2.6 to 4.5 seconds without orders in three drills and no interruption while a damaged page was restored.",
+  },
   "brickops-handbook": {
     challenge:
       "BrickOps has many parts and several kinds of reader. Its rules were spread over a dozen Markdown files, and the DAX formulas could be read only inside the Power BI model.",
@@ -647,6 +678,16 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
       { src: "bo-mobile", caption: "The whole case study works on a phone" },
     ],
   },
+  "sql-reliability-lab": {
+    eyebrow: "RESULTS PAGE",
+    title: "What it shows",
+    note: "Screens from the live page after the first run on GitHub Actions, 18 December 2026. The numbers change a little every night. Click any image to open it full size.",
+    shots: [
+      { src: "sl-results", caption: "Four ways to break a database: confirmed orders per half second, with the moment of the failure and the gap until orders flow again", wide: true },
+      { src: "sl-repairs", caption: "Step by step: a deleted table is restored to just before the mistake with no order lost (left), and a lost server is rebuilt from the backup files alone (right). In orange, the orders placed since the last log backup, which are gone", wide: true },
+      { src: "sl-backup", caption: "The restore test: the content is compared, and a backup damaged on purpose has to be refused", wide: true },
+    ],
+  },
   "brickops-handbook": {
     eyebrow: "THE SITE",
     title: "What it looks like",
@@ -792,6 +833,31 @@ export const deepDives: Record<string, DeepDive> = {
     },
     testing: "13 Vitest tests check the TypeScript calculations against Python reference results; a workbook verifier checks Excel's calculated values and its pivots, slicers, scenarios and Power Query.",
     source: "Simplified view of how one dataset feeds every deliverable.",
+  },
+  "sql-reliability-lab": {
+    features: [
+      { icon: "cpu", title: "Four failures under load", body: "A killed server, a dropped table, random bytes on the disk and a server that is gone with its disks. Orders keep coming in all the time." },
+      { icon: "chart", title: "Counted, not estimated", body: "Every order confirmed to the client is looked for in the recovered database. Downtime is the longest gap between two confirmed orders." },
+      { icon: "database", title: "Backups that are restored", body: "Full, differential and log backups are restored on a second server, and 700,500 rows are compared by checksum." },
+      { icon: "calendar", title: "A public record", body: "The workflow runs every night on GitHub Actions and publishes each result. A drill that fails or does not finish is shown as failed." },
+    ],
+    engineering: [
+      { title: "Back to just before the mistake", body: "The DROP TABLE is located in the transaction log with fn_dblog. The tail of the log is saved, and the restore stops right before that log record (STOPBEFOREMARK), so every order confirmed before it is kept." },
+      { title: "One 8 KB page, with the shop open", body: "A failed checksum leads to suspect_pages, which names the damaged page. Only that page is restored from the backups, while the rest of the database stays online and takes orders." },
+      { title: "A restore order from the files alone", body: "When a server is lost, its backup history is lost too. The lab reads the header of every backup file and works out the chain from the log sequence numbers. A missing log backup is an error, not a shorter restore." },
+      { title: "Recovery without inside knowledge", body: "The repair script knows what kind of failure it handles, but not the details. It has to find the damaged page, the moment of the mistake and the right files by itself." },
+    ],
+    diagram: {
+      nodes: [
+        { icon: "users", tier: "Client · Python", title: "Orders", parts: ["Non-stop orders", "Notes every confirmation"] },
+        { icon: "database", tier: "Primary · Docker", title: "SQL Server 2025", parts: ["The shop database", "Broken by the drills"] },
+        { icon: "layers", tier: "Backup store", title: "Backup files", parts: ["Full, differential, log", "Log every 6 seconds"] },
+        { icon: "database", tier: "Standby · Docker", title: "Second server", parts: ["Restore tests", "Takes over the shop"] },
+      ],
+      links: ["orders", "back up", "restore"],
+    },
+    testing: "15 unit tests cover the restore order, the measurements and the published results, and need no server. After every drill DBCC CHECKDB has to be clean, and every order has to add up to its lines.",
+    source: "Simplified view of the lab. GitHub Actions runs each drill on its own machine and publishes the results page.",
   },
   "brickops-handbook": {
     features: [
