@@ -239,3 +239,6 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 
 ## v3.22 — VIA Pets without screenshots
 - The VIA Pets page keeps its description, system diagram and case study; the screenshot gallery is removed.
+
+## v3.23 — Query Clinic
+- New project: Query Clinic, a check-up for T-SQL queries that runs in the browser, with its own cover, screenshots and system diagram. First card under the energy projects, in Software and Data & AI; its page points to the SQL Server Reliability Lab.

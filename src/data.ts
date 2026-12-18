@@ -87,6 +87,27 @@ How it works: a small web shop runs in Docker and takes orders without a break. 
 In the first run on GitHub, three of the four failures cost no orders at all. The lost server cost the 59 orders placed since the last log backup, which is the point: the time between log backups decides what such a loss costs. The database is small and the script reacts at once, so the method carries over to a real system, the seconds do not.`,
   },
   {
+    id: "query-clinic",
+    areas: ["software", "data"],
+    badge: "Live website",
+    thumb: "covers/queryclinic.svg",
+    title: "Query Clinic",
+    category: "Personal project · 2026 · Individual",
+    role: "Sole developer, with AI-assisted development.",
+    description: "Paste a T-SQL query and see what is wrong with it, why it matters and how to fix it. The query never leaves your browser.",
+    tags: ["C#", ".NET", "WebAssembly", "T-SQL", "React", "TypeScript", "WebGPU"],
+    color: "green",
+    icon: "database",
+    repo: "https://github.com/tomasz-grzeskowiak/query-clinic",
+    demo: "https://tomasz-grzeskowiak.github.io/query-clinic/",
+    related: { id: "sql-reliability-lab", text: "Also about SQL Server:" },
+    details: `Many SQL problems follow a pattern: a DELETE without a WHERE, a NOT IN list with a NULL in it, a function around a filtered column that keeps an index from being searched. Query Clinic looks for 20 of them. You paste a T-SQL query, and it shows the place, the reason and what to do about it. Simple cases come with a ready-made fix.
+
+How it works: the query is read by ScriptDom, Microsoft’s own T-SQL parser, and the rules walk the syntax tree it returns. Both are C#, compiled to WebAssembly, so everything runs in the browser and there is no server to send a query to. Where the answer depends on something the text does not show, such as an index or the number of rows, the page says so.
+
+AI has a small part, and that was measured. The plan was to let a language model in the browser rewrite queries. Two models were tried first, and each got 7 of 10 rewrites past an automatic check, below the limit of 8 set in advance. So tested rules find, explain and fix the problems, and the model is optional: it says in plain words what a query does. For a full rewrite the page writes a prompt for any AI chat, and then checks the query that comes back.`,
+  },
+  {
     id: "brickops",
     areas: ["data", "automation", "docs"],
     badge: "Live case study",
@@ -504,6 +525,18 @@ export const studies: Record<
       "A check is worth little until it has said no. One check caught an error in the measurement itself: the failure was time-stamped a moment too early, while the server was still confirming orders. And a damaged copy of a backup is part of every run, because the restore test has to refuse it.",
     outcome: "Public lab with a nightly run. First run on GitHub Actions, 18 December 2026: all five tests passed, with 2.6 to 4.5 seconds without orders in three drills and no interruption while a damaged page was restored.",
   },
+  "query-clinic": {
+    challenge:
+      "A query can run without an error and still return the wrong rows, read a whole table or change every row in it. Pasting it into an AI chat can help, but then the query leaves the computer, and the new version may drop a filter without saying so.",
+    solution:
+      "Twenty rules that run in the browser, each with the reason, the advice and its own tests. For anyone who wants AI as well, the page can hide the values, writes the prompt and compares the answer with the original: are the tables, columns, filters and values still the same?",
+    contribution:
+      "The idea and the scope: a query doctor that costs nothing to use, with tested rules as the main diagnosis, a small model in the browser as an option, and a ready prompt for a stronger one. The project covers the rule engine in C#, the page, the tests and the deployment.",
+    architecture: ["T-SQL in the editor", "ScriptDom parser in WebAssembly", "20 rules in C#", "React interface with fixes", "GitHub Pages"],
+    learning:
+      "Decide what is good enough before trying a model. The limit of 8 out of 10 was part of the plan, and both models missed it. Reading their answers said more than the score: some rewrites that passed were still wrong. One had lost a filter and one sorted by another column, and the check now notices both.",
+    outcome: "Live and public on GitHub. Every push runs 192 tests of the rules, 14 of the page’s logic and 26 in a real browser, at desktop and phone size.",
+  },
   "brickops-handbook": {
     challenge:
       "BrickOps has many parts and several kinds of reader. Its rules were spread over a dozen Markdown files, and the DAX formulas could be read only inside the Power BI model.",
@@ -729,6 +762,20 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
       { src: "sl-history", caption: "Earlier runs side by side, and what the numbers can and cannot tell" },
     ],
   },
+  "query-clinic": {
+    eyebrow: "THE SITE",
+    title: "What it looks like",
+    note: "From the live site, with its sample queries. Click any image to open it full size.",
+    shots: [
+      { src: "qc-diagnosis", caption: "The diagnosis: 14 of 20 checks passed, with every problem underlined in the query" },
+      { src: "qc-fixes", caption: "A fix is shown as old and new lines before it is used, with what it depends on" },
+      { src: "qc-answer", caption: "Checking a query that came back from an AI chat: here the filter on Country got lost on the way" },
+      { src: "qc-checks", caption: "Each of the 20 checks has an example it catches and one it leaves alone. Both are also its tests" },
+      { src: "qc-dark", caption: "Dark theme: a value pasted into dynamic SQL comes first, because it is the most urgent" },
+      { src: "qc-phone", caption: "On a phone the query comes first", tall: true },
+      { src: "qc-phone-report", caption: "The diagnosis follows below it", tall: true },
+    ],
+  },
   "brickops-handbook": {
     eyebrow: "THE SITE",
     title: "What it looks like",
@@ -907,6 +954,31 @@ export const deepDives: Record<string, DeepDive> = {
     },
     testing: "15 unit tests cover the restore order, the measurements and the published results, and need no server. After every drill DBCC CHECKDB has to be clean, and every order has to add up to its lines.",
     source: "Simplified view of the lab. GitHub Actions runs each drill on its own machine and publishes the results page.",
+  },
+  "query-clinic": {
+    features: [
+      { icon: "database", title: "Twenty checks", body: "Dangerous statements, wrong results, slow filters and code that is hard to read, sorted by how soon they need fixing." },
+      { icon: "refresh", title: "Fixes you see first", body: "The old and the new lines are shown before anything changes. Undo brings the old query back." },
+      { icon: "lock", title: "Nothing is sent", body: "No server and no analytics. A browser test watches the network while a query is checked, and fails if anything goes out." },
+      { icon: "workflow", title: "A check for AI answers", body: "Paste the answer of a chat, and the page lists what was solved, what is still there and what got lost." },
+    ],
+    engineering: [
+      { title: "A real parser in the browser", body: "ScriptDom read all 40 sample scripts. The two JavaScript parsers that were tried read 31 and 16. So the page brings .NET along, 2.7 MB in total on a first visit." },
+      { title: "Fixes that keep the meaning", body: "YEAR(d) = 2025 AND MONTH(d) = 3 becomes one date range that an index can use. When a fix rests on an assumption, such as the type of a column, that is written next to it." },
+      { title: "Hidden values that still make sense", body: "Texts, dates and longer numbers can be replaced before a query goes to a chat. The same value always gets the same replacement, and dates keep their order." },
+      { title: "An optional model, with its score", body: "The 840 MB model is downloaded only after a click and runs on the graphics card. It described 43 of 50 short scripts correctly, but only 2 of 5 longer ones, and the page says so." },
+    ],
+    diagram: {
+      nodes: [
+        { icon: "monitor", tier: "Browser · React", title: "Editor", parts: ["Paste a query", "Problems underlined"] },
+        { icon: "code", tier: "WebAssembly · C#", title: "ScriptDom", parts: ["Microsoft’s parser", "Text to syntax tree"] },
+        { icon: "layers", tier: "WebAssembly · C#", title: "20 rules", parts: ["Find and explain", "Write the fix"] },
+        { icon: "chart", tier: "Browser · React", title: "Diagnosis", parts: ["Score and reasons", "Prompt and answer check"] },
+      ],
+      links: ["text", "tree", "findings"],
+    },
+    testing: "192 xUnit tests cover every rule, every fix and the comparison of two queries. 26 Playwright runs use the finished page at desktop and phone size, including accessibility checks in both themes.",
+    source: "Simplified view: everything here runs in the visitor’s browser.",
   },
   "brickops-handbook": {
     features: [
