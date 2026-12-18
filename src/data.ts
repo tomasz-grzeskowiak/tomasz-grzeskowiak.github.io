@@ -468,7 +468,7 @@ export const studies: Record<
     architecture: ["Rules engine in JavaScript, also runs in Node", "Canvas drawing, texts and sound", "Python sprite and build tools", "One HTML file", "GitHub Pages"],
     learning:
       "Keeping the rules separate from the drawing pays off twice: the same code runs a balance bot in Node, and a route checker can prove that 400 random cellars can all be finished.",
-    outcome: "Playable in any browser and on a phone, published by GitHub Actions on every push, in English and Polish, with a v1.2.0 release you can download as one file.",
+    outcome: "Playable in any browser and on a phone, published by GitHub Actions on every push, in English and Polish, with a v1.3.0 release you can download as one file.",
   },
   bestiary: {
     challenge: "At the table, players and game masters need to find a monster and read its stats in seconds.",
@@ -793,7 +793,7 @@ export const deepDives: Record<string, DeepDive> = {
         { icon: "code", tier: "Rules · JavaScript", title: "engine.js", parts: ["Seeded rooms and floors", "Runs in Node too"] },
         { icon: "monitor", tier: "Browser", title: "ui.js", parts: ["Canvas drawing", "Texts, sound, saves"] },
         { icon: "layers", tier: "Build · Python", title: "Tools", parts: ["Sprite atlas", "One HTML file"] },
-        { icon: "globe", tier: "Hosting", title: "GitHub Pages", parts: ["Published on every push", "v1.2.0 release"] },
+        { icon: "globe", tier: "Hosting", title: "GitHub Pages", parts: ["Published on every push", "v1.3.0 release"] },
       ],
       links: ["events", "packed", "deployed"],
     },
