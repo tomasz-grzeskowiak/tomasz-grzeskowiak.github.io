@@ -222,3 +222,7 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 
 ## v3.18 — SQL Server Reliability Lab
 - New project: a SQL Server that is broken on purpose every night, recovered and measured, with its own cover, screenshots of the results page and system diagram. First card under the energy projects, in Automation and Data & AI.
+
+## v3.19 — Home: the eye-catchers first
+- Witch & Whiskers, playing by itself, has the big dark section (a still picture with "reduce motion"); Plantify, Danish Power Watch and the SQL Server Reliability Lab are the three cards.
+- BrickOps, ReBite and DK Offshore Watch are the covers on the Projects tile.

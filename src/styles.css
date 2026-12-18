@@ -1524,6 +1524,7 @@ html:not([data-theme="light"]) .ed-photo img { filter: sepia(0.08) saturate(0.82
 .ed-case { display: grid; grid-template-columns: 1fr 1fr; margin: clamp(56px, 7vw, 96px) calc(50% - 50vw) 0; background: #1b1b1b; color: #f1efe9; }
 .ed-case-shot { background: #2a2a2a; padding: clamp(28px, 5vw, 64px); display: grid; place-items: center; overflow: hidden; }
 .ed-case-shot img { display: block; width: 100%; max-width: 560px; border-radius: 8px; box-shadow: 0 30px 60px -20px #000; transform: perspective(1000px) rotateY(8deg); transition: transform 0.6s var(--ease); }
+.ed-case-shot img.pixel { width: min(100%, 440px); height: auto; margin: 0 auto; }
 .ed-case:hover .ed-case-shot img { transform: perspective(1000px) rotateY(0deg) scale(1.02); }
 .ed-case-copy { padding: clamp(32px, 6vw, 80px); display: flex; flex-direction: column; justify-content: center; gap: 18px; max-width: 620px; }
 .ed-case-copy small { font: 500 11.5px/1 var(--mono); letter-spacing: 0.12em; color: #8fd3c7; }

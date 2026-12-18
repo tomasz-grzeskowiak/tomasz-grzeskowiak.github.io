@@ -14,9 +14,9 @@ const timeline = [
   ["2024", "Software Engineering", "VIA University College"],
   ["2019", "SQL Server DBA", "Atos"],
 ];
-const covers = ["dkpower", "offshore", "plantify"];
-// Selected work: three projects as cards; BrickOps has the big section below them.
-const picks = ["plantify", "rebite", "witch-and-whiskers"].map((id) => projects.find((p) => p.id === id)!);
+const covers = ["brickops", "rebite", "offshore"];
+// Selected work: three projects as cards; Witch & Whiskers has the big section below them.
+const picks = ["plantify", "dk-power-watch", "sql-reliability-lab"].map((id) => projects.find((p) => p.id === id)!);
 
 // Home: name and role, what I do, three projects and one case study, and the way to the other pages.
 export default function Home() {
@@ -84,7 +84,7 @@ export default function Home() {
       <section id="selected-work" className="ed-work">
         <div className="ed-head">
           <h2>Selected work</h2>
-          <p>A team project, an app and a game. All {projects.length} are on the projects page.</p>
+          <p>A smart plant pot, a daily energy forecast and a database that is broken on purpose. All {projects.length} are on the projects page.</p>
         </div>
         <div className="explore-grid">
           {picks.map((p, i) => (
@@ -106,18 +106,21 @@ export default function Home() {
       </section>
 
       <Reveal>
-        <a className="ed-case" href="#/project/brickops">
+        <a className="ed-case" href="#/project/witch-and-whiskers">
           <div className="ed-case-shot">
-            <img src="./shots/bo-home.webp" alt="BrickOps case study: throughput today and after the upgrade" />
+            <picture>
+              <source srcSet="./shots/ww-play-still.webp" media="(prefers-reduced-motion: reduce)" />
+              <img className="pixel" src="./shots/ww-play.webp" alt="Witch & Whiskers being played: the little witch and her cat fight jam jars in the cellar" width={480} height={480} loading="lazy" />
+            </picture>
           </div>
           <div className="ed-case-copy">
-            <small>CASE STUDY · OWN PROJECT</small>
-            <h2>BrickOps — from factory data to a decision.</h2>
+            <small>PLAY IN THE BROWSER · OWN PROJECT</small>
+            <h2>Witch &amp; Whiskers — a cellar that is never the same twice.</h2>
             <p>
-              A fictional moulding hall has outgrown its conveyor. An interactive case study, an Excel workbook, a Power BI
-              report and a steering committee deck, all built on one synthetic dataset.
+              A cosy pixel-art game in a single HTML file. Every attempt builds nine new floors from 22 rooms, and a test
+              builds hundreds of routes to prove that every floor can be finished.
             </p>
-            <span className="ed-case-link">Read the case <ArrowRight size={15} /></span>
+            <span className="ed-case-link">See the game and how it is made <ArrowRight size={15} /></span>
           </div>
         </a>
       </Reveal>
