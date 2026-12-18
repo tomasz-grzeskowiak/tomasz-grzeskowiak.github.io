@@ -118,9 +118,9 @@ It is a progressive web app in React and TypeScript on Supabase: Postgres with R
     repo: "https://github.com/tomasz-grzeskowiak/witch-and-whiskers",
     demo: "https://tomasz-grzeskowiak.github.io/witch-and-whiskers/",
     details:
-      `The Little Witch, a witch in training, and her black cat Whiskers chase Grimble, a small chaos creature who stole the Family Grimoire, down into the magical cellar under the family kitchen. Every attempt builds nine floors from 20 themed rooms, with household monsters, four bosses who talk back and nine strangers on the stairs. When she falls, Whiskers spends one of his nine lives to bring her home, and she tries again a little stronger. A little lost mutt called Daffy wants his bone back, then moves into the kitchen and now and then runs down to help. Four endings decide where Grimble ends up: at the family table, back in his jar, as Keeper of the Cellar, or, in the secret one, given one of the cat's lives. A Daily Cellar gives everybody the same cellar each day, and the whole game switches between English and Polish.
+      `The Little Witch, a witch in training, and her black cat Whiskers chase Grimble, a small chaos creature who stole the Family Grimoire, down into the magical cellar under the family kitchen. Every attempt builds nine floors from 22 themed rooms, with household monsters, seven bosses who talk back, a very vain mirror who guards the stairs, and nine strangers on the way down. When she falls, Whiskers spends one of his nine lives to bring her home, and she tries again a little stronger. A little lost mutt called Daffy wants his bone back, then moves into the kitchen and now and then runs down to help. Four endings decide where Grimble ends up: at the family table, back in his jar, as Keeper of the Cellar, or, in the secret one, given one of the cat's lives. A Daily Cellar gives everybody the same cellar each day, and the whole game switches between English and Polish.
 
-The game is plain JavaScript with no framework and no runtime dependencies, built into one 700 KB HTML file that also works offline. The rules live apart from the drawing and run in Node too, so a bot can play many attempts in seconds to check the balance, and a test builds 400 seeded routes to prove every floor can be finished. I designed the whole game, from the story and characters to the rules and the balance targets, and built it with AI-assisted development: I specified every feature, play-tested and reviewed every change, and set up the checks that keep it working. Most sprites start as AI-generated art that a Python pipeline turns into 32 px pixel art; Grimble, Professor Patchwork and the classic monsters are drawn in code. The game is for Elżbietka, my niece and goddaughter: the real little witch.`,
+The game is plain JavaScript with no framework and no runtime dependencies, built into one HTML file of about 900 KB that also works offline. The rules live apart from the drawing and run in Node too, so a bot can play many attempts in seconds to check the balance, and a test builds 400 seeded routes to prove every floor can be finished. I designed the whole game, from the story and characters to the rules and the balance targets, and built it with AI-assisted development: I specified every feature, play-tested and reviewed every change, and set up the checks that keep it working. Most sprites start as AI-generated art that a Python pipeline turns into 32 px pixel art; Grimble, Professor Patchwork and the classic monsters are drawn in code. The game is for Elżbietka, my niece and goddaughter: the real little witch.`,
   },
   {
     id: "bestiary",
@@ -468,7 +468,7 @@ export const studies: Record<
     architecture: ["Rules engine in JavaScript, also runs in Node", "Canvas drawing, texts and sound", "Python sprite and build tools", "One HTML file", "GitHub Pages"],
     learning:
       "Keeping the rules separate from the drawing pays off twice: the same code runs a balance bot in Node, and a route checker can prove that 400 random cellars can all be finished.",
-    outcome: "Playable in any browser and on a phone, published by GitHub Actions on every push, in English and Polish, with a v1.1.0 release you can download as one file.",
+    outcome: "Playable in any browser and on a phone, published by GitHub Actions on every push, in English and Polish, with a v1.2.0 release you can download as one file.",
   },
   bestiary: {
     challenge: "At the table, players and game masters need to find a monster and read its stats in seconds.",
@@ -636,10 +636,11 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
       { src: "ww-kitchen", caption: "The kitchen, the family’s home base, with Daffy asleep in his bed: Mama Witch sells defence, Nana Witch attack and the Grimoire helps you learn, and the trophy shelf fills with things brought home from the cellar", wide: true },
       { src: "ww-play", caption: "A few turns in Nana’s Jam Pantry, recorded in the browser: Catnip sends Whiskers at a grumpy jam, the broom does the rest, and a rare golden mouse waits by its hole", anim: true },
       { src: "ww-board", caption: "Nana’s Jam Pantry: sticky jam on the floor, jars to break and a grumpy jam; every tool explains itself on the right" },
-      { src: "ww-rooms", caption: "Eight of the fifteen explore rooms, each with its own trick: toy blocks, laundry chutes, soap, conveyor belts, an owl who wants her book back, a dark cave, hedgehogs and lightning", wide: true },
+      { src: "ww-rooms", caption: "Eight of the fourteen explore rooms, each with its own trick: toy blocks, a vain mirror who locks the stairs, soap, conveyor belts, an owl who wants her book back, a dark cave, hedgehogs and lightning", wide: true },
       { src: "ww-boss", caption: "Professor Patchwork, a teddy bear sewn from failed experiments, introduces himself before the fight" },
       { src: "ww-grimble", caption: "The Heart Beneath the House: the final fight with the redrawn Grimble, his health bar on the top wall; he borrows a trick from every boss you met" },
-      { src: "ww-cast", caption: "Who lives in the cellar: the family and the thief, four bosses, household and classic monsters, and the friends and strangers on the stairs, Daffy included, drawn from the game’s own sprites", wide: true },
+      { src: "ww-enemies", caption: "Enemies: Grimble the thief and the seven bosses, a miniboss and the bosses’ helpers, and the household and classic monsters, drawn from the game’s own sprites", wide: true },
+      { src: "ww-friends", caption: "Friends: the family, Mrs. Hoot the librarian, Great-Grandma Agatha, Daffy the dog and the nine strangers on the stairs", wide: true },
       { src: "ww-daffy", caption: "Daffy, a little lost mutt: find his bone and he moves into the kitchen, then now and then runs down to dig up a chest, bring a potion, shield you or bark a monster still", wide: true },
       { src: "ww-skills", caption: "After every floor, pick one of three cards: here a charm and a hex for Catnip and a plain skill. Picking one side closes the other, and the sides decide the ending" },
       { src: "ww-stranger", caption: "Madame Opaline, one of nine strangers on the stairs, offers a fortune or a look at the next rooms" },
@@ -773,19 +774,19 @@ export const deepDives: Record<string, DeepDive> = {
   },
   "witch-and-whiskers": {
     features: [
-      { icon: "layers", title: "A cellar that is never the same", body: "Every attempt builds nine floors from 20 themed rooms, each with its own monsters and tricks: lightning every fourth turn, clocks that stop time, a cave lit only by the candles you light." },
+      { icon: "layers", title: "A cellar that is never the same", body: "Every attempt builds nine floors from 22 themed rooms, each with its own monsters and tricks: lightning every fourth turn, clocks that stop time, a cave lit only by the candles you light." },
       { icon: "paw", title: "A cat with a mind of his own, and a dog", body: "Whiskers hunts, naps, gets scared and sulks; throw Catnip and he knocks monsters into lava, water or jam, and his nine lives bring the Little Witch home. Daffy, a lost mutt, moves into the kitchen once you find his bone and sometimes runs down to help." },
-      { icon: "dice", title: "Bosses, strangers and four endings", body: "King Jellybelly, Queen Silka, King Rattlebones and Professor Patchwork talk back; nine strangers on the stairs offer deals. Charms or hexes decide whether Grimble ends up at the family table, back in his jar or as Keeper of the Cellar, and a whole Grimoire unlocks a secret ending." },
+      { icon: "dice", title: "Bosses, strangers and four endings", body: "Seven bosses talk back, from King Jellybelly to Baron Von Wardrobe, keeper of every lost sock, and a very vain mirror blocks the way down; nine strangers on the stairs offer deals. Charms or hexes decide whether Grimble ends up at the family table, back in his jar or as Keeper of the Cellar, and a whole Grimoire unlocks a secret ending." },
       { icon: "calendar", title: "The Daily Cellar", body: "One cellar a day, the same for everybody: no upgrades, one try, and the result shared as a row of room emoji." },
       { icon: "science", title: "Charms and hexes", body: "The broom, Flame, Swap and Catnip each have a gentle charm side that protects and a mighty hex side that destroys. After every floor you pick one of three cards, and picking a side closes the other." },
       { icon: "tag", title: "Twelve things to find", body: "Seven to wear, like duck boots for walking on water or toasty slippers for lava, and five to use, from a love letter that wins a monster over to a pocket watch that goes back three turns." },
-      { icon: "globe", title: "English or Polish", body: "One button switches the whole game, story and jokes included, between English and Polish; it starts in Polish when the browser is set to Polish." },
+      { icon: "globe", title: "English or Polish", body: "One button switches the whole game, story and jokes included, between English and Polish, where Baron Von Wardrobe becomes Baron Szafiński; it starts in Polish when the browser is set to Polish." },
       { icon: "monitor", title: "Easy to pick up", body: "Turn-based, so nothing moves while you think. Everything on the board explains itself, new things get a tip, it plays on a phone and saves after every move." },
     ],
     engineering: [
       { title: "Rules apart from the drawing", body: "The engine file holds only the rules and runs in the browser and in Node. Every event goes through one function, and all texts live in the UI layer, so the rules can be tested and played by a bot without a screen.", mine: true },
       { title: "Seeded, checked generation", body: "The route and every floor come from the attempt’s seed, so the same seed gives the same game. The Daily Cellar seeds from the date, so everybody plays the same cellar without a server. A test builds 400 routes and checks that rooms don’t repeat, bosses sit on the right floors and every monster, jar and staircase can be reached.", mine: true },
-      { title: "Balance by bot", body: "A bot plays 150 players’ worth of attempts in seconds. The target, which the current numbers meet for gentle, mighty and mixed players alike: half of them win after three defeats or fewer, hard enough to need the cat’s lives and never stuck. It also measures how long boss fights last.", mine: true },
+      { title: "Balance by bot", body: "A bot plays 150 players’ worth of attempts in seconds. The target, which the current numbers meet for gentle, mighty and mixed players alike: half of them win after three defeats or fewer, hard enough to need the cat’s lives and never stuck. It also counts how often each boss wins and how long the fights last.", mine: true },
       { title: "A pixel-art pipeline in Python", body: "Python and Pillow cut AI-generated sprite sheets into clean 32 and 48 px sprites with a 20-colour palette, draw Grimble, Professor Patchwork and the classic monsters in code, and pack everything into one atlas and one HTML file. Saves are upgraded step by step, so progress is never lost.", mine: true },
     ],
     diagram: {
@@ -793,7 +794,7 @@ export const deepDives: Record<string, DeepDive> = {
         { icon: "code", tier: "Rules · JavaScript", title: "engine.js", parts: ["Seeded rooms and floors", "Runs in Node too"] },
         { icon: "monitor", tier: "Browser", title: "ui.js", parts: ["Canvas drawing", "Texts, sound, saves"] },
         { icon: "layers", tier: "Build · Python", title: "Tools", parts: ["Sprite atlas", "One HTML file"] },
-        { icon: "globe", tier: "Hosting", title: "GitHub Pages", parts: ["Published on every push", "v1.1.0 release"] },
+        { icon: "globe", tier: "Hosting", title: "GitHub Pages", parts: ["Published on every push", "v1.2.0 release"] },
       ],
       links: ["events", "packed", "deployed"],
     },

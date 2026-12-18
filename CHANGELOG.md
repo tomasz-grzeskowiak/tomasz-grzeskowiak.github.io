@@ -200,3 +200,9 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 - Employers link to their websites, in a new tab: Omterra, Atos, MSWiA Hospital, Kinesis and Neuron. Sites only in Polish say so.
 - "Earlier experience" is now "Other work": the warehouse and shop jobs. The REMA 1000 job is called Pick Packer, as on LinkedIn.
 - CV: the same physiotherapy entry, and the same order in every job (title, employer, type of work). Still two pages; the picture of page 1 on the Experience page is redrawn.
+
+## v3.14 — Witch & Whiskers: new bosses
+- Witch & Whiskers: three new bosses (Mother Fluff, Lady Earl Grey with her knight Sir Kettle, and Baron Von Wardrobe), a miniboss (Lady Looking Glass) and new monsters; 22 rooms instead of 20.
+- The picture of everyone in the cellar is now two: Enemies and Friends.
+- New pictures from the game: the rooms, the board, Grimble, the cards, the stranger, the Daily Cellar and Daffy.
+- The download is the game's new v1.2.0 release, and the game file is about 900 KB.
