@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
-import { ArrowRight, GraduationCap } from "lucide-react";
-import { dba, internship } from "../data";
+import { ArrowRight, ExternalLink, GraduationCap } from "lucide-react";
+import { dba, internship, physio } from "../data";
 import Reveal from "./Reveal";
 import CountUp from "./CountUp";
 import { iconFor } from "./icons";
@@ -24,7 +24,42 @@ function Node({ label, live = false, small = false }: { label: string; live?: bo
   );
 }
 
-// Experience as one timeline: current role, the move back to university, and enterprise IT at Atos.
+// An employer's name, linked to its website (in a new tab) when there is one.
+function OrgLink({ name, url, lang }: { name: string; url?: string; lang?: string }) {
+  if (!url) return <>{name}</>;
+  return (
+    <>
+      <a className="org-link" href={url} target="_blank" rel="noopener noreferrer">
+        {name}
+        <ExternalLink size={12} aria-hidden="true" />
+      </a>
+      {lang && <span className="org-lang"> ({lang})</span>}
+    </>
+  );
+}
+
+type Job = { when: string; type: string; title: string; company: string; url?: string; note?: string; place?: string; also?: string };
+
+// The same header on every job: when and what kind of work, then the job title, then the employer.
+function JobHead({ job, live = false }: { job: Job; live?: boolean }) {
+  return (
+    <div>
+      <span className="eyebrow now-label">
+        {live && <><span className="live" /> </>}
+        {job.when} · {job.type}
+      </span>
+      <h3>{job.title}</h3>
+      <p className="internship-orgs">
+        <OrgLink name={job.company} url={job.url} />
+        {job.note && " " + job.note}
+        {job.place && " · " + job.place}
+      </p>
+      {job.also && <p className="job-also"><span>Also</span> {job.also}</p>}
+    </div>
+  );
+}
+
+// Experience as one timeline: current role, the move back to university, enterprise IT at Atos and physiotherapy before it.
 export default function Career() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -43,11 +78,7 @@ export default function Career() {
           <Node label="Now" live />
           <Reveal className="card career-card current">
             <div className="career-top">
-              <div>
-                <span className="eyebrow now-label"><span className="live" /> 2026 · INTERNSHIP</span>
-                <h3>{internship.title}</h3>
-                <p className="internship-orgs">{internship.org}</p>
-              </div>
+              <JobHead job={internship} live />
               <a className="button now-link" href={internship.link}>
                 See the case study <ArrowRight size={15} />
               </a>
@@ -89,11 +120,7 @@ export default function Career() {
           <Node label="2019" />
           <Reveal className="card career-card">
             <div className="career-top">
-              <div>
-                <span className="eyebrow now-label">2019 — 2022 · {dba.org.toUpperCase()}</span>
-                <h3>{dba.title}</h3>
-                <p className="internship-orgs">{dba.meta}</p>
-              </div>
+              <JobHead job={dba} />
             </div>
             <p className="career-summary">{dba.summary}</p>
             <div className="career-stats">
@@ -118,6 +145,29 @@ export default function Career() {
                 );
               })}
             </div>
+          </Reveal>
+        </li>
+
+        {/* Physiotherapy: a hospital, two rehabilitation centres and an own practice */}
+        <li className="career-item">
+          <Node label="2016" />
+          <Reveal className="card career-card">
+            <div className="career-top">
+              <JobHead job={physio} />
+            </div>
+            <p className="career-summary">{physio.summary}</p>
+            <ol className="physio-roles">
+              {physio.roles.map((r) => (
+                <li key={r.org}>
+                  <span className="edu-period">{r.period}</span>
+                  <div>
+                    <strong>{r.title}</strong>
+                    <p className="physio-org"><OrgLink name={r.org} url={r.url} lang={r.lang} /></p>
+                    <p>{r.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </Reveal>
         </li>
       </ol>
