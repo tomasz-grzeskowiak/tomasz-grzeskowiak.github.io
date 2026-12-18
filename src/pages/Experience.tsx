@@ -46,11 +46,11 @@ export default function Experience() {
         <SectionHead
           eyebrow="WORK"
           title={<>Where I’ve <Underline>worked</Underline>.</>}
-          note="From enterprise databases to enterprise automation."
+          note="From physiotherapy to enterprise databases and enterprise automation."
         />
         <Career />
         <Reveal className="card edu-card earlier-card">
-          <span className="eyebrow about-label">EARLIER EXPERIENCE</span>
+          <span className="eyebrow about-label">OTHER WORK</span>
           <ol className="edu-list">
             {earlier.map((e) => (
               <li key={e.title}>

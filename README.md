@@ -16,7 +16,7 @@ The site has four pages, each made for one question a recruiter or a team lead m
 |---|---|---|
 | [Home](https://tomasz-grzeskowiak.github.io/) | Who is this? | Name, role and a short introduction, four areas of work, one case study, and the way to the other pages |
 | [Projects](https://tomasz-grzeskowiak.github.io/#/projects) | What has he built? | My own projects first, then work from industry and university systems, with a filter by area |
-| [Experience](https://tomasz-grzeskowiak.github.io/#/experience) | Can he do the job? | The CV as PDF or Word at the top, then work history, education, certificates and languages |
+| [Experience](https://tomasz-grzeskowiak.github.io/#/experience) | Can he do the job? | The CV as a PDF at the top, then work history from physiotherapy to Omterra, education, certificates and languages |
 | [About me](https://tomasz-grzeskowiak.github.io/#/about) | Who is he as a person? | A short presentation in eight chapters, from biotechnology and physiotherapy to software and my own projects. It plays by itself, and reads as text on a phone |
 
 Every project has its own page with the problem, the solution, my part, a system diagram, the engineering decisions, screenshots or charts, and what I learned.

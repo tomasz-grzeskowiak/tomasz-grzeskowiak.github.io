@@ -193,3 +193,10 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 - A text version: the default on phones, and "Read as text" on bigger screens, with the project covers as links. The words of both versions come from `story` in `src/data.ts`.
 - The play button on the poster no longer covers the photo.
 - Link preview for the site (`public/og/portfolio.jpg`): the word "Portfolio", the field and three project covers, instead of the photo.
+
+## v3.13 — Work history in full
+- Physiotherapy (2016 — 2019) has its own card in the work timeline, under Atos: a hospital, two rehabilitation centres and my own practice, often several at the same time, each with its years and what I did there.
+- Every job card has the same header: years and type of work, then the job title, then the employer and city. The second Atos role, SQL Capacity Coordinator, sits under it.
+- Employers link to their websites, in a new tab: Omterra, Atos, MSWiA Hospital, Kinesis and Neuron. Sites only in Polish say so.
+- "Earlier experience" is now "Other work": the warehouse and shop jobs. The REMA 1000 job is called Pick Packer, as on LinkedIn.
+- CV: the same physiotherapy entry, and the same order in every job (title, employer, type of work). Still two pages; the picture of page 1 on the Experience page is redrawn.

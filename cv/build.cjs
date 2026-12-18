@@ -27,7 +27,7 @@ const p = (children, o = {}) => new Paragraph({ children: Array.isArray(children
 const section = (title) =>
   new Paragraph({
     keepNext: true,
-    spacing: { before: 260, after: 120 },
+    spacing: { before: 210, after: 110 },
     border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: SAND, space: 4 } },
     children: [new TextRun({ text: title, font: SERIF, size: 28, color: NAVY })],
   });
@@ -49,10 +49,10 @@ const org = (text, extra) =>
 const bullet = (lead, rest) =>
   new Paragraph({
     numbering: { reference: "dots", level: 0 },
-    spacing: { after: 40, line: 264 },
+    spacing: { after: 30, line: 264 },
     children: lead ? [t(lead, { bold: true }), t(rest)] : [t(rest)],
   });
-const tools = (list) => p(t(list.join("  ·  "), { size: 18, color: BRASS_D }), { spacing: { after: 80 } });
+const tools = (list) => p(t(list.join("  ·  "), { size: 18, color: BRASS_D }), { spacing: { after: 64 } });
 
 const link = (label, url) =>
   new ExternalHyperlink({ link: url, children: [t(label, { size: 18, color: NAVY })] });
@@ -120,8 +120,8 @@ function rows(items, labelW = 2000) {
     width: { size: CW, type: WidthType.DXA }, columnWidths: [labelW, valueW], borders: noBorders,
     rows: items.map(([label, value, sub]) => new TableRow({
       children: [
-        new TableCell({ width: { size: labelW, type: WidthType.DXA }, borders: cellNoBorders, margins: { top: 30, bottom: 30 }, children: [p(t(label, { size: 20, color: BRASS_D }), { spacing: { after: 0 } })] }),
-        new TableCell({ width: { size: valueW, type: WidthType.DXA }, borders: cellNoBorders, margins: { top: 30, bottom: 30 }, children: [
+        new TableCell({ width: { size: labelW, type: WidthType.DXA }, borders: cellNoBorders, margins: { top: 20, bottom: 20 }, children: [p(t(label, { size: 20, color: BRASS_D }), { spacing: { after: 0 } })] }),
+        new TableCell({ width: { size: valueW, type: WidthType.DXA }, borders: cellNoBorders, margins: { top: 20, bottom: 20 }, children: [
           p(typeof value === "string" ? t(value) : value, { spacing: { after: 0 } }),
           ...(sub ? [p(t(sub, { size: 19, color: MUTED }), { spacing: { after: 0 } })] : []),
         ] }),
@@ -131,7 +131,7 @@ function rows(items, labelW = 2000) {
 }
 
 const project = (name, meta, text, stack) => [
-  entry(name, meta, { before: 120 }),
+  entry(name, meta, { before: 100 }),
   p(t(text), { spacing: { after: 30, line: 264 } }),
   tools(stack),
 ];
@@ -153,12 +153,12 @@ const cv = new Document({
     entry("Digitalization Developer", "2026 — now", { before: 60, badge: "NOW" }),
     org("Omterra (formerly Siemens Gamesa · Siemens Energy)", "Internship"),
     bullet("Self-service platform: ", "built onboarding and offboarding (granting, transferring and removing access). Primary developer in a two-person team."),
-    bullet("Documentation: ", "technical documentation for end users, administrators and developers; analysis of existing code."),
-    bullet("Automation: ", "design guidelines for the team and process automation, including automated technical documentation."),
+    bullet("Documentation: ", "guides for end users, administrators and developers; analysis of existing code."),
+    bullet("Automation: ", "design guidelines and process automation, including automated technical documentation."),
     tools(["React", "TypeScript", "Power Platform", "Power Automate", "Dataverse", "MkDocs"]),
 
     entry("SQL Server Database Administrator", "2019 — 2022"),
-    org("Atos Poland Global Services", "SQL Capacity Coordinator for the Achmea contract from 2020"),
+    org("Atos Poland Global Services", "Full-time · also SQL Capacity Coordinator for the Achmea contract, 2020 — 2022"),
     figures([["~500", "SQL Server instances maintained"], ["12 TB+", "largest databases"], ["24/7", "on-call in a scheduled rotation"]]),
     p([], { spacing: { after: 40 } }),
     bullet("Administration ", "of SQL Server 2008 to 2019 and Azure: health checks of disks, files, jobs, users, configuration and security."),
@@ -169,10 +169,15 @@ const cv = new Document({
     bullet("Business Intelligence: ", "SSIS deployments and error handling; SSRS reports and users."),
     bullet("Capacity and coordination: ", "capacity and user management, and coordinating changes across teams."),
 
-    entry("Earlier experience", "", { before: 160 }),
+    entry("Physiotherapist and Massage Therapist", "2016 — 2019"),
+    org("MSWiA Hospital, Kinesis and Neuron centres, own practice", "Contract and self-employed, often several at once"),
+    bullet("MSWiA Hospital, 2017 — 2019: ", "neurology and rehabilitation wards; physical therapy, exercise therapy one to one and in groups, massage, lymphatic drainage and hydrotherapy."),
+    bullet("Neuron (2016 — 2017) and Kinesis (2018 — 2019) rehabilitation centres: ", "therapy and massage for people with neurological conditions, mainly after strokes and with cerebral palsy, children included."),
+    bullet("Own practice, 2016 — 2019: ", "home visits with classic massage, lymphatic drainage and kinesio taping."),
+
+    entry("Other work", "", { before: 160 }),
     rows([
-      ["2023", "Warehouse Operative · REMA 1000, Horsens"],
-      ["2016 — 2019", "Physiotherapist and Massage Therapist", "Own practice, MSWiA Hospital, Kinesis and Neuron rehabilitation centres, Bydgoszcz"],
+      ["2023", "Pick Packer · REMA 1000, Horsens"],
       ["2015 — 2016", "Shop Assistant · Flying Tiger Copenhagen, Bydgoszcz"],
     ], 1700),
 

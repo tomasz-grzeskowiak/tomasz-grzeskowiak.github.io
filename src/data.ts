@@ -1059,11 +1059,15 @@ export const deepDives: Record<string, DeepDive> = {
   },
 };
 
-// ── Current internship highlight on the homepage ──
+// ── Current role: the first card in the work timeline ──
 export const internship = {
+  when: "2026",
+  type: "Internship",
   title: "Digitalization Developer",
-  org: "Omterra (formerly Siemens Gamesa · Siemens Energy)",
-  meta: "Internship · 2026",
+  company: "Omterra",
+  url: "https://www.omterra.com/global/en/home.html",
+  note: "(formerly Siemens Gamesa · Siemens Energy)",
+  place: "Vejle, Denmark",
   summary:
     "I build internal tools and automation on the Power Platform, with a strong focus on access, governance and documentation.",
   tags: ["React", "TypeScript", "Power Platform", "Dataverse", "MkDocs"],
@@ -1077,9 +1081,13 @@ export const internship = {
 
 // ── Previous experience: SQL Server DBA at Atos ──
 export const dba = {
+  when: "2019 — 2022",
+  type: "Full-time",
   title: "SQL Server Database Administrator",
-  org: "Atos",
-  meta: "Also SQL Capacity Coordinator for the Achmea contract from 2020",
+  company: "Atos",
+  url: "https://www.atos.ai/",
+  place: "Bydgoszcz, Poland",
+  also: "SQL Capacity Coordinator for the Achmea contract, 2020 — 2022",
   summary:
     "Administration of an enterprise SQL Server estate: high availability, migrations, performance and 24/7 support, in daily cooperation with application owners, service managers and providers.",
   stats: [
@@ -1100,6 +1108,23 @@ export const dba = {
   ],
 };
 
+// ── Before IT: physiotherapy, often several jobs at the same time ──
+export const physio = {
+  when: "2016 — 2019",
+  type: "Contract and self‑employed",
+  title: "Physiotherapist and Massage Therapist",
+  company: "MSWiA Hospital, Kinesis and Neuron rehabilitation centres, and my own practice",
+  place: "Bydgoszcz, Poland",
+  summary:
+    "Often several of these jobs at the same time. Hands-on therapy, much of it for people with neurological conditions: after strokes and with cerebral palsy, children included.",
+  roles: [
+    { period: "2018 — 2019", title: "Physiotherapist", org: "Kinesis Rehabilitation Centre", url: "https://kinesis-osielsko.pl/", lang: "in Polish", body: "Physiotherapy and massage, one to one, for people with neurological conditions." },
+    { period: "2017 — 2019", title: "Physiotherapist", org: "MSWiA Hospital", url: "https://www.gov.pl/web/sp-wzoz-mswia-w-bydgoszczy/", lang: "in Polish", body: "Neurology and rehabilitation wards: physical therapy (laser, magnetic field, electrotherapy, ultrasound and more), exercise therapy one to one and in groups, massage by hand and with pneumatic compression, lymphatic drainage and hydrotherapy." },
+    { period: "2016 — 2019", title: "Physiotherapist and massage therapist", org: "Own practice (self-employed)", body: "Home visits in Bydgoszcz and the surrounding area: classic massage, lymphatic drainage and kinesio taping." },
+    { period: "2016 — 2017", title: "Physiotherapist and massage therapist", org: "Neuron Rehabilitation Centre", url: "https://osrodekneuron.pl/", body: "One-to-one therapy and massage for people with neurological conditions, mainly cerebral palsy and stroke, children included." },
+  ],
+};
+
 export const education = [
   { period: "2024 — 2028", title: "BEng Software Engineering", org: "VIA University College · specialisation in Machine Learning and AI Engineering" },
   { period: "2015 — 2020", title: "MSc Physiotherapy", org: "Bydgoszcz College" },
@@ -1108,8 +1133,7 @@ export const education = [
 
 // Experience page: everything a recruiter checks after the CV.
 export const earlier = [
-  { period: "2023", title: "Warehouse Operative", org: "REMA 1000, Horsens" },
-  { period: "2016 — 2019", title: "Physiotherapist and Massage Therapist", org: "Own practice, MSWiA Hospital, Kinesis and Neuron rehabilitation centres, Bydgoszcz" },
+  { period: "2023", title: "Pick Packer", org: "REMA 1000, Horsens" },
   { period: "2015 — 2016", title: "Shop Assistant", org: "Flying Tiger Copenhagen, Bydgoszcz" },
 ];
 export const certificates = [
