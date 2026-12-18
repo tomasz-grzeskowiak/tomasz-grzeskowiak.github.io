@@ -214,3 +214,7 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 
 ## v3.16 — Project filter
 - Choosing an area on the Projects page moves its projects to the top, under a heading with their number; the rest follow below, faded, under "Other projects". The cards glide to their new places (they jump there with "reduce motion").
+
+## v3.17 — BrickOps Handbook
+- New project: the BrickOps Handbook, the MkDocs documentation of BrickOps, with its own cover, screenshots and system diagram.
+- A project page can point to a related project (`related` in `src/data.ts`); BrickOps and its handbook link to each other.

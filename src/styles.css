@@ -301,6 +301,7 @@ section[id] { scroll-margin-top: 84px; }
 .detail .role { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-top: 20px; }
 .notice { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 14px 20px; border: 1px dashed var(--border); border-radius: 16px; font-size: 13.5px; color: var(--muted); }
 .notice svg { flex-shrink: 0; color: var(--accent); }
+.notice.related a { color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .detail-body { margin-top: 16px; padding: 40px; }
 .detail-body h2, .arch-card h2 { font-size: 30px; margin: 10px 0 16px; }
 .detail-body .lead { font-size: 17px; max-width: 72ch; color: color-mix(in srgb, var(--text) 85%, transparent); }

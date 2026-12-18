@@ -36,6 +36,7 @@ export default function ProjectPage({ p }: { p: Project }) {
   const i = projects.indexOf(p);
   const prev = projects[(i - 1 + projects.length) % projects.length];
   const next = projects[(i + 1) % projects.length];
+  const related = p.related && projects.find((x) => x.id === p.related!.id);
   const cards = [
     { h: "The challenge", b: s.challenge, I: Target },
     { h: "The solution", b: s.solution, I: Lightbulb },
@@ -91,6 +92,13 @@ export default function ProjectPage({ p }: { p: Project }) {
           <div key={k} className="fact"><span>{k}</span><strong>{v}</strong></div>
         ))}
       </Reveal>
+
+      {p.related && related && (
+        <Reveal className="notice related">
+          <Link2 size={16} />
+          <span>{p.related.text} <a href={"#/project/" + related.id}>{related.title}</a></span>
+        </Reveal>
+      )}
 
       {p.privateCase && (
         <Reveal className="notice">
