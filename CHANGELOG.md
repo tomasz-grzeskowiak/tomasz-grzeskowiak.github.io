@@ -236,3 +236,6 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 - VIA Calendar, VIA Hotel and VIA Pets have galleries again: two recordings of the running apps, every main screen, the database and class diagrams, and the request routing I wrote for VIA Calendar.
 - Bestiary (a recorded walkthrough, dark theme, phone), SQL Server Reliability Lab (dark mode, earlier runs) and BrickOps Handbook (search, data model, two guides) got more pictures.
 - Longer, clearer overviews for Plantify, the three VIA projects and four work case studies. Work projects still have no screenshots on purpose.
+
+## v3.22 — VIA Pets without screenshots
+- The VIA Pets page keeps its description, system diagram and case study; the screenshot gallery is removed.
