@@ -206,3 +206,7 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 - The picture of everyone in the cellar is now two, Enemies and Friends, each one plain grid; Daffy sits among the friends, without a picture of his own.
 - New pictures from the game: the rooms, the board, Grimble, the cards, the stranger and the Daily Cellar.
 - The download is the game's new v1.2.0 release, and the game file is about 900 KB.
+
+## v3.15 — Witch & Whiskers: a tidier cast
+- New pictures of the enemies, the things to find and the rooms after the rework of the game's cast: doubles removed, an alarm clock, counting sheep and a union cupcake added, books and wisps drawn as families.
+- Fifteen things to find instead of twelve; captions updated.
