@@ -196,7 +196,7 @@ The game is plain JavaScript with no framework and no runtime dependencies, buil
     icon: "plant",
     repo: "https://github.com/tomasz-grzeskowiak/plantify",
     details:
-      "Plantify combines a sensor-equipped smart pot, a web dashboard and machine-learning predictions. The team implemented environmental monitoring, plant profiles and automated watering based on predicted pump duration. My documented contribution includes database design and IoT implementation: sensor payloads, MQTT communication and watering commands. Historical charts were only partially implemented; alerts, misting and manual watering remained future work.",
+      "Plantify is a smart pot that looks after a plant. Sensors measure temperature, air humidity, soil moisture, light and the water left in the tank; a web dashboard shows the plant’s condition next to its optimal values; and once a day a machine-learning model predicts how long the pump should run, so the plant gets the water it needs and no more.\n\nBehind the pot are a C firmware, a .NET business tier, a data tier with PostgreSQL and a Python service with two models: one for watering and one that suggests plants for the same conditions. My part was the database design and the IoT side: the sensor messages, the MQTT communication and the watering commands.\n\nWe built the hardware too, from the 3D-printed casing to the pump, and the pictures below show it at work. Historical charts were only partly finished; alerts, misting and manual watering stayed on the list for later.",
   },
   {
     id: "self-service",
@@ -227,7 +227,7 @@ The game is plain JavaScript with no framework and no runtime dependencies, buil
     color: "blue",
     icon: "chart",
     details:
-      "A recruitment case: build a mock-up of a reporting and monitoring application for wind turbines from example data. I designed six Power BI report pages, each for a different audience, from a one-screen executive overview down to equipment failures and motion sensor readings, and presented a proposal for growing the prototype into a full monitoring system.",
+      "A recruitment case: build a mock-up of a reporting and monitoring application for wind turbines from example data. Before opening Power BI I wrote down who would read it. A manager wants the state of a project in a minute, an engineer wants to follow one turbine, an analyst wants to compare projects.\n\nI designed six report pages around those readers, from a one-screen executive overview, through project performance, trends and the life of a single turbine, down to equipment failures and motion sensor readings. All pages share the same navigation, KPI cards and slicers, so nobody has to learn the report twice.\n\nI also presented how the prototype could grow into a full system with data collection, monitoring and alerts. That part was a proposal and was not built. The case data and the company’s details are not shown here.",
   },
   {
     id: "self-service-docs",
@@ -242,7 +242,7 @@ The game is plain JavaScript with no framework and no runtime dependencies, buil
     color: "blue",
     icon: "book",
     details:
-      "A documentation site for the self-service platform with three guides: one for end users, one for administrators configuring the system, and one for developers covering architecture, security and the code app. Written and maintained as code, published automatically. Public examples require company approval.",
+      "People should be able to find an answer on their own. I wrote the documentation site for the self-service platform with three guides: one for end users with step-by-step instructions, one for administrators who configure the system, and one for developers, covering architecture, security and the code app.\n\nThe guides are organised around what each reader wants to get done, not around how the system is built inside. They are written in Markdown, kept in Git, reviewed like code, and published automatically after every change.\n\nThis is internal documentation, so there are no screenshots here. The BrickOps Handbook, one of my own projects, shows the same way of working in public.",
   },
   {
     id: "eq-docs",
@@ -258,7 +258,7 @@ The game is plain JavaScript with no framework and no runtime dependencies, buil
     color: "blue",
     icon: "book",
     details:
-      "A team project combining metadata extraction, generated Markdown, relationship diagrams and documentation publishing. The public case study describes the approach without exposing internal schemas or implementation.",
+      "Technical references go out of date the moment somebody changes the system. In this team project the reference writes itself: C# generators read the platform’s metadata and turn it into pages about its tables, a diagram of how they relate and a catalogue of the automation flows. A new flow gets its own page without anyone remembering to write it.\n\nGenerated pages explain what exists. Why it exists and how to use it still needs a person, so hand-written guides live on the same site, next to the generated reference. Generation, build and publishing run in one CI/CD pipeline.\n\nThe description stays at the level of the approach: internal schemas, names and screenshots are not published.",
   },
   {
     id: "design",
@@ -273,7 +273,7 @@ The game is plain JavaScript with no framework and no runtime dependencies, buil
     color: "purple",
     icon: "layers",
     details:
-      "Internal work on practical design guidelines based on a company design system. No proprietary brand materials are included.",
+      "Apps built by different people in one team, now also with AI assistants, easily end up looking like different products. I wrote the team’s practical design guidelines, based on the company’s existing design system, so that everyday decisions are made once.\n\nThe same rules exist in two forms: a readable guide for people, and a structured reference that coding assistants can follow when they generate an interface. Both are published on one page together with the official links, downloads and contacts, and that page reads the source files directly, so nothing has to be maintained twice.\n\nThe guidelines adapt existing standards; the brand system itself is not my work, and no brand materials are shown here.",
   },
   {
     id: "ml-coursework",
@@ -283,13 +283,13 @@ The game is plain JavaScript with no framework and no runtime dependencies, buil
     title: "Machine Learning Notebooks",
     category: "Study project · 2026 · Pair project",
     role: "Done in cooperation with my classmate Mario Iliescu.",
-    description: "Six notebooks on regression, classification, neural networks and clustering in Python.",
+    description: "Car prices, poisonous mushrooms, exoplanets and an election: six questions answered with machine learning in Python.",
     tags: ["Python", "scikit-learn", "pandas", "TensorFlow", "Jupyter"],
     color: "blue",
     icon: "science",
     repo: "https://github.com/tomasz-grzeskowiak/VIA-MAL1-Machine-Learning",
     details:
-      "Six assignments from the course Machine Learning 1 at VIA University College, each going from data preparation to model evaluation: electric-car prices with regression from a hand-written normal equation to Elastic Net, predicting a candidate’s party from the Danish Candidate Test 2022, classifying mushrooms and Kepler exoplanet candidates, sentiment analysis of movie reviews with a neural network, and political dimensions and clusters with PCA, k-means, hierarchical clustering and DBSCAN. The notebooks, results and charts are public on GitHub.",
+      "Six questions, six datasets, one notebook each. What does a used electric car cost? Can a politician’s answers reveal their party? Is this mushroom safe to eat? Is a signal from the Kepler telescope really a planet? Did the reviewer like the film? And what structure hides in an election when nobody tells the model the parties?\n\nTogether the notebooks cover a whole first course in machine learning at VIA University College: regression, classification, model evaluation, a first neural network and unsupervised learning. Each one goes from raw data to a model, explains the choices in plain words and ends with a conclusion and its limits.\n\nSome results: a Random Forest names a candidate’s party correctly for 89% of the candidates it has not seen. The mushroom model catches 99% of the poisonous ones. A small neural network reads film reviews with 85% accuracy. And the first attempt at car prices, linear regression written by hand in NumPy, failed completely, which showed better than any textbook why features have to be scaled.\n\nThe notebooks keep their outputs, so every chart and number can be read on GitHub without running anything.",
   },
   {
     id: "viacalendar",
@@ -304,7 +304,7 @@ The game is plain JavaScript with no framework and no runtime dependencies, buil
     color: "purple",
     icon: "calendar",
     details:
-      "A heterogeneous three-tier team project with Blazor WebAssembly, .NET Web API, Java Spring Boot and PostgreSQL. REST connects the browser to the application server, and gRPC connects the servers. The core calendar event management and cross-tier communication worked; some planned features remained incomplete. I served as Scrum Master.",
+      "A shared calendar where people keep control of their own data, built as a distributed system in two languages. The browser runs a Blazor WebAssembly client, a C# Web API holds the business rules, a Java Spring Boot server owns the data in PostgreSQL, and each part talks to the next only through a defined contract: REST from the browser, gRPC between the servers.\n\nA user signs in, creates an event with a name, a tag and a start and end time, and sees it in a day, week, month or agenda view. Behind one click the request passes through both servers into the database and back; the trace below shows every step.\n\nI was the Scrum Master and one of the developers. Creating, editing and deleting events works through all the tiers. Groups, friends and notifications were planned, but we did not finish them in the semester.",
   },
   {
     id: "sep2",
@@ -319,7 +319,7 @@ The game is plain JavaScript with no framework and no runtime dependencies, buil
     color: "blue",
     icon: "hotel",
     details:
-      "A team-built client–server system for room and dining reservations and customer management. The project used PostgreSQL, MVVM, design patterns including Observer and Proxy, concurrent connection management, and manual and automated testing.",
+      "A hotel system for both sides of the reception desk. Guests choose a room, see the price before they reserve, and book a table in the restaurant. Employees look up customers and manage their bookings. Managers also add staff and change the prices. Each role gets its own menu, in a dark or light theme.\n\nIt is a client–server application: many JavaFX clients connect to one Java server over sockets, and the server owns the PostgreSQL database. When one person changes something, everyone else’s screen updates on its own, and a lock on the shared data keeps simultaneous requests from getting in each other’s way.\n\nI was the Scrum Master and one of the developers in a team of five. We delivered it in sprints, from 21 user stories to a tested system in which every tested use case worked as intended.",
   },
   {
     id: "sep1",
@@ -333,7 +333,7 @@ The game is plain JavaScript with no framework and no runtime dependencies, buil
     color: "sand",
     icon: "paw",
     details:
-      "A team-built desktop management application for animals, customers, sales and kennel bookings, connected to a customer-facing website through XML data exchange. The project demonstrates object-oriented programming, file-based persistence, GUI design and web integration.",
+      "Our first semester project: software for a shop that sells pets and also runs a kennel. Staff use a desktop app to keep records of animals and customers, register sales with a discount, and book kennel stays by date, with the number of free places worked out for every day.\n\nThe shop also needed a website. A pet that staff publish in the app appears in the online catalogue, sorted by type of animal; the kennel page shows how many places are free on a chosen day. The two sides meet in an XML file, so the site needs no server of its own.\n\nFive first-semester students built it with Java, JavaFX and plain HTML, CSS and JavaScript. It works well on a small scale, and our own report names the next step: a real database. We took it in the next semester, in VIA Hotel.",
   },
 ];
 // "My story" on the About page, one entry per chapter. The presentation animates them; the text version
@@ -364,13 +364,13 @@ export const studies: Record<
   "ml-coursework": {
     challenge: "Learn the core machine-learning methods by applying each one to a real dataset and judging the results honestly.",
     solution:
-      "Six Jupyter notebooks, each from data preparation to evaluation: regression, tree-based models, logistic regression with validation methods, SVM, a neural network for text, and PCA with clustering.",
+      "Six Jupyter notebooks, one question each. Simple methods come first, then stronger ones are compared with them on the same data: from a hand-written normal equation to Elastic Net, from one decision tree to a forest of a hundred, from logistic regression to an SVM and a neural network.",
     contribution:
       "Solved together with my classmate Mario Iliescu, from data preparation and modelling to evaluation and conclusions. I published the notebooks on GitHub with an overview of the results.",
     architecture: ["Raw data", "Cleaning and features", "Train, validation, test", "Models", "Metrics and conclusions"],
-    learning: "The right metric depends on the cost of a mistake: for poisonous mushrooms, recall matters more than accuracy.",
+    learning: "The right metric depends on the cost of a mistake: calling a poisonous mushroom edible is far worse than throwing away a good one, so recall mattered more than accuracy. And the work before the model, cleaning, scaling and dropping overlapping columns, often decides more than the choice of model.",
     outcome:
-      "Random Forest predicted the party with 89% test accuracy and the sentiment network reached 85%; PCA and clustering found five groups of candidates without labels.",
+      "Test results: 89% for the party of a candidate (Random Forest), 99% of poisonous mushrooms caught, 83% for exoplanets, 85% for film reviews, 91% for cheap or expensive cars. Without any labels, k-means found five groups of candidates.",
   },
   plantify: {
     challenge:
@@ -425,7 +425,8 @@ export const studies: Record<
     challenge:
       "Personal and shared scheduling should be easy to use while giving users control over their information.",
     solution: "A heterogeneous distributed calendar combining C# and Java services.",
-    contribution: "Scrum Master and developer: coordinated the sprints and iterative development while building the system.",
+    contribution:
+      "Scrum Master and developer: coordinated the sprints and brought the team back to the priorities when we drifted. In the code, among other things, the Java server’s request routing: the single gRPC entry point and the map that finds the right handler.",
     architecture: ["Blazor WebAssembly", "REST / .NET Web API", "gRPC / Spring Boot", "PostgreSQL"],
     learning: "Interoperability, typed contracts and layered architecture.",
     outcome:
@@ -640,12 +641,63 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
   },
   "ml-coursework": {
     eyebrow: "FROM THE NOTEBOOKS",
-    title: "Results",
-    note: "Charts produced in the notebooks. The full code and outputs are on GitHub.",
+    title: "Seventeen pictures, six questions",
+    note: "Charts, code and outputs straight from the notebooks, in their order after the first picture. Click any image to open it full size.",
     shots: [
-      { src: "ml-kmeans", caption: "k-means: five groups of election candidates on the first two principal components", wide: true, chart: true },
-      { src: "ml-roc", caption: "ROC curve of the mushroom classifier", chart: true },
-      { src: "ml-learning", caption: "Training and validation loss of the sentiment network", chart: true },
+      { src: "ml-kmeans", caption: "Notebook 6. The election without labels: k-means finds five groups of candidates from their answers alone. The crosses are the centres of the groups", wide: true, chart: true },
+      { src: "ml-normal-equation", caption: "Notebook 1. Linear regression in one line of NumPy, before any library. On unscaled data it fails, with coefficients in the billions", wide: true, chart: true },
+      { src: "ml-price-matrix", caption: "Car prices, all columns: battery, power and original price overlap strongly", chart: true },
+      { src: "ml-price-correlation", caption: "The same data after dropping overlapping columns: quicker and newer cars cost more", chart: true },
+      { src: "ml-party-disagreement", caption: "Notebook 2. How much candidates of the same Danish party disagree with each other", chart: true },
+      { src: "ml-tree", caption: "A single decision tree guessing the party from the answers: 74% right. A forest of a hundred trees reaches 89%", chart: true },
+      { src: "ml-mushroom-matrix", caption: "Notebook 3. Of 6,840 poisonous mushrooms in the test set, only 85 were called edible. The price: many good ones rejected", chart: true },
+      { src: "ml-roc", caption: "ROC curve of the mushroom classifier: how well it separates the two classes at every threshold", chart: true },
+      { src: "ml-planet-classes", caption: "Notebook 4. NASA’s Kepler signals: half of them turn out to be false alarms", chart: true },
+      { src: "ml-planet-svm", caption: "The SVM on the test set: confirmed planets are found well, candidates are easily confused with them", chart: true },
+      { src: "ml-learning", caption: "Notebook 5. The neural network learning to read film reviews: training stops when the validation loss no longer falls", chart: true },
+      { src: "ml-sentences", caption: "The network judges reviews we wrote ourselves. Close to 1 is positive, close to 0 negative", chart: true },
+      { src: "ml-variance", caption: "Notebook 6. How many dimensions an election needs: one axis explains 46% of the answers, 26 explain about 90%", chart: true },
+      { src: "ml-elbow", caption: "Choosing the number of groups: the curve bends at five", chart: true },
+      { src: "ml-parties", caption: "Where each party stands on average, on the two main axes found by PCA", chart: true },
+      { src: "ml-dbscan", caption: "The same candidates grouped by DBSCAN, which leaves out those who fit nowhere (black)", chart: true },
+      { src: "ml-k-values", caption: "k-means for two to ten groups, compared side by side before settling on five", wide: true, chart: true },
+    ],
+  },
+  viacalendar: {
+    note: "From the running system and the project report. The recording is sped up; all events are test data. Click any image to open it full size.",
+    shots: [
+      { src: "cal-flow", caption: "Creating an event: name, tag, start and end, and there it is in the week view", wide: true, anim: true },
+      { src: "cal-trace", caption: "One event through the whole system: the client posts it to the Web API (top), the Java server gets the list request over gRPC and queries the database (middle), and the event is saved in PostgreSQL (bottom)", wide: true },
+      { src: "cal-routing", caption: "The heart of the Java server: one gRPC entry point finds the right handler, runs it and packs the answer", chart: true },
+      { src: "cal-database", caption: "The database: users, groups, calendars and events", chart: true },
+      { src: "cal-week", caption: "The week view; day, month and agenda are one click away" },
+      { src: "cal-handlers", caption: "Adding a new kind of data needs no change here: Spring collects every handler into one map", chart: true },
+    ],
+  },
+  sep2: {
+    note: "The JavaFX client connected to the server, from the project’s demo recordings and report. All bookings are test data. Click any image to open it full size.",
+    shots: [
+      { src: "hotel-flow", caption: "A guest books a room, sees the price and the new booking, then reserves a table for dinner", wide: true, anim: true },
+      { src: "hotel-booked", caption: "Your reservations: change the dates or the room, or cancel" },
+      { src: "hotel-dining", caption: "Reserving a table: pick a day and an hour" },
+      { src: "hotel-prices", caption: "Manager: changing the price of a room or a reservation type, here in the light theme" },
+      { src: "hotel-staff", caption: "Manager: adding an employee and choosing a position" },
+      { src: "hotel-menus", caption: "One application, three roles: each sees only its own menu" },
+      { src: "hotel-error", caption: "When the server disappears, the client says so in plain words" },
+      { src: "hotel-database", caption: "The database: rooms, reservations, dining, people and their accounts", wide: true, chart: true },
+    ],
+  },
+  sep1: {
+    note: "The desktop app for staff, and the website for customers in the version kept in my files. All names are sample data. Click any image to open it full size.",
+    shots: [
+      { src: "pets-catalogue", caption: "The website: the catalogue of pets, with a choice by type of animal" },
+      { src: "pets-kennel", caption: "The website: free kennel places for every day, with the price" },
+      { src: "pets-list", caption: "The app: all animals, in the shop or in the kennel" },
+      { src: "pets-sale", caption: "The app: registering a sale, with an optional discount" },
+      { src: "pets-publish", caption: "The app: one click puts a pet on the website or takes it off" },
+      { src: "pets-phone", caption: "The catalogue on a phone", tall: true },
+      { src: "pets-phone-kennel", caption: "The kennel calendar on a phone", tall: true },
+      { src: "pets-classes", caption: "The class diagram: pets, customers, sales and kennel bookings as separate modules, with the interface kept apart", wide: true, chart: true },
     ],
   },
   plantify: {
@@ -686,6 +738,8 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
       { src: "sl-results", caption: "Four ways to break a database: confirmed orders per half second, with the moment of the failure and the gap until orders flow again", wide: true },
       { src: "sl-repairs", caption: "Step by step: a deleted table is restored to just before the mistake with no order lost (left), and a lost server is rebuilt from the backup files alone (right). In orange, the orders placed since the last log backup, which are gone", wide: true },
       { src: "sl-backup", caption: "The restore test: the content is compared, and a backup damaged on purpose has to be refused", wide: true },
+      { src: "sl-dark", caption: "The same page in dark mode: the verdict comes first, the details below" },
+      { src: "sl-history", caption: "Earlier runs side by side, and what the numbers can and cannot tell" },
     ],
   },
   "brickops-handbook": {
@@ -697,6 +751,10 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
       { src: "hb-measure", caption: "A generated measure page: the DAX formula, what it is built from, what uses it and where it is shown" },
       { src: "hb-risk", caption: "User guide: how to record and score a risk. The matrix is drawn from the same rating bands as the calculations" },
       { src: "hb-process", caption: "Administrator guide: process maps as diagrams written in text, here in dark mode" },
+      { src: "hb-search", caption: "Search finds a measure, its formula and the pages that mention it" },
+      { src: "hb-model", caption: "The data model, drawn from the Power BI file itself, so the picture cannot go out of date" },
+      { src: "hb-capacity", caption: "Technical guide: the capacity model explained as one table of formulas" },
+      { src: "hb-weekly", caption: "User guide: who writes the weekly report, when, and how, step by step" },
     ],
   },
   rebite: {
@@ -738,11 +796,15 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
     ],
   },
   bestiary: {
-    note: "Captured from the live app with Playwright, using D&D 5e SRD data.",
+    note: "Captured from the live app with Playwright, using D&D 5e SRD data. Click any image to open it full size.",
     shots: [
+      { src: "dnd-demo", caption: "From idea to encounter: search for a monster, read its stat block, add it to the fight and watch the difficulty change", wide: true, anim: true },
       { src: "dnd-encounter", caption: "Encounter builder: six goblins, two bugbears and an owlbear make a hard fight for four level-5 characters", wide: true },
       { src: "dnd-list", caption: "Search and filters: dragons sorted by challenge rating, with the filters kept in the URL" },
       { src: "dnd-detail", caption: "Stat block in the classic printed layout, with the illustration alongside" },
+      { src: "dnd-dragon", caption: "The dark theme, for a dim table: an adult red dragon" },
+      { src: "dnd-phone", caption: "All 334 monsters on a phone", tall: true },
+      { src: "dnd-phone-detail", caption: "A stat block at phone width", tall: true },
     ],
   },
 };
@@ -1025,7 +1087,7 @@ export const deepDives: Record<string, DeepDive> = {
     ],
     engineering: [
       { title: "One contract, two languages", body: "A Protocol Buffers file defines the messages plus enums for handler and action types, so the C# and Java sides share one typed contract." },
-      { title: "Pluggable request routing", body: "A single gRPC entry point on the Java server reads the handler type and routes each request to a domain handler. Handlers share one interface and are injected by Spring, so a new domain doesn't touch the routing code." },
+      { title: "Pluggable request routing", body: "A single gRPC entry point on the Java server reads the handler type and routes each request to a domain handler. Handlers share one interface and are injected by Spring, so a new domain doesn't touch the routing code.", mine: true },
       { title: "Persistence handler with a cache", body: "In the C# Web API, a persistence handler decides whether to answer from an in-memory cache or call the Java server over gRPC, keeping business logic separate from data access." },
       { title: "Layered security", body: "The browser only talks to the Web API; internal traffic is binary gRPC with a strict schema; API contracts, domain models and persistence models are kept apart. The database is normalised to 3NF." },
     ],
