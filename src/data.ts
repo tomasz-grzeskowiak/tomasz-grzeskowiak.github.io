@@ -117,8 +117,8 @@ AI has a small part, and that was measured. The plan was to let a language model
     title: "404: Dinner not found",
     category: "Personal project · 2026 · Individual",
     role: "Sole developer, with AI-assisted development.",
-    description: "Type what is in your fridge and see real recipes you can cook with it: what you have, what is missing, and where each recipe comes from.",
-    tags: ["React", "TypeScript", "Python", "Vite", "Vitest", "GitHub Actions"],
+    description: "Type what is in your fridge and see real recipes you can cook with it, or deal a wild card: one dish invented by AI and checked by a program. In English and Polish.",
+    tags: ["React", "TypeScript", "Python", "Chrome built-in AI", "Vitest", "GitHub Actions"],
     color: "sand",
     icon: "utensils",
     repo: "https://github.com/tomasz-grzeskowiak/dinner-not-found",
@@ -128,7 +128,9 @@ AI has a small part, and that was measured. The plan was to let a language model
 
 How it works: scripts download the recipes from two open collections, clean the wiki markup and give every ingredient one name, so “scallions” and “spring onions” are the same thing. The page loads that index and does the rest in the browser, so there is no server and what you type is not sent anywhere. It can bring back your last list on the next visit, from your own browser. It looks like the index at the back of a cookbook, with what you still need where the page number would be.
 
-When nothing matches, the cookbook turns into a browser error with a “Reload fridge” button. The joke is on top, the advice is real: the page looks for what you could add and says how many dishes that would open.`,
+When nothing matches, the cookbook turns into a browser error with a “Reload fridge” button. The joke is on top, the advice is real: the page looks for what you could add and says how many dishes that would open.
+
+Below the real recipes you can deal a wild card: one dish invented by AI, kept apart from the book and stamped “Nobody cooked this”. Everybody can open the 45 saved cards, each of them read before it was published. Desktop Chrome with its built-in model can also invent a new one for exactly your fridge, on your own computer.`,
   },
   {
     id: "so-whats-the-plan",
@@ -587,11 +589,11 @@ export const studies: Record<
     solution:
       "A dictionary of 783 ingredients that knows English and Polish word endings and phrases such as “no onions”. The page suggests ingredients while you type, shows what it understood and names the words it does not know, so a mistake is easy to see and to correct.",
     contribution:
-      "The idea, the name and the look: a cookbook index that breaks into a browser error. The project covers preparing the recipes, the dictionary, the search, the page, the tests and the deployment.",
+      "The idea, the name and the look: a cookbook index that breaks into a browser error. The project covers preparing the recipes, the dictionary, the search, the wild card and its check, the page in two languages, the tests and the deployment.",
     architecture: ["Open recipe collections", "Cleaning scripts in Python and TypeScript", "One name per ingredient", "Search in the browser", "GitHub Pages"],
     learning:
-      "Test the idea before building on it. The limit was set first: 27 of 30 new sentences read perfectly. The dictionary got 24, and a small language model 26, for about 130 MB more to download. So the page does not ask anyone to trust free sentences. It suggests words and always shows its list.",
-    outcome: "Live and public on GitHub, with the failed trial written down next to the code. Every push runs 22 tests before the site is published.",
+      "Test the idea before building on it. The limit was set first: 27 of 30 new sentences read perfectly. The dictionary got 24, and a small language model 26, for about 130 MB more to download. So the page does not ask anyone to trust free sentences. It suggests words and always shows its list. The wild card went the same way: it got 20 of 30 against a limit of 24 and stayed off the site until a second trial, with 30 new fridges, got 25.",
+    outcome: "Live and public on GitHub, in English and Polish, with every trial written down next to the code, also the failed ones. Every push runs 33 tests before the site is published.",
   },
   "so-whats-the-plan": {
     challenge:
@@ -853,8 +855,10 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
     note: "From the live site. Click any image to open it full size.",
     shots: [
       { src: "dn-index", caption: "Your ingredients, the dishes under them, and what is missing where a page number would be" },
+      { src: "dn-wild", caption: "The wild card: a dish invented by AI from what is in the fridge, checked by a program and stamped “Nobody cooked this”" },
       { src: "dn-error", caption: "Nothing but a mango: the cookbook turns into a browser error, with real advice in it" },
       { src: "dn-polish", caption: "A Polish sentence, read into a list. The word it does not know, “gwoździe” (nails), is named below" },
+      { src: "dn-polish-page", caption: "The whole page in Polish, with a saved wild card. The recipes themselves stay in English" },
       { src: "dn-suggest", caption: "Suggestions while typing, next to the index of ingredients" },
       { src: "dn-phone", caption: "On a phone the index comes first", tall: true },
       { src: "dn-phone-recipe", caption: "The recipe opens in its place, with your ingredients highlighted", tall: true },
@@ -1085,12 +1089,15 @@ export const deepDives: Record<string, DeepDive> = {
   "dinner-not-found": {
     features: [
       { icon: "utensils", title: "Search by what you have", body: "Dishes that use more of your food and need less shopping come first. Salt, pepper, oil and water are always counted as yours." },
-      { icon: "globe", title: "English and Polish", body: "A list or a whole sentence, with word endings and “no onions” understood in both languages." },
+      { icon: "globe", title: "English and Polish", body: "The page, the names of 640 ingredients and the saved wild cards are in both languages. A list or a whole sentence works too, with word endings and “no onions”." },
+      { icon: "dice", title: "A wild card", body: "One dish that is not in the book. The AI works in your own browser, and safe cooking temperatures come from the FDA, never from the AI." },
+      { icon: "lock", title: "Nothing leaves your browser", body: "No server and no account. Your last fridge is remembered only on your device, and “Forget it” deletes it." },
       { icon: "refresh", title: "An error page that helps", body: "When nothing matches, it looks for one to three things that would open a dish, and adds them with one click." },
       { icon: "book", title: "Every recipe has a source", body: "Each one links to its original page and licence. Most come from the Wikibooks Cookbook." },
     ],
     engineering: [
       { title: "A trial before the page", body: "The sentences and their correct answers were written before the first run. On 30 new ones the dictionary found 91 of 97 ingredients and added nothing wrong, but six words were missing, so the result was 24 of 30." },
+      { title: "A program that checks the AI", body: "Every dish must use each ingredient, take nothing from outside the fridge, have amounts like those in real recipes, and cook raw meat, fish and eggs. The check caught all 32 planted mistakes. Reading the 25 dishes it passed still showed two bad ones, such as barley that would stay hard." },
       { title: "Cleaning recipes written by hand", body: "Templates inside templates, ingredients without links, and dishes where everything is “optional”. A test fails when wiki markup is left in any of the 4,078 recipes." },
       { title: "A small index, loaded once", body: "The search index is about 130 kB compressed. The text of a recipe is downloaded only when it is opened, in files of 60 recipes." },
       { title: "Honest about missing things", body: "In 609 of 35,130 ingredient lines the program found nothing it knows. Such a line counts as missing, unless the recipe calls it optional. The page also says that it is not safe for allergies." },
@@ -1104,8 +1111,8 @@ export const deepDives: Record<string, DeepDive> = {
       ],
       links: ["pages", "data", "download"],
     },
-    testing: "22 tests run on the real recipes: what the parser reads, what the search finds, the advice on the error page, what is remembered between visits, and that no recipe has lost its steps or its source. GitHub Actions runs them before every deployment.",
-    source: "Simplified view. The recipes are prepared once, ahead of time. The search runs in the visitor’s browser.",
+    testing: "33 tests run on the real recipes: what the parser reads, what the search finds, the advice on the error page, the check of the wild card, the Polish texts, what is remembered between visits, and that no recipe has lost its steps or its source. GitHub Actions runs them before every deployment.",
+    source: "Simplified view. The recipes and the saved cards are prepared once, ahead of time. The search runs in the visitor’s browser.",
   },
   "so-whats-the-plan": {
     features: [

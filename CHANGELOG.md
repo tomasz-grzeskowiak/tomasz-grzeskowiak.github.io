@@ -265,3 +265,6 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 
 ## v3.29 — So, What’s the Plan?
 - New project: So, What’s the Plan?, a planner for outings in Aarhus on a map lit by the real sun, with a recording of one evening, four pictures of plans on a computer and a phone, and the results of its four trials.
+
+## v3.30 — Dinner not found: wild card and Polish
+- 404: Dinner not found: the wild card (a dish invented by AI and checked by a program), the Polish version, two new pictures and the results of both trials.
