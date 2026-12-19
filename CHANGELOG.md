@@ -259,3 +259,6 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 ## v3.27 — Query Clinic and BrickOps, measured
 - Query Clinic: a recording, the measurements on SQL Server 2025, and corrected scores of the model trial (the first count was too lenient).
 - BrickOps: results of real AI runs on four meeting notes, with what the validator caught and what it could not.
+
+## v3.28 — Witch & Whiskers, measured
+- Witch & Whiskers: the balance chart from 600 bot players, and the 67 browser tests that run before every release.

@@ -604,7 +604,7 @@ export const studies: Record<
     architecture: ["Rules engine in JavaScript, also runs in Node", "Canvas drawing, texts and sound", "Python sprite and build tools", "One HTML file", "GitHub Pages"],
     learning:
       "Keeping the rules separate from the drawing pays off twice: the same code runs a balance bot in Node, and a route checker can prove that 400 random cellars can all be finished.",
-    outcome: "Playable in any browser and on a phone, published by GitHub Actions on every push, in English and Polish, with a v1.3.0 release you can download as one file.",
+    outcome: "Playable in any browser and on a phone, published by GitHub Actions after 67 browser tests pass, in English and Polish, with a v1.3.0 release you can download as one file.",
   },
   bestiary: {
     challenge: "At the table, players and game masters need to find a monster and read its stats in seconds.",
@@ -876,6 +876,7 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
       { src: "ww-skills", caption: "After every floor, pick one of three cards: here a charm for Swap, a hex for the broom and a plain skill. Picking one side closes the other, and the sides decide the ending" },
       { src: "ww-stranger", caption: "Madame Opaline, one of nine strangers on the stairs, offers a fortune or a look at the next rooms" },
       { src: "ww-items", caption: "Things to find in the cellar: nine to wear, always on, and six to use, each with what it does and a joke", wide: true },
+      { src: "ww-balance", caption: "Balance, measured by 600 bot players: half of them win after two defeats or fewer. On the right, how often each boss wins: Queen Silka 40% of her fights, King Rattlebones only 5%", wide: true },
       { src: "ww-polish", caption: "The whole game in Polish too: Professor Patchwork becomes Profesor Łatka, Whiskers is Wąsik" },
       { src: "ww-daily", caption: "The Daily Cellar: one cellar a day, the same for everybody, no upgrades and one try, with the result to share as a row of room emoji" },
       { src: "ww-phone", caption: "The whole game works on a phone: tap the board in the direction you want to go", wide: true },
@@ -1124,19 +1125,19 @@ export const deepDives: Record<string, DeepDive> = {
     engineering: [
       { title: "Rules apart from the drawing", body: "The engine file holds only the rules and runs in the browser and in Node. Every event goes through one function, and all texts live in the UI layer, so the rules can be tested and played by a bot without a screen.", mine: true },
       { title: "Seeded, checked generation", body: "The route and every floor come from the attempt’s seed, so the same seed gives the same game. The Daily Cellar seeds from the date, so everybody plays the same cellar without a server. A test builds 400 routes and checks that rooms don’t repeat, bosses sit on the right floors and every monster, jar and staircase can be reached.", mine: true },
-      { title: "Balance by bot", body: "A bot plays 150 players’ worth of attempts in seconds. The target, which the current numbers meet for gentle, mighty and mixed players alike: half of them win after three defeats or fewer, hard enough to need the cat’s lives and never stuck. It also counts how often each boss wins and how long the fights last.", mine: true },
+      { title: "Balance by bot", body: "A bot plays 150 players’ worth of attempts in under twenty seconds. The target: half of them win after three defeats or fewer, hard enough to need the cat’s lives and never stuck. In the latest chart, from 600 players, it is two. The bot also counts how often each boss wins, and shows that the seven are still uneven.", mine: true },
       { title: "A pixel-art pipeline in Python", body: "Python and Pillow cut AI-generated sprite sheets into clean 32 and 48 px sprites with a 20-colour palette, draw Grimble, Professor Patchwork and the classic monsters in code, and pack everything into one atlas and one HTML file. Saves are upgraded step by step, so progress is never lost.", mine: true },
     ],
     diagram: {
       nodes: [
         { icon: "code", tier: "Rules · JavaScript", title: "engine.js", parts: ["Seeded rooms and floors", "Runs in Node too"] },
-        { icon: "monitor", tier: "Browser", title: "ui.js", parts: ["Canvas drawing", "Texts, sound, saves"] },
+        { icon: "monitor", tier: "Browser", title: "src/ui", parts: ["Canvas drawing", "Texts, sound, saves"] },
         { icon: "layers", tier: "Build · Python", title: "Tools", parts: ["Sprite atlas", "One HTML file"] },
         { icon: "globe", tier: "Hosting", title: "GitHub Pages", parts: ["Published on every push", "v1.3.0 release"] },
       ],
       links: ["events", "packed", "deployed"],
     },
-    testing: "A route checker over 400 seeds, a balance bot, and Playwright browser tests for items, saving, encounters, charms, hexes and endings.",
+    testing: "67 browser tests play the finished game in Chrome: every boss and every stranger in both languages, spells, items, the four endings, the phone layout and saving in the middle of a turn. Together with the route checker they have to pass before GitHub publishes the game.",
     source: "Simplified view of how the game is built and published.",
   },
   bestiary: {
