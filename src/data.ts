@@ -827,7 +827,8 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
     title: "What it looks like",
     note: "From the live handbook. All data is synthetic. Click any image to open it full size.",
     shots: [
-      { src: "hb-home", caption: "The home page sends each reader to their own guide" },
+      { src: "hb-lineage", caption: "From a number on a report page to the column behind it, recorded in the handbook: Budget Variance %, the measures it is built from, then DimProject[Budget]", anim: true, wide: true },
+      { src: "hb-home", caption: "The home page: a two-minute tour, then a guide for each reader" },
       { src: "hb-measure", caption: "A generated measure page: the DAX formula, what it is built from, what uses it and where it is shown" },
       { src: "hb-risk", caption: "User guide: how to record and score a risk. The matrix is drawn from the same rating bands as the calculations" },
       { src: "hb-process", caption: "Administrator guide: process maps as diagrams written in text, here in dark mode" },
