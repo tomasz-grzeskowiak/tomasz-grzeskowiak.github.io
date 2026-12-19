@@ -108,6 +108,27 @@ How it works: the query is read by ScriptDom, Microsoft’s own T-SQL parser, an
 AI has a small part, and that was measured. The plan was to let a language model in the browser rewrite queries. Two models were tried first, and each got 7 of 10 rewrites past an automatic check, below the limit of 8 set in advance. So tested rules find, explain and fix the problems, and the model is optional: it says in plain words what a query does. For a full rewrite the page writes a prompt for any AI chat, and then checks the query that comes back.`,
   },
   {
+    id: "dinner-not-found",
+    areas: ["software", "data"],
+    badge: "Live website",
+    thumb: "covers/dinner.svg",
+    title: "404: Dinner not found",
+    category: "Personal project · 2026 · Individual",
+    role: "Sole developer, with AI-assisted development.",
+    description: "Type what is in your fridge and see real recipes you can cook with it: what you have, what is missing, and where each recipe comes from.",
+    tags: ["React", "TypeScript", "Python", "Vite", "Vitest", "GitHub Actions"],
+    color: "sand",
+    icon: "utensils",
+    repo: "https://github.com/tomasz-grzeskowiak/dinner-not-found",
+    demo: "https://tomasz-grzeskowiak.github.io/dinner-not-found/",
+    related: { id: "rebite", text: "When cooking is not the plan:" },
+    details: `Recipe sites start with a dish and send you to the shop. This page starts with the fridge. You type a list or a whole sentence, in English or Polish, and it searches 4,078 real recipes for what you can cook now, or after buying one or two things.
+
+How it works: scripts download the recipes from two open collections, clean the wiki markup and give every ingredient one name, so “scallions” and “spring onions” are the same thing. The page loads that index and does the rest in the browser, so there is no server and what you type is not sent anywhere. It looks like the index at the back of a cookbook, with what you still need where the page number would be.
+
+When nothing matches, the cookbook turns into a browser error with a “Reload fridge” button. The joke is on top, the advice is real: the page looks for what you could add and says how many dishes that would open.`,
+  },
+  {
     id: "brickops",
     areas: ["data", "automation", "docs"],
     badge: "Live case study",
@@ -537,6 +558,18 @@ export const studies: Record<
       "Decide what is good enough before trying a model. The limit of 8 out of 10 was part of the plan, and both models missed it. Reading their answers said more than the score: some rewrites that passed were still wrong. One had lost a filter and one sorted by another column, and the check now notices both.",
     outcome: "Live and public on GitHub. Every push runs 192 tests of the rules, 14 of the page’s logic and 26 in a real browser, at desktop and phone size.",
   },
+  "dinner-not-found": {
+    challenge:
+      "The same ingredient has many names. One recipe asks for scallions and the next one for spring onions, a Polish sentence says “ryżu” where a dictionary says “ryż”, and the recipes themselves are wiki pages written by many volunteers. A search that misses one name shows the wrong dinner, or none.",
+    solution:
+      "A dictionary of 783 ingredients that knows English and Polish word endings and phrases such as “no onions”. The page suggests ingredients while you type, shows what it understood and names the words it does not know, so a mistake is easy to see and to correct.",
+    contribution:
+      "The idea, the name and the look: a cookbook index that breaks into a browser error. The project covers preparing the recipes, the dictionary, the search, the page, the tests and the deployment.",
+    architecture: ["Open recipe collections", "Cleaning scripts in Python and TypeScript", "One name per ingredient", "Search in the browser", "GitHub Pages"],
+    learning:
+      "Test the idea before building on it. The limit was set first: 27 of 30 new sentences read perfectly. The dictionary got 24, and a small language model 26, for about 130 MB more to download. So the page does not ask anyone to trust free sentences. It suggests words and always shows its list.",
+    outcome: "Live and public on GitHub, with the failed trial written down next to the code. Every push runs 18 tests before the site is published.",
+  },
   "brickops-handbook": {
     challenge:
       "BrickOps has many parts and several kinds of reader. Its rules were spread over a dozen Markdown files, and the DAX formulas could be read only inside the Power BI model.",
@@ -776,6 +809,19 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
       { src: "qc-phone-report", caption: "The diagnosis follows below it", tall: true },
     ],
   },
+  "dinner-not-found": {
+    eyebrow: "THE SITE",
+    title: "What it looks like",
+    note: "From the live site. Click any image to open it full size.",
+    shots: [
+      { src: "dn-index", caption: "Your ingredients, the dishes under them, and what is missing where a page number would be" },
+      { src: "dn-error", caption: "Nothing but a mango: the cookbook turns into a browser error, with real advice in it" },
+      { src: "dn-polish", caption: "A Polish sentence, read into a list. The word it does not know, “gwoździe” (nails), is named below" },
+      { src: "dn-suggest", caption: "Suggestions while typing, next to the index of ingredients" },
+      { src: "dn-phone", caption: "On a phone the index comes first", tall: true },
+      { src: "dn-phone-recipe", caption: "The recipe opens in its place, with your ingredients highlighted", tall: true },
+    ],
+  },
   "brickops-handbook": {
     eyebrow: "THE SITE",
     title: "What it looks like",
@@ -979,6 +1025,31 @@ export const deepDives: Record<string, DeepDive> = {
     },
     testing: "192 xUnit tests cover every rule, every fix and the comparison of two queries. 26 Playwright runs use the finished page at desktop and phone size, including accessibility checks in both themes.",
     source: "Simplified view: everything here runs in the visitor’s browser.",
+  },
+  "dinner-not-found": {
+    features: [
+      { icon: "utensils", title: "Search by what you have", body: "Dishes that use more of your food and need less shopping come first. Salt, pepper, oil and water are always counted as yours." },
+      { icon: "globe", title: "English and Polish", body: "A list or a whole sentence, with word endings and “no onions” understood in both languages." },
+      { icon: "refresh", title: "An error page that helps", body: "When nothing matches, it looks for one to three things that would open a dish, and adds them with one click." },
+      { icon: "book", title: "Every recipe has a source", body: "Each one links to its original page and licence. Most come from the Wikibooks Cookbook." },
+    ],
+    engineering: [
+      { title: "A trial before the page", body: "The sentences and their correct answers were written before the first run. On 30 new ones the dictionary found 91 of 97 ingredients and added nothing wrong, but six words were missing, so the result was 24 of 30." },
+      { title: "Cleaning recipes written by hand", body: "Templates inside templates, ingredients without links, and dishes where everything is “optional”. A test fails when wiki markup is left in any of the 4,078 recipes." },
+      { title: "A small index, loaded once", body: "The search index is about 130 kB compressed. The text of a recipe is downloaded only when it is opened, in files of 60 recipes." },
+      { title: "Honest about missing things", body: "In 609 of 35,130 ingredient lines the program found nothing it knows. Such a line counts as missing, unless the recipe calls it optional. The page also says that it is not safe for allergies." },
+    ],
+    diagram: {
+      nodes: [
+        { icon: "book", tier: "Open data", title: "Recipes", parts: ["Wikibooks Cookbook", "Public Domain Recipes"] },
+        { icon: "workflow", tier: "Python · TypeScript", title: "Preparation", parts: ["Clean the markup", "One name per ingredient"] },
+        { icon: "layers", tier: "Static files", title: "Index", parts: ["4,078 recipes", "783 ingredients"] },
+        { icon: "monitor", tier: "Browser · React", title: "The page", parts: ["Read the sentence", "Search and advise"] },
+      ],
+      links: ["pages", "data", "download"],
+    },
+    testing: "18 tests run on the real recipes: what the parser reads, what the search finds, the advice on the error page, and that no recipe has lost its steps or its source. GitHub Actions runs them before every deployment.",
+    source: "Simplified view. The recipes are prepared once, ahead of time. The search runs in the visitor’s browser.",
   },
   "brickops-handbook": {
     features: [

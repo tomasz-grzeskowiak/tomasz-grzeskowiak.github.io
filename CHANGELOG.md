@@ -242,3 +242,6 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 
 ## v3.23 — Query Clinic
 - New project: Query Clinic, a check-up for T-SQL queries that runs in the browser, with its own cover, screenshots and system diagram. First card under the energy projects, in Software and Data & AI; its page points to the SQL Server Reliability Lab.
+
+## v3.24 — 404: Dinner not found
+- New project: 404: Dinner not found, real recipes for what is in your fridge, with its own cover, screenshots and system diagram. Next to Query Clinic, in Software and Data & AI; its page points to ReBite.
