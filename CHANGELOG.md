@@ -248,3 +248,10 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 
 ## v3.25 — BrickOps Handbook recording
 - The BrickOps Handbook page starts with a recording: from a number on a report page, through its measures, to the column behind it. New picture of the home page.
+
+## v3.26 — Projects caught up
+- ReBite: the live link opens the demo, with no account; data isolation tests described.
+- SQL Server Reliability Lab: a replay of the lost-server drill opens the gallery; runbooks mentioned.
+- Bestiary: similar monsters (k-NN), with a picture and an honest check of the method.
+- Danish Power Watch: the late publications and the fix, with a new picture of the accuracy section.
+- 404: Dinner not found: remembers the last list. Test numbers updated everywhere.

@@ -82,7 +82,7 @@ The result: the share of boats out halves at a mean wave height of 1.46 m (95 % 
     demo: "https://tomasz-grzeskowiak.github.io/sql-reliability-lab/",
     details: `For three years at Atos I looked after SQL Server databases in production, on call around the clock. A backup job that reports success does not answer the question that counts in an emergency: will it restore, how fast, and what will be missing? This lab answers it every night, on a real SQL Server.
 
-How it works: a small web shop runs in Docker and takes orders without a break. Then a drill breaks it: the server is killed, a table is deleted, a data page is damaged on disk, or the whole server disappears with its disks. A script recovers the shop with what an operator would have, and a fifth test restores the backups on a second server. GitHub Actions runs all five every night and publishes the result, also when a drill fails.
+How it works: a small web shop runs in Docker and takes orders without a break. Then a drill breaks it: the server is killed, a table is deleted, a data page is damaged on disk, or the whole server disappears with its disks. A script recovers the shop with what an operator would have, and a fifth test restores the backups on a second server. GitHub Actions runs all five every night and publishes the result, also when a drill fails. Runbooks describe the same repairs step by step for a person, and say what the drills do not cover.
 
 In the first run on GitHub, three of the four failures cost no orders at all. The lost server cost the 59 orders placed since the last log backup, which is the point: the time between log backups decides what such a loss costs. The database is small and the script reacts at once, so the method carries over to a real system, the seconds do not.`,
   },
@@ -124,7 +124,7 @@ AI has a small part, and that was measured. The plan was to let a language model
     related: { id: "rebite", text: "When cooking is not the plan:" },
     details: `Recipe sites start with a dish and send you to the shop. This page starts with the fridge. You type a list or a whole sentence, in English or Polish, and it searches 4,078 real recipes for what you can cook now, or after buying one or two things.
 
-How it works: scripts download the recipes from two open collections, clean the wiki markup and give every ingredient one name, so “scallions” and “spring onions” are the same thing. The page loads that index and does the rest in the browser, so there is no server and what you type is not sent anywhere. It looks like the index at the back of a cookbook, with what you still need where the page number would be.
+How it works: scripts download the recipes from two open collections, clean the wiki markup and give every ingredient one name, so “scallions” and “spring onions” are the same thing. The page loads that index and does the rest in the browser, so there is no server and what you type is not sent anywhere. It can bring back your last list on the next visit, from your own browser. It looks like the index at the back of a cookbook, with what you still need where the page number would be.
 
 When nothing matches, the cookbook turns into a browser error with a “Reload fridge” button. The joke is on top, the advice is real: the page looks for what you could add and says how many dishes that would open.`,
   },
@@ -183,11 +183,11 @@ It is a public example of the kind of documentation I write at work, where the s
     color: "sand",
     icon: "utensils",
     repo: "https://github.com/tomasz-grzeskowiak/rebite",
-    demo: "https://rebite-woad.vercel.app",
+    demo: "https://rebite-woad.vercel.app/?demo",
     details:
       `Order takeaway from Wolt or Just Eat often enough and you forget which dish was great and which one you swore never to order again. ReBite remembers for you: log a meal in a few seconds with a star rating, one of three verdicts (ANOTHER!, Maybe, Never again) and a note for next time. Type a dish you’ve had before and your last rating and note come straight back.
 
-It is a progressive web app in React and TypeScript on Supabase: Postgres with Row Level Security, sign-in with an email link or code instead of a password, and private photo storage. It installs on Android and iPhone, opens instantly from a copy of the diary kept on the phone, and on Android a restaurant can be shared from the delivery app straight into a new entry. The code is open source under the MIT license; anyone can sign in to the live app with an email address and keep a private diary of their own.`,
+It is a progressive web app in React and TypeScript on Supabase: Postgres with Row Level Security, sign-in with an email link or code instead of a password, and private photo storage. It installs on Android and iPhone, opens instantly from a copy of the diary kept on the phone, and on Android a restaurant can be shared from the delivery app straight into a new entry. The live link opens a demo with sample meals, with no account and nothing sent to a server; anyone who wants a private diary can sign in with an email address. The code is open source under the MIT license.`,
   },
   {
     id: "witch-and-whiskers",
@@ -223,7 +223,7 @@ The game is plain JavaScript with no framework and no runtime dependencies, buil
     repo: "https://github.com/tomasz-grzeskowiak/dnd-bestiary",
     demo: "https://tomasz-grzeskowiak.github.io/dnd-bestiary/",
     details:
-      "A React and TypeScript reference of the 334 monsters in the D&D 5th edition System Reference Document. A build script downloads them from the D&D 5e API once and normalises them into one typed, static file, so search, filters by type, size and challenge rating, and sorting run instantly in the browser. Every monster gets a stat block in the classic printed layout, and an encounter builder rates a fight against the party using the Dungeon Master’s Guide rules. Filters and encounters live in the URL, so any view can be shared as a link. 83 tests with Vitest and React Testing Library; GitHub Actions lints, tests, builds and deploys it to GitHub Pages.",
+      "A React and TypeScript reference of the 334 monsters in the D&D 5th edition System Reference Document. A build script downloads them from the D&D 5e API once and normalises them into one typed, static file, so search, filters by type, size and challenge rating, and sorting run instantly in the browser. Every monster gets a stat block in the classic printed layout, and an encounter builder rates a fight against the party using the Dungeon Master’s Guide rules. Filters and encounters live in the URL, so any view can be shared as a link. Each stat block also lists the six monsters with the closest combat numbers, found with k-nearest neighbours in the browser. 98 tests with Vitest and React Testing Library; GitHub Actions lints, tests, builds and deploys it to GitHub Pages.",
   },
   {
     id: "plantify",
@@ -506,7 +506,7 @@ export const studies: Record<
     solution:
       "Two numbers, one answer. Tomorrow’s day-ahead price is known from the power exchange; CO₂ is not, so a model forecasts it every evening after Energinet publishes its wind and solar forecast at 18:00. The dashboard ranks every hour on both, names the best three hours in a row and the worst ones, and explains in plain words why wind makes power cheap and clean at once and how good the forecast has been so far.",
     contribution:
-      "Built on my own: the API client with retries, the data store, one hourly price series across Energinet’s 2025 switch to 15-minute prices, the analysis, the model and its evaluation, the daily GitHub Action, the dashboard and 19 offline tests.",
+      "Built on my own: the API client with retries, the data store, one hourly price series across Energinet’s 2025 switch to 15-minute prices, the analysis, the model and its evaluation, the daily GitHub Action, the dashboard and 24 offline tests.",
     architecture: ["Energi Data Service API", "Daily GitHub Action", "Monthly CSV files", "Model retrained daily", "Dashboard on GitHub Pages"],
     learning:
       "With data that changes this fast, recent history beats more history: training on the last two years gave a better model than all years. And an honest score needs a split by time and features that only use what was known the evening before, checked by a test.",
@@ -568,7 +568,7 @@ export const studies: Record<
     architecture: ["Open recipe collections", "Cleaning scripts in Python and TypeScript", "One name per ingredient", "Search in the browser", "GitHub Pages"],
     learning:
       "Test the idea before building on it. The limit was set first: 27 of 30 new sentences read perfectly. The dictionary got 24, and a small language model 26, for about 130 MB more to download. So the page does not ask anyone to trust free sentences. It suggests words and always shows its list.",
-    outcome: "Live and public on GitHub, with the failed trial written down next to the code. Every push runs 18 tests before the site is published.",
+    outcome: "Live and public on GitHub, with the failed trial written down next to the code. Every push runs 22 tests before the site is published.",
   },
   "brickops-handbook": {
     challenge:
@@ -591,7 +591,7 @@ export const studies: Record<
     architecture: ["React + TypeScript PWA", "Supabase Auth: email link or code", "Postgres with Row Level Security", "Private photo storage", "Vercel"],
     learning:
       "An app installed on an iPhone home screen keeps its own storage, apart from Safari, so the sign-in link in an email logs you in to the wrong place. A one-time code typed into the app itself fixes it.",
-    outcome: "Live on Vercel and in use, installable on Android and iPhone, with 25 unit tests in Vitest.",
+    outcome: "Live on Vercel and in use, installable on Android and iPhone, with a demo that needs no account and 38 tests in Vitest.",
   },
   "witch-and-whiskers": {
     challenge: "Make a small game that is cosy and funny, easy to understand from the first screen, and still worth replaying.",
@@ -613,7 +613,7 @@ export const studies: Record<
     architecture: ["D&D 5e API", "Build-time data script", "Typed static JSON", "React + TypeScript UI", "GitHub Pages"],
     learning:
       "Moving data work to build time removes hundreds of run-time requests, makes the app instant and keeps builds and tests independent of an external API.",
-    outcome: "Live on GitHub Pages with search, filters, stat blocks and the encounter builder, covered by 83 tests; similar monsters (k-NN) are planned next.",
+    outcome: "Live on GitHub Pages with search, filters, stat blocks, similar monsters (k-NN) and the encounter builder, covered by 98 tests.",
   },
   analytics: {
     challenge: "Different operational audiences need different levels of reporting detail.",
@@ -676,7 +676,7 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
   "dk-power-watch": {
     eyebrow: "DASHBOARD AND FINDINGS",
     title: "What it shows",
-    note: "Screens from the live dashboard (forecast of 6 December 2026 for the next day), then charts from the notebooks. Click any image to open it full size.",
+    note: "Screens from the live dashboard (6 December 2026; the accuracy section 19 December), then charts from the notebooks. Click any image to open it full size.",
     shots: [
       { src: "dk-dashboard", caption: "The answer first: tomorrow’s best three hours, how much cleaner and cheaper they are than the day’s average, and the worst time to avoid", wide: true },
       { src: "dk-day", caption: "Hour by hour: CO₂, price and both combined, from green (best hour of the day) to red (worst); switch between yesterday, today and tomorrow" },
@@ -686,7 +686,7 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
       { src: "dk-why", caption: "Why CO₂ and price go together: calm hours in West Denmark cost about 100 EUR/MWh at 148 g/kWh, very windy hours 36 EUR/MWh at 25 g/kWh", wide: true },
       { src: "dk-wind", caption: "Price and CO₂ against the wind share: the more wind, the cheaper and cleaner", chart: true },
       { src: "dk-co2-monthly", caption: "CO₂ per kWh by month: West Denmark fell from 199 g in 2021 to 51 g in 2025", chart: true },
-      { src: "dk-accuracy", caption: "How good the forecast is, told on the page itself: about 90 % of the possible CO₂ saving, plus a live record that fills up day by day", wide: true },
+      { src: "dk-accuracy", caption: "How good the forecast is, told on the page itself: about 90 % of the possible CO₂ saving on test data, 86 % for the last 14 published forecasts, and which of them went online late", wide: true },
       { src: "dk-model-mae", caption: "Forecast error on 2026 test data: 15.5 g/kWh in West Denmark against 35.3 for “same hour two days earlier”", chart: true },
       { src: "dk-model-week", caption: "Forecast against measured CO₂ in a typical test week", chart: true },
     ],
@@ -786,8 +786,9 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
   "sql-reliability-lab": {
     eyebrow: "RESULTS PAGE",
     title: "What it shows",
-    note: "Screens from the live page after the first run on GitHub Actions, 18 December 2026. The numbers change a little every night. Click any image to open it full size.",
+    note: "A replay drawn from the measurements of one drill, then screens from the live page after the first run on GitHub Actions, 18 December 2026. The numbers change a little every night. Click any image to open it full size.",
     shots: [
+      { src: "sl-replay", caption: "A replay of the lost-server drill of 19 December 2026, in real time: orders stop, a script restores the shop on the spare server, and orders flow again after 2.4 seconds. In orange, the 96 orders that came in after the last log backup and are lost", anim: true, wide: true },
       { src: "sl-results", caption: "Four ways to break a database: confirmed orders per half second, with the moment of the failure and the gap until orders flow again", wide: true },
       { src: "sl-repairs", caption: "Step by step: a deleted table is restored to just before the mistake with no order lost (left), and a lost server is rebuilt from the backup files alone (right). In orange, the orders placed since the last log backup, which are gone", wide: true },
       { src: "sl-backup", caption: "The restore test: the content is compared, and a backup damaged on purpose has to be refused", wide: true },
@@ -881,6 +882,7 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
     shots: [
       { src: "dnd-demo", caption: "From idea to encounter: search for a monster, read its stat block, add it to the fight and watch the difficulty change", wide: true, anim: true },
       { src: "dnd-encounter", caption: "Encounter builder: six goblins, two bugbears and an owlbear make a hard fight for four level-5 characters", wide: true },
+      { src: "dnd-similar", caption: "Similar monsters: the six closest to an Owlbear by combat numbers. The Polar Bear comes first, although the model does not know the monsters’ types", wide: true },
       { src: "dnd-list", caption: "Search and filters: dragons sorted by challenge rating, with the filters kept in the URL" },
       { src: "dnd-detail", caption: "Stat block in the classic printed layout, with the illustration alongside" },
       { src: "dnd-dragon", caption: "The dark theme, for a dim table: an adult red dragon" },
@@ -906,13 +908,13 @@ export const deepDives: Record<string, DeepDive> = {
       { icon: "chart", title: "One answer at the top", body: "“Best time to use electricity: 21:00–24:00”: the three hours in a row that are cleanest and cheapest together, how much they save against the day’s average, and the worst time to avoid." },
       { icon: "calendar", title: "Hour by hour and 30 days back", body: "Yesterday, today and tomorrow hour by hour for CO₂, price or both, and a heat map of the last 30 days, for West or East Denmark." },
       { icon: "book", title: "Written for everyone", body: "No jargon: every number has a short note on what it means, why CO₂ and price go together, and why there is no forecast for the day after tomorrow yet." },
-      { icon: "lock", title: "Honest about its accuracy", body: "Every published forecast is stored and never changed, then compared with what was measured; the page shows the result in plain numbers." },
+      { icon: "lock", title: "Honest about its accuracy", body: "Every published forecast is stored and never changed, then compared with what was measured. The page shows the result in plain numbers, and says which forecasts were published late." },
     ],
     engineering: [
       { title: "Split by time, never at random", body: "Validation on 2025, test on 2026, and a back-test that retrains every week using only what was known the evening before. A test checks that changing anything measured after 18:00 changes no feature.", mine: true },
       { title: "Beat the naive baselines", body: "Gradient boosting retrained weekly: 15.5 g/kWh mean error in DK1 and 10.8 in DK2, against 35.3 and 19.7 for “same hour two days earlier”. Two years of training data beat all years, because the power system changes so fast.", mine: true },
       { title: "Open data that changes after the fact", body: "Energinet replaces its first live figures with settlement data about a month later, so every daily run re-downloads the last 60 days, and the price series is joined across the 2025 switch to 15-minute prices.", mine: true },
-      { title: "Automated end to end", body: "One GitHub Action at 18:17 UTC downloads the data, retrains, forecasts and deploys the static dashboard to GitHub Pages; another runs the 19 offline tests on every push.", mine: true },
+      { title: "Automated end to end", body: "A GitHub Action downloads the data, retrains, forecasts and deploys the static dashboard to GitHub Pages. GitHub started the single evening job hours late, so 11 of the first 14 forecasts went online after their day had begun. The job now asks for a start every half hour, publishes at the first one after 18:00 and records the real time.", mine: true },
     ],
     diagram: {
       nodes: [
@@ -923,7 +925,7 @@ export const deepDives: Record<string, DeepDive> = {
       ],
       links: ["download", "train", "publish"],
     },
-    testing: "19 offline tests for the data store, the price series, the features (no data from after 18:00 the day before) and the forecast, run in CI on every push.",
+    testing: "24 offline tests for the data store, the price series, the features (no data from after 18:00 the day before) and the forecast, run in CI on every push.",
     source: "Simplified view of the daily pipeline, from Energinet’s open data to the dashboard.",
   },
   "dk-offshore-watch": {
@@ -999,7 +1001,7 @@ export const deepDives: Record<string, DeepDive> = {
       ],
       links: ["orders", "back up", "restore"],
     },
-    testing: "15 unit tests cover the restore order, the measurements and the published results, and need no server. After every drill DBCC CHECKDB has to be clean, and every order has to add up to its lines.",
+    testing: "17 unit tests cover the restore order, the measurements, the replay and the published results, and need no server. After every drill DBCC CHECKDB has to be clean, and every order has to add up to its lines.",
     source: "Simplified view of the lab. GitHub Actions runs each drill on its own machine and publishes the results page.",
   },
   "query-clinic": {
@@ -1049,7 +1051,7 @@ export const deepDives: Record<string, DeepDive> = {
       ],
       links: ["pages", "data", "download"],
     },
-    testing: "18 tests run on the real recipes: what the parser reads, what the search finds, the advice on the error page, and that no recipe has lost its steps or its source. GitHub Actions runs them before every deployment.",
+    testing: "22 tests run on the real recipes: what the parser reads, what the search finds, the advice on the error page, what is remembered between visits, and that no recipe has lost its steps or its source. GitHub Actions runs them before every deployment.",
     source: "Simplified view. The recipes are prepared once, ahead of time. The search runs in the visitor’s browser.",
   },
   "brickops-handbook": {
@@ -1085,10 +1087,10 @@ export const deepDives: Record<string, DeepDive> = {
       { icon: "monitor", title: "An app on the phone", body: "Installable on Android and iPhone, opens instantly and can be browsed offline, light and dark themes, and the chef’s reactions stand still with Reduce motion." },
     ],
     engineering: [
-      { title: "Security in the database", body: "Every meal and photo belongs to one user, and Postgres Row Level Security enforces it, so the public key in the browser can’t read anyone else’s diary. Photos are shrunk to 1280 px in the browser, kept in a private bucket and served through short-lived signed URLs.", mine: true },
+      { title: "Security in the database", body: "Every meal and photo belongs to one user, and Postgres Row Level Security enforces it, so the public key in the browser can’t read anyone else’s diary. Eight tests run the real migrations in Postgres and try to read, change, delete and plant another user’s meals and photos. Photos are shrunk to 1280 px in the browser, kept in a private bucket and served through short-lived signed URLs.", mine: true },
       { title: "Passwordless sign-in that works on iPhone", body: "Supabase emails a sign-in link and a one-time code. A home-screen app on iPhone has its own storage apart from Safari, where the link would open, so the code typed into the app signs in the app itself.", mine: true },
-      { title: "One interface, two stores", body: "The screens talk to a small MealStore interface with a Supabase implementation and a localStorage one, so without keys the whole app runs as a demo. The latest list is also kept on the device, so the app opens instantly and works offline for reading.", mine: true },
-      { title: "Tested and deployed on every push", body: "25 Vitest unit tests cover formatting, dish grouping, both stores and reading links shared from delivery apps. Vercel builds and deploys every push to main.", mine: true },
+      { title: "One interface, two stores", body: "The screens talk to a small MealStore interface with a Supabase implementation and a localStorage one, so the same screens run as a public demo without an account. The latest list is also kept on the device, so the app opens instantly and works offline for reading.", mine: true },
+      { title: "Tested and deployed on every push", body: "38 Vitest tests cover formatting, dish grouping, both stores, links shared from delivery apps and the privacy of each diary. Vercel builds and deploys every push to main.", mine: true },
     ],
     diagram: {
       nodes: [
@@ -1099,7 +1101,7 @@ export const deepDives: Record<string, DeepDive> = {
       ],
       links: ["sign in", "read and write", "photos"],
     },
-    testing: "25 unit tests with Vitest and happy-dom for formatting, dish grouping, both stores and parsing of shared links.",
+    testing: "38 tests with Vitest: formatting, dish grouping, both stores, parsing of shared links, and the data isolation rules, run against the real migrations in Postgres. They test the rules in the repository, not the hosted service.",
     source: "Simplified view of the app and its Supabase backend. The app itself is hosted on Vercel.",
   },
   "witch-and-whiskers": {
@@ -1142,18 +1144,19 @@ export const deepDives: Record<string, DeepDive> = {
       { title: "Data at build time, not run time", body: "A Node script fetches the monsters from the D&D 5e API once, normalises them into a compact typed shape and commits one static JSON file (about 80 KB gzipped). The app makes one request instead of hundreds, and builds and tests never depend on the API being online.", mine: true },
       { title: "The URL is the state", body: "Search, filters, sort order and the whole encounter are encoded in the URL with hash routing, so any view survives a reload, works on GitHub Pages and can be sent to the rest of the group. The encounter is also remembered between visits.", mine: true },
       { title: "Game rules as tested code", body: "XP budgets, the monster-count multiplier and party thresholds from the 2014 Dungeon Master’s Guide are pure TypeScript functions with their own unit tests, separate from the UI.", mine: true },
-      { title: "Quality gates on every push", body: "GitHub Actions runs oxlint, a Prettier check, 83 Vitest and React Testing Library tests and a type-checked build on every push and pull request, then deploys main to GitHub Pages. README screenshots and the demo GIF are generated with Playwright.", mine: true },
+      { title: "Similar monsters, checked", body: "k-nearest neighbours on 11 scaled numbers, such as hit points, armor class and the six abilities. As a check, the neighbours predict a challenge rating the model never sees with a mean error of 1.16, against 3.90 for always guessing the median. Hit points alone do slightly better (1.03), and the README says so.", mine: true },
+      { title: "Quality gates on every push", body: "GitHub Actions runs oxlint, a Prettier check, 98 Vitest and React Testing Library tests and a type-checked build on every push and pull request, then deploys main to GitHub Pages. README screenshots and the demo GIF are generated with Playwright.", mine: true },
     ],
     diagram: {
       nodes: [
         { icon: "globe", tier: "Source", title: "D&D 5e API", parts: ["334 SRD monsters", "REST, JSON"] },
         { icon: "code", tier: "Build · Node", title: "Data script", parts: ["Fetch once", "Normalise and type"] },
         { icon: "database", tier: "Data", title: "Static JSON", parts: ["Committed to the repo", "~80 KB gzipped"] },
-        { icon: "monitor", tier: "App · React + TS", title: "Bestiary", parts: ["Search and filters", "Stat blocks", "Encounter builder"] },
+        { icon: "monitor", tier: "App · React + TS", title: "Bestiary", parts: ["Search and filters", "Stat blocks, similar monsters", "Encounter builder"] },
       ],
       links: ["fetch", "write", "load"],
     },
-    testing: "83 automated tests (Vitest and React Testing Library) for the data helpers, encounter rules and pages, run in CI on every push.",
+    testing: "98 automated tests (Vitest and React Testing Library) for the data helpers, encounter rules, similar monsters and pages, run in CI on every push.",
     source: "Simplified view of how the data flows, from the public API to the deployed app.",
   },
   "ml-coursework": {
@@ -1486,7 +1489,7 @@ export type WorkTrait = { icon: string; title: string; body: string; proof: stri
 export const howIWork: WorkTrait[] = [
   { icon: "route", title: "Order out of chaos", body: "I map the problem, set up a clear structure and see the work through to the end.", proof: "Scrum Master in three university projects; runbooks and root-cause analysis for around 500 SQL Server instances at Atos." },
   { icon: "workflow", title: "Routine is for machines", body: "Details matter to me, but repetitive manual work makes me impatient, so I automate it.", proof: "Self-Service Administration at Omterra, built with Power Apps and Power Automate." },
-  { icon: "lock", title: "Careful where it counts", body: "I check before I act and test before I ship, especially when real data and real users are involved.", proof: "Three years of 24/7 production support; 83 tests in Bestiary, 25 in ReBite, security enforced in the database." },
+  { icon: "lock", title: "Careful where it counts", body: "I check before I act and test before I ship, especially when real data and real users are involved.", proof: "Three years of 24/7 production support; 98 tests in Bestiary, 38 in ReBite, security enforced in the database." },
   { icon: "users", title: "Better together", body: "I work with and through people: I listen, share the credit and put the team’s goal first.", proof: "Group projects at VIA and a two-person team at Omterra, where I am the primary developer." },
   { icon: "book", title: "Knowledge sharing", body: "I explain complex things simply and write them down, so others can carry on without me.", proof: "Documentation for users, administrators and developers, and design guidelines for the team." },
   { icon: "graduation", title: "Quick to learn", body: "New fields don’t scare me: I get up to speed fast and turn what I learn into working results.", proof: "From biotechnology and physiotherapy to databases and machine learning; around 100 certificates and courses, from Azure to Power Platform." },
