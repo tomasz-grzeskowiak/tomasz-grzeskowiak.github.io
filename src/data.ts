@@ -105,7 +105,9 @@ In the first run on GitHub, three of the four failures cost no orders at all. Th
 
 How it works: the query is read by ScriptDom, Microsoft’s own T-SQL parser, and the rules walk the syntax tree it returns. Both are C#, compiled to WebAssembly, so everything runs in the browser and there is no server to send a query to. Where the answer depends on something the text does not show, such as an index or the number of rows, the page says so.
 
-AI has a small part, and that was measured. The plan was to let a language model in the browser rewrite queries. Two models were tried first, and each got 7 of 10 rewrites past an automatic check, below the limit of 8 set in advance. So tested rules find, explain and fix the problems, and the model is optional: it says in plain words what a query does. For a full rewrite the page writes a prompt for any AI chat, and then checks the query that comes back.`,
+Do the fixes help? Ten of the 20 checks were measured on a real SQL Server with two million made-up orders. A calculation on a date column read 6,366 pages, and 179 after the fix. NOT IN found none of the 5,045 customers without an order. Two fixes gained nothing, and the page shows those as well.
+
+AI has a small part, and that was measured. The plan was to let a language model in the browser rewrite queries. Two models were tried first, with a limit of 8 good rewrites out of 10 set in advance. Read one by one, only 3 and 2 were right. So tested rules find, explain and fix the problems, and the model is optional: it says in plain words what a query does. For a full rewrite the page writes a prompt for any AI chat, and then checks the query that comes back.`,
   },
   {
     id: "dinner-not-found",
@@ -556,7 +558,7 @@ export const studies: Record<
     architecture: ["T-SQL in the editor", "ScriptDom parser in WebAssembly", "20 rules in C#", "React interface with fixes", "GitHub Pages"],
     learning:
       "Decide what is good enough before trying a model. The limit of 8 out of 10 was part of the plan, and both models missed it. Reading their answers said more than the score: some rewrites that passed were still wrong. One had lost a filter and one sorted by another column, and the check now notices both.",
-    outcome: "Live and public on GitHub. Every push runs 192 tests of the rules, 14 of the page’s logic and 26 in a real browser, at desktop and phone size.",
+    outcome: "Live and public on GitHub. Every push runs 224 tests of the engine, 19 of the page’s logic and 28 in a real browser, at desktop and phone size.",
   },
   "dinner-not-found": {
     challenge:
@@ -801,6 +803,8 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
     title: "What it looks like",
     note: "From the live site, with its sample queries. Click any image to open it full size.",
     shots: [
+      { src: "qc-animation", caption: "A query is pasted, six problems are underlined, and one click fixes two of them", anim: true, wide: true },
+      { src: "qc-measured", caption: "Measured on SQL Server 2025, before and after each fix: slow queries on the left, wrong results on the right. Two rows show no gain", wide: true },
       { src: "qc-diagnosis", caption: "The diagnosis: 14 of 20 checks passed, with every problem underlined in the query" },
       { src: "qc-fixes", caption: "A fix is shown as old and new lines before it is used, with what it depends on" },
       { src: "qc-answer", caption: "Checking a query that came back from an AI chat: here the filter on Country got lost on the way" },
@@ -959,12 +963,13 @@ export const deepDives: Record<string, DeepDive> = {
       { icon: "workflow", title: "Material Flow Lab", body: "Sliders and scenarios for the moulding hall and the transport line. An animated line shows where the bottleneck sits, and the business case is recalculated as you go." },
       { icon: "lock", title: "Governance that runs every week", body: "Status rules, six stage gates, RACI, a 5×5 risk register and change requests with approval levels, plus a weekly status report and its template." },
       { icon: "layers", title: "Power Platform designs", body: "SharePoint lists, four Power Automate flows and a Power Apps risk register written in Power Fx. Designed, not deployed; the website has a working web version of the form." },
-      { icon: "science", title: "AI with a person in the loop", body: "Meeting notes turn into decisions, actions and a draft status report, and a validator checks the AI draft against the project data before a person reviews it." },
+      { icon: "science", title: "AI with a person in the loop", body: "Meeting notes turn into decisions, actions and a draft status report, and a validator checks the AI draft against the project data before a person reviews it. Tried for real with a local model on four fictional meetings." },
     ],
     engineering: [
       { title: "Excel built by code, finished in Excel", body: "Python (xlsxwriter) builds the 20 sheets; Excel automation then adds PivotTables, slicers, Power Query, Scenario Manager and What-If data tables. A verifier compares the values Excel calculated with the Python results.", mine: true },
       { title: "Power BI as a project in Git", body: "A PBIP/PBIR project with a star schema, a calculated date table and 35 documented DAX measures. Opened and refreshed in Power BI Desktop, with its measures checked against the Excel totals.", mine: true },
       { title: "One calculation, two languages", body: "The capacity model and business case live in one Python module. The website uses a TypeScript port, and 13 Vitest tests check it against reference results from Python.", mine: true },
+      { title: "AI drafts, scored", body: "A language model on a laptop (qwen3:8b) drafted register entries from four meeting notes, scored against answers written beforehand. It found 15 of 16 actions, but set the right due date for only 11. The validator flagged all four wrong dates; the missed action can only be found by a person. A small sample, with one run per meeting.", mine: true },
       { title: "Clean files, automatic deploy", body: "Office files are scrubbed of personal metadata before they are packaged for download. GitHub Actions lints, tests, builds and publishes the site on every push.", mine: true },
     ],
     diagram: {
@@ -976,7 +981,7 @@ export const deepDives: Record<string, DeepDive> = {
       ],
       links: ["JSON + CSV", "same figures", "files to download"],
     },
-    testing: "13 Vitest tests check the TypeScript calculations against Python reference results; a workbook verifier checks Excel's calculated values and its pivots, slicers, scenarios and Power Query.",
+    testing: "13 Vitest tests check the TypeScript calculations against Python reference results; 16 tests cover the validator of the AI drafts; a workbook verifier checks Excel's calculated values and its pivots, slicers, scenarios and Power Query.",
     source: "Simplified view of how one dataset feeds every deliverable.",
   },
   "sql-reliability-lab": {
@@ -1014,8 +1019,9 @@ export const deepDives: Record<string, DeepDive> = {
     engineering: [
       { title: "A real parser in the browser", body: "ScriptDom read all 40 sample scripts. The two JavaScript parsers that were tried read 31 and 16. So the page brings .NET along, 2.7 MB in total on a first visit." },
       { title: "Fixes that keep the meaning", body: "YEAR(d) = 2025 AND MONTH(d) = 3 becomes one date range that an index can use. When a fix rests on an assumption, such as the type of a column, that is written next to it." },
+      { title: "Measured, not promised", body: "A small program runs ten of the checks on SQL Server 2025 before and after the fix, seven times each. A cursor that saved each of 20,000 changes on its own took 21.3 seconds, and one UPDATE 0.3. In a single transaction the gain was only 2.2 times, and that is in the table too." },
       { title: "Hidden values that still make sense", body: "Texts, dates and longer numbers can be replaced before a query goes to a chat. The same value always gets the same replacement, and dates keep their order." },
-      { title: "An optional model, with its score", body: "The 840 MB model is downloaded only after a click and runs on the graphics card. It described 43 of 50 short scripts correctly, but only 2 of 5 longer ones, and the page says so." },
+      { title: "An optional model, with its score", body: "The 840 MB model is downloaded only after a click and runs on the graphics card. It described 38 of 50 short scripts correctly, but only 1 of 5 longer ones. Every answer and verdict is in the repository. They replace a first count that was too lenient." },
     ],
     diagram: {
       nodes: [
@@ -1026,7 +1032,7 @@ export const deepDives: Record<string, DeepDive> = {
       ],
       links: ["text", "tree", "findings"],
     },
-    testing: "192 xUnit tests cover every rule, every fix and the comparison of two queries. 26 Playwright runs use the finished page at desktop and phone size, including accessibility checks in both themes.",
+    testing: "224 xUnit tests cover every rule, every fix, the comparison of two queries and the saved answers of the model trial. 28 Playwright runs use the finished page at desktop and phone size, including accessibility checks in both themes.",
     source: "Simplified view: everything here runs in the visitor’s browser.",
   },
   "dinner-not-found": {
