@@ -131,6 +131,27 @@ How it works: scripts download the recipes from two open collections, clean the 
 When nothing matches, the cookbook turns into a browser error with a “Reload fridge” button. The joke is on top, the advice is real: the page looks for what you could add and says how many dishes that would open.`,
   },
   {
+    id: "so-whats-the-plan",
+    areas: ["data", "software"],
+    badge: "Live website",
+    thumb: "covers/plan.webp",
+    title: "So, What’s the Plan?",
+    category: "Personal project · 2026 · Individual",
+    role: "Sole developer, with AI-assisted development.",
+    description: "A free evening in Aarhus and somebody to spend it with. The site plans two to four stops that are open and a short walk apart, on a map lit by the real sun.",
+    tags: ["TypeScript", "Canvas", "OpenStreetMap", "Local LLM", "Vite", "GitHub Actions"],
+    color: "purple",
+    icon: "route",
+    repo: "https://github.com/tomasz-grzeskowiak/so-whats-the-plan",
+    demo: "https://tomasz-grzeskowiak.github.io/so-whats-the-plan/#2027-06-17/17-22/date/medium",
+    related: { id: "dinner-not-found", text: "Staying in instead?" },
+    details: `You have a free evening and somebody to spend it with. What do you do, in which order, and will it be open? You choose the company, the day, the hours and the budget, and the page answers with a plan: what to see, where to eat and where to have a drink, with the walks in between.
+
+The map is drawn from open data, and its light follows the sun. Move the slider and the evening passes: the streets turn gold, the shadows grow and the city goes dark. In December that happens before dinner.
+
+Any stop can be swapped, and the times and the route follow. A plan can be shared as a link, which holds the whole plan, so there is no account and no server. The map and the planner need nothing more after the page has loaded, and nothing you choose is sent anywhere.`,
+  },
+  {
     id: "brickops",
     areas: ["data", "automation", "docs"],
     badge: "Live case study",
@@ -572,6 +593,18 @@ export const studies: Record<
       "Test the idea before building on it. The limit was set first: 27 of 30 new sentences read perfectly. The dictionary got 24, and a small language model 26, for about 130 MB more to download. So the page does not ask anyone to trust free sentences. It suggests words and always shows its list.",
     outcome: "Live and public on GitHub, with the failed trial written down next to the code. Every push runs 22 tests before the site is published.",
   },
+  "so-whats-the-plan": {
+    challenge:
+      "A list of good places is not a plan. The museum closes at five, the restaurant is across the city and the bar does not let children in. Open map data knows where places are, but often not when they are open or what they are like.",
+    solution:
+      "A planner that tries sequences such as “museum, dinner, drink” and keeps the best one that fits the time, the budget, the opening hours and walks of at most 15 minutes. A language model read the guide’s descriptions once, while the data was prepared, and a program checked its answers.",
+    contribution:
+      "The direction of the project and the design, chosen from three proposals: one page where the light of the hour is the main thing you see. The project covers collecting the data, the planner, its trials, the map, the website, the tests and the deployment.",
+    architecture: ["OpenStreetMap and Wikivoyage", "Facts read by a local language model", "Hours checked on the places’ own websites", "Planner in the browser", "GitHub Pages"],
+    learning:
+      "Open data is good at where and weak at when. Plans that passed on paper failed on the places’ own websites: 10 of 12 became 8. After the hours of the 54 most used places were checked at the source, the next round gave 10 of 12 under the stricter rule.",
+    outcome: "Live and public on GitHub, with all four trials written down, also the two that missed the limit. Every push runs 35 tests before the site is published.",
+  },
   "brickops-handbook": {
     challenge:
       "BrickOps has many parts and several kinds of reader. Its rules were spread over a dozen Markdown files, and the DAX formulas could be read only inside the Power BI model.",
@@ -827,6 +860,19 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
       { src: "dn-phone-recipe", caption: "The recipe opens in its place, with your ingredients highlighted", tall: true },
     ],
   },
+  "so-whats-the-plan": {
+    eyebrow: "THE SITE",
+    title: "What it looks like",
+    note: "Recorded and photographed on the live site. Click any image to open it full size.",
+    shots: [
+      { src: "sp-evening-light", caption: "One June evening from 17:00 to 22:00: the light, the colours and the shadows follow the real sun over Aarhus", wide: true, anim: true },
+      { src: "sp-evening", caption: "A date on a Thursday in June: dinner, a view from a roof, and two places for a drink" },
+      { src: "sp-night", caption: "With friends in December, when it is dark before five. The map changes to night colours" },
+      { src: "sp-family", caption: "A Saturday with children and a small budget: a swim, a bakery, the library and burgers" },
+      { src: "sp-phone", caption: "On a phone the map stays on top", tall: true },
+      { src: "sp-phone2", caption: "The stops, with prices and the date when the hours were checked", tall: true },
+    ],
+  },
   "brickops-handbook": {
     eyebrow: "THE SITE",
     title: "What it looks like",
@@ -1060,6 +1106,31 @@ export const deepDives: Record<string, DeepDive> = {
     },
     testing: "22 tests run on the real recipes: what the parser reads, what the search finds, the advice on the error page, what is remembered between visits, and that no recipe has lost its steps or its source. GitHub Actions runs them before every deployment.",
     source: "Simplified view. The recipes are prepared once, ahead of time. The search runs in the visitor’s browser.",
+  },
+  "so-whats-the-plan": {
+    features: [
+      { icon: "users", title: "A date, friends or children", body: "The company changes the plan: no burger chain on a date, no bar with children, and a pool only in the hours when families may swim." },
+      { icon: "globe", title: "A map with a sun in it", body: "The height and direction of the sun are calculated for the chosen minute, and every house throws its own shadow." },
+      { icon: "refresh", title: "Change what you don’t like", body: "Swap one stop or ask for another plan. The times, the walks and the route are worked out again." },
+      { icon: "route", title: "Share it as a link", body: "The link holds the plan itself, so whoever opens it sees the same stops at the same times." },
+    ],
+    engineering: [
+      { title: "Four rounds, one limit", body: "Every round had twelve new situations, written down before the program saw them, and a limit of 10 good plans. The results were 7, 8, 10 and 10. An AI assistant judged the plans, so this is not an independent test, and the project says so." },
+      { title: "A language model with a checker", body: "A model on my own computer read 173 descriptions: can you sit down, what kind of food, is it good for children. It has to quote the words it relies on, and a program checks that they are there. The site itself never calls a model." },
+      { title: "The place’s own website wins", body: "The map and the guide both had an art hall’s late evening on the wrong day. Hours checked at the source now beat both, and the page shows the date of the check." },
+      { title: "Honest shadows", body: "The map knows the height of about 1,800 of 6,000 houses. The others are drawn four floors high, and the page says so." },
+    ],
+    diagram: {
+      nodes: [
+        { icon: "globe", tier: "Open data", title: "The city", parts: ["OpenStreetMap", "Wikivoyage"] },
+        { icon: "science", tier: "Local model · checks", title: "Facts", parts: ["173 descriptions", "54 places with checked hours"] },
+        { icon: "layers", tier: "One static file", title: "City centre", parts: ["362 places", "Streets and walks"] },
+        { icon: "monitor", tier: "Browser · TypeScript", title: "The page", parts: ["Planner", "Map, sun and shadows"] },
+      ],
+      links: ["read", "build", "download"],
+    },
+    testing: "35 tests cover the planner, the opening hours, the streets, the sun and the links. One of them makes 336 plans, for every company, budget and weekday in winter and in summer, and checks that every stop is open for the whole visit and at most 15 minutes’ walk from the last one.",
+    source: "Simplified view. “Open” means open according to the project’s data: look at a place’s website before you go.",
   },
   "brickops-handbook": {
     features: [
