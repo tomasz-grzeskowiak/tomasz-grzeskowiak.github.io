@@ -245,3 +245,6 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 
 ## v3.24 — 404: Dinner not found
 - New project: 404: Dinner not found, real recipes for what is in your fridge, with its own cover, screenshots and system diagram. Next to Query Clinic, in Software and Data & AI; its page points to ReBite.
+
+## v3.25 — BrickOps Handbook recording
+- The BrickOps Handbook page starts with a recording: from a number on a report page, through its measures, to the column behind it. New picture of the home page.
