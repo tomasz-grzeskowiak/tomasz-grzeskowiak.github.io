@@ -255,3 +255,7 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 - Bestiary: similar monsters (k-NN), with a picture and an honest check of the method.
 - Danish Power Watch: the late publications and the fix, with a new picture of the accuracy section.
 - 404: Dinner not found: remembers the last list. Test numbers updated everywhere.
+
+## v3.27 — Query Clinic and BrickOps, measured
+- Query Clinic: a recording, the measurements on SQL Server 2025, and corrected scores of the model trial (the first count was too lenient).
+- BrickOps: results of real AI runs on four meeting notes, with what the validator caught and what it could not.
