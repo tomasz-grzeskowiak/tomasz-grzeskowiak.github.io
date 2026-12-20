@@ -16,7 +16,7 @@ const timeline = [
 ];
 const covers = ["brickops", "rebite", "offshore"];
 // Selected work: three projects as cards; Witch & Whiskers has the big section below them.
-const picks = ["plantify", "dk-power-watch", "sql-reliability-lab"].map((id) => projects.find((p) => p.id === id)!);
+const picks = ["dk-offshore-watch", "sql-reliability-lab", "so-whats-the-plan"].map((id) => projects.find((p) => p.id === id)!);
 
 // Home: name and role, what I do, three projects and one case study, and the way to the other pages.
 export default function Home() {
@@ -84,7 +84,7 @@ export default function Home() {
       <section id="selected-work" className="ed-work">
         <div className="ed-head">
           <h2>Selected work</h2>
-          <p>A smart plant pot, a daily energy forecast and a database that is broken on purpose. All {projects.length} are on the projects page.</p>
+          <p>Crew boats and waves, a database that is broken on purpose and an evening in Aarhus. All {projects.length} are on the projects page.</p>
         </div>
         <div className="explore-grid">
           {picks.map((p, i) => (

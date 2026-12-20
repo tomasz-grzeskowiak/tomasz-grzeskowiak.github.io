@@ -7,11 +7,11 @@ import Reveal from "./Reveal";
 
 const byId = (id: string) => projects.find((p) => p.id === id)!;
 // Visibility order: own projects, then work, then university projects (oldest last).
-// My own projects: the SQL Server lab and ReBite first, then BrickOps with its handbook, the two energy projects, and Query Clinic, 404: Dinner not found, So, What’s the Plan?, Bestiary, Plantify and Witch & Whiskers.
-const featured = ["sql-reliability-lab", "rebite"].map(byId);
+// My own projects: the SQL Server lab and the best-looking site first, then BrickOps with its handbook and the two energy projects. The smaller cards hold the apps, the game and the study project.
+const featured = ["sql-reliability-lab", "so-whats-the-plan"].map(byId);
 const brick = ["brickops", "brickops-handbook"].map(byId); // always side by side
-const energy = ["dk-power-watch", "dk-offshore-watch"].map(byId);
-const ownMore = ["query-clinic", "dinner-not-found", "so-whats-the-plan", "bestiary", "plantify", "witch-and-whiskers"].map(byId);
+const energy = ["dk-power-watch", "dk-offshore-watch"].map(byId); // always side by side
+const ownMore = ["query-clinic", "rebite", "dinner-not-found", "witch-and-whiskers", "bestiary", "plantify"].map(byId);
 const work = ["self-service", "analytics"].map(byId);
 const more = ["self-service-docs", "eq-docs", "design"].map(byId);
 const study = ["ml-coursework", "viacalendar", "sep2", "sep1"].map(byId);
@@ -26,13 +26,23 @@ const FILTERS: [string, string][] = [
   ["docs", "Documentation"],
 ];
 
-// In two columns the BrickOps pair must start in the left one: if it would not, its neighbour moves in front of it (or behind it at the end of the list).
-function keepPair(list: Project[]) {
-  const i = list.indexOf(brick[0]);
-  if (i % 2 !== 1) return list;
-  const rest = list.filter((p) => !brick.includes(p));
-  const at = i < rest.length ? i + 1 : i - 1;
-  return [...rest.slice(0, at), ...brick, ...rest.slice(at)];
+// In two columns a pair (BrickOps, energy) must start in the left one. If it would not, the next single project moves in front of it, or the last one goes to the end.
+function keepPairs(list: Project[]) {
+  const pairs = [brick, energy].filter((pair) => pair.every((p) => list.includes(p)));
+  const rest = list.filter((p) => !pairs.some((pair) => pair[1] === p));
+  const out: Project[] = [];
+  let last: Project | undefined;
+  while (rest.length) {
+    const p = rest.shift()!;
+    const pair = pairs.find((pair) => pair[0] === p);
+    if (pair && out.length % 2) {
+      const single = rest.findIndex((q) => !pairs.some((other) => other[0] === q));
+      if (single >= 0) out.push(...rest.splice(single, 1));
+      else last = out.pop();
+    }
+    out.push(...(pair ?? [p]));
+  }
+  return last ? [...out, last] : out;
 }
 
 // Glides a project from its old place on the page to its new one when the filter changes.
@@ -63,7 +73,7 @@ export default function ProjectsGrid() {
   const matches = (p: Project) => filter === "all" || (p.areas ?? []).includes(filter);
   const count = (key: string) => (key === "all" ? projects.length : projects.filter((p) => (p.areas ?? []).includes(key)).length);
   const label = FILTERS.find(([key]) => key === filter)![1];
-  const found = keepPair(ordered.filter(matches));
+  const found = keepPairs(ordered.filter(matches));
   return (
     <MotionConfig reducedMotion="user">
       <LayoutGroup>
@@ -83,7 +93,7 @@ export default function ProjectsGrid() {
             <h3 className="group-title first">{label} <span>{found.length} projects</span></h3>
             <Rows key="found" list={found} />
             <h3 className="group-title">Other projects <span>Outside {label}</span></h3>
-            <Rows key="rest" list={keepPair(ordered.filter((p) => !matches(p)))} dim />
+            <Rows key="rest" list={keepPairs(ordered.filter((p) => !matches(p)))} dim />
           </>
         ) : (
           <>

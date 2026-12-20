@@ -271,3 +271,7 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 
 ## v3.31 — DK Offshore Watch, confirmed on another year
 - DK Offshore Watch: the wave limit checked on 306 days of 2024 (1.51 m, against 1.45 m in the same months of 2025), a new picture, and corrected numbers for the plain S-curve and the tests.
+
+## v3.32 — A new order
+- Home: DK Offshore Watch, SQL Server Reliability Lab and So, What’s the Plan? are the selected work.
+- Projects: SQL Server Reliability Lab and So, What’s the Plan? first, then BrickOps with its handbook, then the two energy projects. Both pairs stay side by side under every filter. The apps, the game and the study project are below.
