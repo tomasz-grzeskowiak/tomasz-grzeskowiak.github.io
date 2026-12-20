@@ -268,3 +268,6 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 
 ## v3.30 — Dinner not found: wild card and Polish
 - 404: Dinner not found: the wild card (a dish invented by AI and checked by a program), the Polish version, two new pictures and the results of both trials.
+
+## v3.31 — DK Offshore Watch, confirmed on another year
+- DK Offshore Watch: the wave limit checked on 306 days of 2024 (1.51 m, against 1.45 m in the same months of 2025), a new picture, and corrected numbers for the plain S-curve and the tests.
