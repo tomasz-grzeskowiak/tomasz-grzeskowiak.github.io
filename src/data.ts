@@ -17,6 +17,7 @@ export type Project = {
   draft?: boolean;
   role?: string;
   privateCase?: boolean;
+  wip?: string; // shown as a note on the project page while the project is still in progress
   badge?: string;
   thumb?: string;
   areas?: string[];
@@ -135,7 +136,8 @@ Below the real recipes you can deal a wild card: one dish invented by AI, kept a
   {
     id: "so-whats-the-plan",
     areas: ["data", "software"],
-    badge: "Live website",
+    badge: "Work in progress",
+    wip: "The site works and can be tried, but the project is not finished. It covers only Aarhus for now, and it does not know about concerts and other events yet.",
     thumb: "covers/plan.webp",
     title: "So, What’s the Plan?",
     category: "Personal project · 2026 · Individual",
@@ -605,7 +607,7 @@ export const studies: Record<
     architecture: ["OpenStreetMap and Wikivoyage", "Facts read by a local language model", "Hours checked on the places’ own websites", "Planner in the browser", "GitHub Pages"],
     learning:
       "Open data is good at where and weak at when. Plans that passed on paper failed on the places’ own websites: 10 of 12 became 8. After the hours of the 54 most used places were checked at the source, the next round gave 10 of 12 under the stricter rule.",
-    outcome: "Live and public on GitHub, with all four trials written down, also the two that missed the limit. Every push runs 35 tests before the site is published.",
+    outcome: "Still in progress, but already live and public on GitHub, with all four trials written down, also the two that missed the limit. Every push runs 35 tests before the site is published.",
   },
   "brickops-handbook": {
     challenge:

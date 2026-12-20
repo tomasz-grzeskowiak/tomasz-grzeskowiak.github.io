@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Globe, Link2, Lock, Target, Lightbulb, UserRound, Flag, GraduationCap } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Globe, Link2, Lock, Target, Lightbulb, UserRound, Flag, GraduationCap, Hammer } from "lucide-react";
 import { Github } from "../components/BrandIcons";
 import { deepDives, galleries, projects, studies, type Project } from "../data";
 import SystemDiagram from "../components/SystemDiagram";
@@ -92,6 +92,13 @@ export default function ProjectPage({ p }: { p: Project }) {
           <div key={k} className="fact"><span>{k}</span><strong>{v}</strong></div>
         ))}
       </Reveal>
+
+      {p.wip && (
+        <Reveal className="notice">
+          <Hammer size={16} />
+          <span><strong>Work in progress.</strong> {p.wip}</span>
+        </Reveal>
+      )}
 
       {p.related && related && (
         <Reveal className="notice related">
