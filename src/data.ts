@@ -593,7 +593,7 @@ export const studies: Record<
     architecture: ["Open recipe collections", "Cleaning scripts in Python and TypeScript", "One name per ingredient", "Search in the browser", "GitHub Pages"],
     learning:
       "Test the idea before building on it. The limit was set first: 27 of 30 new sentences read perfectly. The dictionary got 24, and a small language model 26, for about 130 MB more to download. So the page does not ask anyone to trust free sentences. It suggests words and always shows its list. The wild card went the same way: it got 20 of 30 against a limit of 24 and stayed off the site until a second trial, with 30 new fridges, got 25.",
-    outcome: "Live and public on GitHub, in English and Polish, with every trial written down next to the code, also the failed ones. Every push runs 33 tests before the site is published.",
+    outcome: "Live and public on GitHub, in English and Polish, with every trial written down next to the code, also the failed ones. Every push runs 35 tests before the site is published.",
   },
   "so-whats-the-plan": {
     challenge:
@@ -1111,7 +1111,7 @@ export const deepDives: Record<string, DeepDive> = {
       ],
       links: ["pages", "data", "download"],
     },
-    testing: "33 tests run on the real recipes: what the parser reads, what the search finds, the advice on the error page, the check of the wild card, the Polish texts, what is remembered between visits, and that no recipe has lost its steps or its source. GitHub Actions runs them before every deployment.",
+    testing: "35 tests run on the real recipes: what the parser reads, what the search finds, the advice on the error page, the check of the wild card, the Polish texts, what is remembered between visits, and that no recipe has lost its steps or its source. GitHub Actions runs them before every deployment.",
     source: "Simplified view. The recipes and the saved cards are prepared once, ahead of time. The search runs in the visitor’s browser.",
   },
   "so-whats-the-plan": {
