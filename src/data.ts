@@ -53,8 +53,8 @@ The project also includes an analysis of 2019–2025: West Denmark’s power got
     thumb: "covers/offshore.svg",
     title: "DK Offshore Watch",
     category: "Personal project · 2026 · Individual",
-    role: "Sole developer.",
-    description: "At what wave height do the crew boats of Danish offshore wind farms stay in port? Measured from a year of public ship positions and wave data.",
+    role: "Sole developer, with AI-assisted development.",
+    description: "At what wave height do the crew boats of Danish offshore wind farms stay in port? Measured from a year of public ship positions and wave data, and confirmed on another year.",
     tags: ["Python", "pandas", "DuckDB", "scikit-learn", "GitHub Actions"],
     color: "green",
     icon: "chart",
@@ -64,7 +64,7 @@ The project also includes an analysis of 2019–2025: West Denmark’s power got
 
 How it works: every AIS ship position the Danish Maritime Authority received in 2025 (about 240 GB of daily files) is filtered locally with DuckDB to the Horns Rev I–III farms in the North Sea, 13.9 million positions. A visit is a vessel inside a farm for at least 15 minutes, and its class comes from its length. Hourly wave heights come from Open-Meteo, and the Danish turbine register with EMODnet boundaries gives all 18 offshore farms. For each of the 365 days the share of crew boats that went out is compared with the waves, and an S-shaped curve with a calm-weather ceiling gives the limit.
 
-The result: the share of boats out halves at a mean wave height of 1.46 m (95 % interval 1.41–1.50 m), so the 1.5 m from the literature holds in practice. The North Sea farms are workable on about a third of the days in winter and three quarters from April to August. Only aggregated counts are published: no vessel identifiers or single tracks, and at least 3 vessels behind every published number, checked by a test. A sister project to Danish Power Watch.`,
+The result: the share of boats out halves at a mean wave height of 1.46 m (95 % interval 1.41–1.50 m), so the 1.5 m from the literature holds in practice. It also holds in another year: on 306 days of 2024, which the curve had never seen, the share halved at 1.51 m (1.46–1.57 m). The North Sea farms are workable on about a third of the days in winter and three quarters from April to August. Only aggregated counts are published: no vessel identifiers or single tracks, and at least 3 vessels behind every published number, checked by a test. A sister project to Danish Power Watch.`,
   },
   {
     id: "sql-reliability-lab",
@@ -542,11 +542,11 @@ export const studies: Record<
     solution:
       "Measure it instead of assuming it. A year of public AIS positions becomes vessel visits per day, hourly waves per farm come from a wave model, and an S-shaped curve with a calm-weather ceiling finds the wave height where the share of boats out halves. Four years of waves then give workable days for every farm, and a static website explains it all in plain words before any chart.",
     contribution:
-      "Built on my own: the downloads with retries, the DuckDB filter over 240 GB of daily AIS files, visit detection and vessel classes, the wind farm dictionary from the turbine register and EMODnet, the curve fitting with bootstrap intervals, the next-day test, the privacy guard, the website, the GitHub Actions and 53 offline tests.",
+      "The project covers the downloads with retries, the DuckDB filter over 240 GB of daily AIS files, visit detection and vessel classes, the wind farm dictionary from the turbine register and EMODnet, the curve fitting with bootstrap intervals, the check on 2024, the next-day test, the privacy guard, the website, the GitHub Actions and 76 offline tests.",
     architecture: ["DMA AIS, Open-Meteo, ENS register", "DuckDB filter, local only", "Visits and daily counts", "Wave limit and workable days", "Website on GitHub Pages"],
     learning:
-      "The model has to fit the question: a plain S-curve read the lack of work in winter as a lower wave limit (0.89 m), and a ceiling for calm-weather activity fixed that. And privacy has to be designed in from the first step, not checked at the end: counts per area with at least 3 vessels, and never a total that would reveal the rest.",
-    outcome: "Live website. Wave limit 1.46 m (95 % interval 1.41–1.50 m) from 2,465 vessel-days at Horns Rev; on four months it had not seen, the wave curve predicted the number of boats out to within 0.6 a day, against 1.6 for “same as yesterday”.",
+      "The model has to fit the question: a plain S-curve read the lack of work in winter as a lower wave limit (0.99 m in winter), and a ceiling for calm-weather activity fixed that. And privacy has to be designed in from the first step, not checked at the end: counts per area with at least 3 vessels, and never a total that would reveal the rest.",
+    outcome: "Live website. Wave limit 1.46 m (95 % interval 1.41–1.50 m) from 2,465 vessel-days at Horns Rev; on four months it had not seen, the wave curve predicted the number of boats out to within 0.6 a day, against 1.6 for “same as yesterday”. The 2024 check gave 1.51 m, under a rule written down before the data was looked at.",
   },
   brickops: {
     challenge:
@@ -736,6 +736,7 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
       { src: "dko-answer", caption: "The answer first: crew boats stay in port above 1.46 m waves, next to the 1.5 m from the literature, with how many boats go out on calm and rough days", wide: true },
       { src: "dko-study", caption: "What was studied, why and how, in plain words before any chart: the question, why it matters, the four steps and the findings" },
       { src: "dko-limit", caption: "The wave limit: each dot is a group of days with similar waves; the share of boats out halves at 1.46 m, almost the same in every season" },
+      { src: "dko-validation", caption: "Another year: the curve was fitted on 2025 only, and the full dots of 2024 follow it. The limit was 1.51 m, against 1.45 m in the same months of 2025" },
       { src: "dko-days", caption: "Day by day in 2025: how many crew boats went out, and how rough the sea was; storms show up as gaps in the boats" },
       { src: "dko-workable", caption: "Workable days per farm and month, 2022–2025: about a third of winter days in the North Sea, almost every day in the inner Danish waters" },
       { src: "dko-curve", caption: "The fitted curve with a calm-weather ceiling, from the analysis", chart: true },
@@ -993,6 +994,7 @@ export const deepDives: Record<string, DeepDive> = {
     engineering: [
       { title: "240 GB of AIS, filtered locally", body: "A year of the Danish Maritime Authority’s daily AIS files is downloaded and filtered with DuckDB to the Horns Rev area, with quoted fields and malformed lines handled, and only the needed columns kept as Parquet: 13.9 million positions of 742 vessels.", mine: true },
       { title: "A curve that fits the question", body: "share out = ceiling × logistic(wave height), fitted by maximum likelihood with one observation per vessel and day, and 95 % intervals from a bootstrap over days. The ceiling keeps the seasonal lack of work from posing as a lower wave limit.", mine: true },
+      { title: "A check planned before the data", body: "The rule for “confirmed”, “contradicted” or “inconclusive” was committed before the 2024 files were analysed: 306 days, 21.2 million positions and 23 crew boats. The limit was 0.06 m higher than a year later (95 % interval −0.01 to +0.14 m), so it counts as confirmed, though a small real difference cannot be ruled out.", mine: true },
       { title: "Honest next-day test", body: "Split by time: learn on January–August, test on September–December. The simple wave curve beats “same as yesterday” by more than half and is not beaten by a logistic regression with more inputs.", mine: true },
       { title: "Privacy guard as a test", body: "A test fails if any committed data, report or website file has a column that identifies a vessel, or a published row with fewer than 3 vessels; vessel classes are published for a month only when that holds.", mine: true },
     ],
@@ -1005,7 +1007,7 @@ export const deepDives: Record<string, DeepDive> = {
       ],
       links: ["filter", "aggregate", "publish"],
     },
-    testing: "53 offline tests for the AIS parser, visits, weather, the wave limit and workable days, the next-day test, the farm dictionary and the privacy rules, run in CI on every push; a second workflow publishes the website.",
+    testing: "76 offline tests for the AIS parser, visits, weather, the wave limit and workable days, the check on 2024, the next-day test, the farm dictionary and the privacy rules, run in CI on every push; a second workflow publishes the website.",
     source: "Simplified view of the pipeline, from public data to the published aggregates.",
   },
   brickops: {
