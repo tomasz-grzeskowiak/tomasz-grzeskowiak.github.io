@@ -7,11 +7,11 @@ import Reveal from "./Reveal";
 
 const byId = (id: string) => projects.find((p) => p.id === id)!;
 // Visibility order: own projects, then work, then university projects (oldest last).
-// My own projects: the SQL Server lab and the best-looking site first, then BrickOps with its handbook and the two energy projects. The smaller cards hold the apps, the game and the study project.
-const featured = ["sql-reliability-lab", "so-whats-the-plan"].map(byId);
+// My own projects: the two SQL projects, BrickOps with its handbook, and the two energy projects. The smaller cards hold the other sites, the apps, the game and the study project.
+const featured = ["sql-reliability-lab", "query-clinic"].map(byId); // always side by side
 const brick = ["brickops", "brickops-handbook"].map(byId); // always side by side
 const energy = ["dk-power-watch", "dk-offshore-watch"].map(byId); // always side by side
-const ownMore = ["query-clinic", "rebite", "dinner-not-found", "witch-and-whiskers", "bestiary", "plantify"].map(byId);
+const ownMore = ["so-whats-the-plan", "dinner-not-found", "rebite", "witch-and-whiskers", "bestiary", "plantify"].map(byId);
 const work = ["self-service", "analytics"].map(byId);
 const more = ["self-service-docs", "eq-docs", "design"].map(byId);
 const study = ["ml-coursework", "viacalendar", "sep2", "sep1"].map(byId);
@@ -26,9 +26,9 @@ const FILTERS: [string, string][] = [
   ["docs", "Documentation"],
 ];
 
-// In two columns a pair (BrickOps, energy) must start in the left one. If it would not, the next single project moves in front of it, or the last one goes to the end.
+// In two columns a pair (SQL, BrickOps, energy) must start in the left one. If it would not, the next single project moves in front of it, or the last one goes to the end.
 function keepPairs(list: Project[]) {
-  const pairs = [brick, energy].filter((pair) => pair.every((p) => list.includes(p)));
+  const pairs = [featured, brick, energy].filter((pair) => pair.every((p) => list.includes(p)));
   const rest = list.filter((p) => !pairs.some((pair) => pair[1] === p));
   const out: Project[] = [];
   let last: Project | undefined;
