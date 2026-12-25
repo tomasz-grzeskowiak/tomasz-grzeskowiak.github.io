@@ -279,3 +279,6 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 ## v3.33 — The SQL projects together
 - Projects: SQL Server Reliability Lab and Query Clinic share the first row, and So, What’s the Plan? moves next to 404: Dinner not found.
 - So, What’s the Plan? is marked as work in progress on its card, its page and in the README.
+
+## v3.34 — Dinner not found: checked translations
+- 404: Dinner not found: how the page catches wrong amounts when Chrome translates a recipe, and 36 tests.
