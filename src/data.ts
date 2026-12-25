@@ -595,7 +595,7 @@ export const studies: Record<
     architecture: ["Open recipe collections", "Cleaning scripts in Python and TypeScript", "One name per ingredient", "Search in the browser", "GitHub Pages"],
     learning:
       "Test the idea before building on it. The limit was set first: 27 of 30 new sentences read perfectly. The dictionary got 24, and a small language model 26, for about 130 MB more to download. So the page does not ask anyone to trust free sentences. It suggests words and always shows its list. The wild card went the same way: it got 20 of 30 against a limit of 24 and stayed off the site until a second trial, with 30 new fridges, got 25.",
-    outcome: "Live and public on GitHub, in English and Polish, with every trial written down next to the code, also the failed ones. Every push runs 35 tests before the site is published.",
+    outcome: "Live and public on GitHub, in English and Polish, with every trial written down next to the code, also the failed ones. Every push runs 36 tests before the site is published.",
   },
   "so-whats-the-plan": {
     challenge:
@@ -1102,6 +1102,7 @@ export const deepDives: Record<string, DeepDive> = {
     engineering: [
       { title: "A trial before the page", body: "The sentences and their correct answers were written before the first run. On 30 new ones the dictionary found 91 of 97 ingredients and added nothing wrong, but six words were missing, so the result was 24 of 30." },
       { title: "A program that checks the AI", body: "Every dish must use each ingredient, take nothing from outside the fridge, have amounts like those in real recipes, and cook raw meat, fish and eggs. The check caught all 32 planted mistakes. Reading the 25 dishes it passed still showed two bad ones, such as barley that would stay hard." },
+      { title: "A translator that mixed up its spoons", body: "Chrome can translate a recipe into Polish, but “2 tsp salt” came back as two tablespoons: 39 of 208 teaspoon lines were wrong. Now the page writes units out in full first, then compares numbers and units with the original. A line that does not match stays in English." },
       { title: "Cleaning recipes written by hand", body: "Templates inside templates, ingredients without links, and dishes where everything is “optional”. A test fails when wiki markup is left in any of the 4,078 recipes." },
       { title: "A small index, loaded once", body: "The search index is about 130 kB compressed. The text of a recipe is downloaded only when it is opened, in files of 60 recipes." },
       { title: "Honest about missing things", body: "In 609 of 35,130 ingredient lines the program found nothing it knows. Such a line counts as missing, unless the recipe calls it optional. The page also says that it is not safe for allergies." },
@@ -1115,7 +1116,7 @@ export const deepDives: Record<string, DeepDive> = {
       ],
       links: ["pages", "data", "download"],
     },
-    testing: "35 tests run on the real recipes: what the parser reads, what the search finds, the advice on the error page, the check of the wild card, the Polish texts, what is remembered between visits, and that no recipe has lost its steps or its source. GitHub Actions runs them before every deployment.",
+    testing: "36 tests run on the real recipes: what the parser reads, what the search finds, the advice on the error page, the check of the wild card, the Polish texts, the amounts in a translated recipe, what is remembered between visits, and that no recipe has lost its steps or its source. GitHub Actions runs them before every deployment.",
     source: "Simplified view. The recipes and the saved cards are prepared once, ahead of time. The search runs in the visitor’s browser.",
   },
   "so-whats-the-plan": {
