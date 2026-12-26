@@ -285,3 +285,6 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 
 ## v3.35 — Company logos in Experience
 - Experience: company logos on the job cards. Omterra, with its earlier names Siemens Gamesa and Siemens Energy marked as "formerly", and Atos.
+
+## v3.36 — The rest of the logos
+- Experience: logos of the MSWiA Hospital, Kinesis and Neuron next to each job in the physiotherapy card, and of VIA University College at the return to university.

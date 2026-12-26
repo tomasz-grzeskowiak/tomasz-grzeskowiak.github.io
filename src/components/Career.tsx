@@ -38,11 +38,11 @@ function OrgLink({ name, url, lang }: { name: string; url?: string; lang?: strin
   );
 }
 
-type Logo = { src: string; name: string; width: number; height: number };
+type Logo = { src: string; name: string; width: number; height: number; plate?: string };
 
 // Company logos in their own colours, on a light plate in the dark theme. Earlier names of the company are smaller and marked as such.
 function Logos({ logos, former }: { logos: Logo[]; former?: Logo[] }) {
-  const img = (l: Logo) => <img key={l.src} src={`./logos/${l.src}.svg`} alt={`${l.name} logo`} width={l.width} height={l.height} />;
+  const img = (l: Logo) => <img key={l.src} src={`./logos/${l.src}`} alt={`${l.name} logo`} width={l.width} height={l.height} />;
   return (
     <div className="job-logos">
       <span className="job-logo-set">{logos.map(img)}</span>
@@ -126,6 +126,9 @@ export default function Career() {
               <b>Back to university in Denmark.</b> BEng Software Engineering at VIA University College, specialising in
               Machine Learning and AI Engineering.
             </span>
+            <span className="job-logo-set milestone-logo">
+              <img src="./logos/via.png" alt="VIA University College logo" width={111} height={36} />
+            </span>
           </Reveal>
         </li>
 
@@ -179,6 +182,11 @@ export default function Career() {
                     <p className="physio-org"><OrgLink name={r.org} url={r.url} lang={r.lang} /></p>
                     <p>{r.body}</p>
                   </div>
+                  {r.logo && (
+                    <span className={"job-logo-set physio-logo" + ("plate" in r.logo ? " plate-" + r.logo.plate : "")}>
+                      <img src={`./logos/${r.logo.src}`} alt={`${r.logo.name} logo`} width={r.logo.width} height={r.logo.height} />
+                    </span>
+                  )}
                 </li>
               ))}
             </ol>
