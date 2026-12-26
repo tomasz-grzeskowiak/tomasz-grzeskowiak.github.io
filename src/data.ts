@@ -1491,6 +1491,11 @@ export const internship = {
   company: "Omterra",
   url: "https://www.omterra.com/global/en/home.html",
   note: "(formerly Siemens Gamesa · Siemens Energy)",
+  logos: [{ src: "omterra", name: "Omterra", width: 116, height: 27 }],
+  formerLogos: [
+    { src: "siemens-gamesa", name: "Siemens Gamesa", width: 95, height: 16 },
+    { src: "siemens-energy", name: "Siemens Energy", width: 70, height: 24 },
+  ],
   place: "Vejle, Denmark",
   summary:
     "I build internal tools and automation on the Power Platform, with a strong focus on access, governance and documentation.",
@@ -1510,6 +1515,7 @@ export const dba = {
   title: "SQL Server Database Administrator",
   company: "Atos",
   url: "https://www.atos.ai/",
+  logos: [{ src: "atos", name: "Atos", width: 78, height: 26 }],
   place: "Bydgoszcz, Poland",
   also: "SQL Capacity Coordinator for the Achmea contract, 2020 — 2022",
   summary:

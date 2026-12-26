@@ -38,7 +38,20 @@ function OrgLink({ name, url, lang }: { name: string; url?: string; lang?: strin
   );
 }
 
-type Job = { when: string; type: string; title: string; company: string; url?: string; note?: string; place?: string; also?: string };
+type Logo = { src: string; name: string; width: number; height: number };
+
+// Company logos in their own colours, on a light plate in the dark theme. Earlier names of the company are smaller and marked as such.
+function Logos({ logos, former }: { logos: Logo[]; former?: Logo[] }) {
+  const img = (l: Logo) => <img key={l.src} src={`./logos/${l.src}.svg`} alt={`${l.name} logo`} width={l.width} height={l.height} />;
+  return (
+    <div className="job-logos">
+      <span className="job-logo-set">{logos.map(img)}</span>
+      {former && <span className="job-logo-set former"><i>formerly</i>{former.map(img)}</span>}
+    </div>
+  );
+}
+
+type Job = { when: string; type: string; title: string; company: string; url?: string; note?: string; place?: string; also?: string; logos?: Logo[]; formerLogos?: Logo[] };
 
 // The same header on every job: when and what kind of work, then the job title, then the employer.
 function JobHead({ job, live = false }: { job: Job; live?: boolean }) {
@@ -54,6 +67,7 @@ function JobHead({ job, live = false }: { job: Job; live?: boolean }) {
         {job.note && " " + job.note}
         {job.place && " · " + job.place}
       </p>
+      {job.logos && <Logos logos={job.logos} former={job.formerLogos} />}
       {job.also && <p className="job-also"><span>Also</span> {job.also}</p>}
     </div>
   );
