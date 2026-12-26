@@ -282,3 +282,6 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 
 ## v3.34 — Dinner not found: checked translations
 - 404: Dinner not found: how the page catches wrong amounts when Chrome translates a recipe, and 36 tests.
+
+## v3.35 — Company logos in Experience
+- Experience: company logos on the job cards. Omterra, with its earlier names Siemens Gamesa and Siemens Energy marked as "formerly", and Atos.
