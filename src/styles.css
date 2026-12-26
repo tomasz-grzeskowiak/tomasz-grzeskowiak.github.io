@@ -926,6 +926,12 @@ nav button.active { background: transparent; color: var(--accent-ink); }
 .career-hl .case-icon, .career-milestone .case-icon { margin: 0; flex-shrink: 0; width: 34px; height: 34px; }
 .career-milestone { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-radius: 16px; border: 1px dashed var(--border); color: var(--muted); font-size: 15px; line-height: 1.5; }
 .career-milestone b { color: var(--text); font-weight: 650; }
+.milestone-logo { flex-shrink: 0; margin-left: auto; }
+@media (max-width: 640px) {
+  .career-milestone { flex-wrap: wrap; }
+  .career-milestone > span:nth-child(2) { flex: 1 1 calc(100% - 48px); max-width: calc(100% - 48px); }
+  .milestone-logo { margin-left: 48px; }
+}
 .career-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .career-stats > div { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--border); background: color-mix(in srgb, var(--card-2) 75%, transparent); }
 .career-stats strong { font-size: 36px; font-weight: 750; line-height: 1; letter-spacing: -0.04em; color: var(--accent); white-space: nowrap; }
@@ -1747,4 +1753,12 @@ html:not([data-theme="light"]) .cert-feature { background: #1f2430; border-color
 .physio-roles strong { font-size: 16px; font-weight: 650; letter-spacing: -0.01em; }
 .physio-roles p { margin: 2px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); max-width: 720px; }
 .physio-roles p.physio-org { margin: 1px 0 6px; font-size: 14px; color: var(--text); opacity: 0.85; }
-@media (max-width: 640px) { .physio-roles li { grid-template-columns: 1fr; gap: 2px; } }
+.physio-roles li { grid-template-columns: 112px 1fr auto; }
+.physio-logo { align-self: start; }
+.physio-logo.plate-none { padding: 0; background: none; }
+.physio-logo.plate-blue, html[data-theme="light"] .physio-logo.plate-blue { padding: 5px 12px; border-radius: 10px; background: #2a6cb5; }
+@media (max-width: 640px) {
+  .physio-roles li { grid-template-columns: 1fr auto; gap: 8px 14px; align-items: center; }
+  .physio-roles li > div { grid-column: 1 / -1; grid-row: 2; }
+  .physio-logo { grid-column: 2; grid-row: 1; }
+}

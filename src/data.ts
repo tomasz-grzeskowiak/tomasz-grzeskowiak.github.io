@@ -1491,10 +1491,10 @@ export const internship = {
   company: "Omterra",
   url: "https://www.omterra.com/global/en/home.html",
   note: "(formerly Siemens Gamesa · Siemens Energy)",
-  logos: [{ src: "omterra", name: "Omterra", width: 116, height: 27 }],
+  logos: [{ src: "omterra.svg", name: "Omterra", width: 116, height: 27 }],
   formerLogos: [
-    { src: "siemens-gamesa", name: "Siemens Gamesa", width: 95, height: 16 },
-    { src: "siemens-energy", name: "Siemens Energy", width: 70, height: 24 },
+    { src: "siemens-gamesa.svg", name: "Siemens Gamesa", width: 95, height: 16 },
+    { src: "siemens-energy.svg", name: "Siemens Energy", width: 70, height: 24 },
   ],
   place: "Vejle, Denmark",
   summary:
@@ -1515,7 +1515,7 @@ export const dba = {
   title: "SQL Server Database Administrator",
   company: "Atos",
   url: "https://www.atos.ai/",
-  logos: [{ src: "atos", name: "Atos", width: 78, height: 26 }],
+  logos: [{ src: "atos.svg", name: "Atos", width: 78, height: 26 }],
   place: "Bydgoszcz, Poland",
   also: "SQL Capacity Coordinator for the Achmea contract, 2020 — 2022",
   summary:
@@ -1548,10 +1548,10 @@ export const physio = {
   summary:
     "Often several of these jobs at the same time. Hands-on therapy, much of it for people with neurological conditions: after strokes and with cerebral palsy, children included.",
   roles: [
-    { period: "2018 — 2019", title: "Physiotherapist", org: "Kinesis Rehabilitation Centre", url: "https://kinesis-osielsko.pl/", lang: "in Polish", body: "Physiotherapy and massage, one to one, for people with neurological conditions." },
-    { period: "2017 — 2019", title: "Physiotherapist", org: "MSWiA Hospital", url: "https://www.gov.pl/web/sp-wzoz-mswia-w-bydgoszczy/", lang: "in Polish", body: "Neurology and rehabilitation wards: physical therapy (laser, magnetic field, electrotherapy, ultrasound and more), exercise therapy one to one and in groups, massage by hand and with pneumatic compression, lymphatic drainage and hydrotherapy." },
+    { period: "2018 — 2019", title: "Physiotherapist", org: "Kinesis Rehabilitation Centre", logo: { src: "kinesis.webp", name: "Kinesis", width: 78, height: 32, plate: "blue" }, url: "https://kinesis-osielsko.pl/", lang: "in Polish", body: "Physiotherapy and massage, one to one, for people with neurological conditions." },
+    { period: "2017 — 2019", title: "Physiotherapist", org: "MSWiA Hospital", logo: { src: "mswia.png", name: "MSWiA Hospital", width: 36, height: 48, plate: "none" }, url: "https://www.gov.pl/web/sp-wzoz-mswia-w-bydgoszczy/", lang: "in Polish", body: "Neurology and rehabilitation wards: physical therapy (laser, magnetic field, electrotherapy, ultrasound and more), exercise therapy one to one and in groups, massage by hand and with pneumatic compression, lymphatic drainage and hydrotherapy." },
     { period: "2016 — 2019", title: "Physiotherapist and massage therapist", org: "Own practice (self-employed)", body: "Home visits in Bydgoszcz and the surrounding area: classic massage, lymphatic drainage and kinesio taping." },
-    { period: "2016 — 2017", title: "Physiotherapist and massage therapist", org: "Neuron Rehabilitation Centre", url: "https://osrodekneuron.pl/", body: "One-to-one therapy and massage for people with neurological conditions, mainly cerebral palsy and stroke, children included." },
+    { period: "2016 — 2017", title: "Physiotherapist and massage therapist", org: "Neuron Rehabilitation Centre", logo: { src: "neuron.png", name: "Neuron", width: 102, height: 30 }, url: "https://osrodekneuron.pl/", body: "One-to-one therapy and massage for people with neurological conditions, mainly cerebral palsy and stroke, children included." },
   ],
 };
 
