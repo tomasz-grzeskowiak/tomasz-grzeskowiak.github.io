@@ -34,7 +34,7 @@ export const projects: Project[] = [
     thumb: "covers/dkpower.svg",
     title: "Danish Power Watch",
     category: "Personal project · 2026 · Individual",
-    role: "Sole developer.",
+    role: "Author: concept, analysis, design and code, with AI support in coding.",
     description: "When is Danish electricity cleanest and cheapest tomorrow? A daily forecast that says when to charge the car or run the dishwasher.",
     tags: ["Python", "pandas", "scikit-learn", "Jupyter", "GitHub Actions"],
     color: "blue",
@@ -55,7 +55,7 @@ The project also includes an analysis of 2019–2025: West Denmark’s power got
     thumb: "covers/offshore.svg",
     title: "DK Offshore Watch",
     category: "Personal project · 2026 · Individual",
-    role: "Sole developer, with AI-assisted development.",
+    role: "Author: concept, analysis, design and code, with AI support in coding.",
     description: "At what wave height do the crew boats of Danish offshore wind farms stay in port? Measured from a year of public ship positions and wave data, and confirmed on another year.",
     tags: ["Python", "pandas", "DuckDB", "scikit-learn", "GitHub Actions"],
     color: "green",
@@ -75,7 +75,7 @@ The result: the share of boats out halves at a mean wave height of 1.46 m (95 % 
     thumb: "covers/sqllab.svg",
     title: "SQL Server Reliability Lab",
     category: "Personal project · 2026 · Individual",
-    role: "Sole developer, with AI-assisted development.",
+    role: "Author: concept, design and code, with AI support in coding.",
     description: "A SQL Server that is broken on purpose every night, recovered by a script and measured: how long was it down, and what was lost?",
     tags: ["SQL Server", "T-SQL", "Docker", "Python", "GitHub Actions", "Disaster recovery"],
     color: "blue",
@@ -95,7 +95,7 @@ In the first run on GitHub, three of the four failures cost no orders at all. Th
     thumb: "covers/queryclinic.svg",
     title: "Query Clinic",
     category: "Personal project · 2026 · Individual",
-    role: "Sole developer, with AI-assisted development.",
+    role: "Author: concept, design and code, with AI support in coding.",
     description: "Paste a T-SQL query and see what is wrong with it, why it matters and how to fix it. The query never leaves your browser.",
     tags: ["C#", ".NET", "WebAssembly", "T-SQL", "React", "TypeScript", "WebGPU"],
     color: "green",
@@ -118,7 +118,7 @@ AI has a small part, and that was measured. The plan was to let a language model
     thumb: "covers/dinner.svg",
     title: "404: Dinner not found",
     category: "Personal project · 2026 · Individual",
-    role: "Sole developer, with AI-assisted development.",
+    role: "Author: concept, design and code, with AI support in coding.",
     description: "Type what is in your fridge and see real recipes you can cook with it, or deal a wild card: one dish invented by AI and checked by a program. In English and Polish.",
     tags: ["React", "TypeScript", "Python", "Chrome built-in AI", "Vitest", "GitHub Actions"],
     color: "sand",
@@ -142,7 +142,7 @@ Below the real recipes you can deal a wild card: one dish invented by AI, kept a
     thumb: "covers/plan.webp",
     title: "So, What’s the Plan?",
     category: "Personal project · 2026 · Individual",
-    role: "Sole developer, with AI-assisted development.",
+    role: "Author: concept, design and code, with AI support in coding.",
     description: "A free evening in Aarhus and somebody to spend it with. The site plans two to four stops that are open and a short walk apart, on a map lit by the real sun.",
     tags: ["TypeScript", "Canvas", "OpenStreetMap", "Local LLM", "Vite", "GitHub Actions"],
     color: "purple",
@@ -163,7 +163,7 @@ Any stop can be swapped, and the times and the route follow. A plan can be share
     thumb: "covers/brickops.svg",
     title: "BrickOps",
     category: "Personal project · 2026 · Individual",
-    role: "Sole developer.",
+    role: "Author: concept, analysis, design and code, with AI support in coding.",
     description: "A project support kit for a manufacturing project: Excel, Power BI, governance and an interactive case study, all built on one dataset.",
     tags: ["Excel", "Power BI", "DAX", "Power Query", "Python", "React", "TypeScript", "Power Platform"],
     color: "purple",
@@ -183,7 +183,7 @@ Around that case sits the toolkit a project assistant uses every week: a 20-shee
     thumb: "covers/handbook.svg",
     title: "BrickOps Handbook",
     category: "Personal project · 2026 · Individual",
-    role: "Sole developer.",
+    role: "Author: structure, guides and code, with AI support in coding.",
     description: "The documentation of the BrickOps project: guides for three readers, and a reference generated from the Power BI model.",
     tags: ["MkDocs", "Markdown", "Python", "Power BI", "Mermaid", "GitHub Actions"],
     color: "blue",
@@ -205,7 +205,7 @@ It is a public example of the kind of documentation I write at work, where the s
     thumb: "covers/rebite.svg",
     title: "ReBite",
     category: "Personal project · 2026 · Individual",
-    role: "Sole developer.",
+    role: "Author: concept, design and code, with AI support in coding and artwork.",
     description: "A food diary for takeaway orders: what you ordered, whether you’d order it again and what to change next time. Installs on any phone.",
     tags: ["React", "TypeScript", "Supabase", "PostgreSQL", "PWA", "Tailwind CSS", "Vitest"],
     color: "sand",
@@ -242,7 +242,7 @@ It is a progressive web app in React and TypeScript on Supabase: Postgres with R
     thumb: "covers/witch-and-whiskers.webp",
     title: "Witch & Whiskers",
     category: "Personal project · 2026 · Individual",
-    role: "Sole developer and game designer, building with AI-assisted development.",
+    role: "Author: story, game design and code, with AI support in coding and artwork.",
     description: "A cosy turn-based roguelike in pixel art: a little witch and her cat chase a chaos creature through a cellar that changes every time. In English and Polish.",
     tags: ["JavaScript", "HTML Canvas", "Web Audio", "Python", "Pillow", "Playwright", "GitHub Actions"],
     color: "purple",
@@ -252,7 +252,7 @@ It is a progressive web app in React and TypeScript on Supabase: Postgres with R
     details:
       `The Little Witch, a witch in training, and her black cat Whiskers chase Grimble, a small chaos creature who stole the Family Grimoire, down into the magical cellar under the family kitchen. Every attempt builds nine floors from 22 themed rooms, with household monsters, seven bosses who talk back, a very vain mirror who guards the stairs, and nine strangers on the way down. When she falls, Whiskers spends one of his nine lives to bring her home, and she tries again a little stronger. A little lost mutt called Daffy wants his bone back, then moves into the kitchen and now and then runs down to help. Four endings decide where Grimble ends up: at the family table, back in his jar, as Keeper of the Cellar, or, in the secret one, given one of the cat's lives. A Daily Cellar gives everybody the same cellar each day, and the whole game switches between English and Polish.
 
-The game is plain JavaScript with no framework and no runtime dependencies, built into one HTML file of about 900 KB that also works offline. The rules live apart from the drawing and run in Node too, so a bot can play many attempts in seconds to check the balance, and a test builds 400 seeded routes to prove every floor can be finished. I designed the whole game, from the story and characters to the rules and the balance targets, and built it with AI-assisted development: I specified every feature, play-tested and reviewed every change, and set up the checks that keep it working. Most sprites start as AI-generated art that a Python pipeline turns into 32 px pixel art; Grimble, Professor Patchwork and the classic monsters are drawn in code. The game is for Elżbietka, my niece and goddaughter: the real little witch.`,
+The game is plain JavaScript with no framework and no runtime dependencies, built into one HTML file of about 900 KB that also works offline. The rules live apart from the drawing and run in Node too, so a bot can play many attempts in seconds to check the balance, and a test builds 400 seeded routes to prove every floor can be finished. I designed the whole game, from the story and characters to the rules and the balance targets, and developed it with AI support in coding: I specified every feature, play-tested and reviewed every change, and set up the checks that keep it working. Most sprites start as AI-generated art that a Python pipeline turns into 32 px pixel art; Grimble, Professor Patchwork and the classic monsters are drawn in code. The game is for Elżbietka, my niece and goddaughter: the real little witch.`,
   },
   {
     id: "bestiary",
@@ -261,7 +261,7 @@ The game is plain JavaScript with no framework and no runtime dependencies, buil
     thumb: "covers/bestiary.svg",
     title: "Bestiary for D&D 5e",
     category: "Personal project · 2026 · Individual",
-    role: "Sole developer.",
+    role: "Author: concept, design and code, with AI support in coding.",
     description: "A searchable reference of all 334 SRD monsters, classic stat blocks and an encounter builder.",
     tags: ["React", "TypeScript", "Vite", "Vitest", "GitHub Actions"],
     color: "sand",
@@ -552,7 +552,7 @@ export const studies: Record<
     solution:
       "Two numbers, one answer. Tomorrow’s day-ahead price is known from the power exchange; CO₂ is not, so a model forecasts it every evening after Energinet publishes its wind and solar forecast at 18:00. The dashboard ranks every hour on both, names the best three hours in a row and the worst ones, and explains in plain words why wind makes power cheap and clean at once and how good the forecast has been so far.",
     contribution:
-      "Built on my own: the API client with retries, the data store, one hourly price series across Energinet’s 2025 switch to 15-minute prices, the analysis, the model and its evaluation, the daily GitHub Action, the dashboard and 24 offline tests.",
+      "I am the author of the whole project: the API client with retries, the data store, one hourly price series across Energinet’s 2025 switch to 15-minute prices, the analysis, the model and its evaluation, the daily GitHub Action, the dashboard and 24 offline tests, with AI support in coding.",
     architecture: ["Energi Data Service API", "Daily GitHub Action", "Monthly CSV files", "Model retrained daily", "Dashboard on GitHub Pages"],
     learning:
       "With data that changes this fast, recent history beats more history: training on the last two years gave a better model than all years. And an honest score needs a split by time and features that only use what was known the evening before, checked by a test.",
@@ -575,7 +575,7 @@ export const studies: Record<
     solution:
       "One synthetic dataset and one calculation module generate every deliverable: an advanced Excel workbook, a Power BI report, a status report and governance pack, a steering committee deck, Power Platform designs and a case study website.",
     contribution:
-      "Built on my own: the scenario, the data generator and capacity model, the Excel and Power BI builds, the governance documents, the Power Platform designs, the AI workflow and the website.",
+      "I am the author of the whole project: the scenario, the data generator and capacity model, the Excel and Power BI builds, the governance documents, the Power Platform designs, the AI workflow and the website, with AI support in coding.",
     architecture: ["Python generator, seed 42", "Calculation module", "Excel workbook + Power BI", "Status report, governance and deck", "React case study site"],
     learning:
       "A figure is only useful if it means the same thing everywhere. Generating every file from one dataset, and testing the website's TypeScript port against the Python results, made that true.",
@@ -634,7 +634,7 @@ export const studies: Record<
     solution:
       "One MkDocs site with a guide per reader. Existing Markdown is published from where it lives, and the measure, table and report pages are generated from the Power BI project.",
     contribution:
-      "Built on my own: the structure, the guides, the Python code that converts and generates pages, the consistency checks and the deployment.",
+      "I am the author of the whole project: the structure, the guides, the Python code that converts and generates pages, the consistency checks and the deployment, with AI support in coding.",
     architecture: ["Markdown and Power BI project", "Python page generator", "MkDocs Material, strict build", "GitHub Pages"],
     learning:
       "Documentation is also a test. Putting the rules next to each other showed that two documents gave a different approval limit for change requests than the governance rule.",
@@ -645,7 +645,7 @@ export const studies: Record<
     solution:
       "A mobile-first diary: every order is a dish, a restaurant, a rating and a verdict, shown as favourites, restaurant pages and a searchable history, with your last verdict brought back when you log the same dish.",
     contribution:
-      "Built on my own: the idea, the data model and security policies, the React app, sign-in, tests and deployment. The chef artwork was generated with AI for the project.",
+      "I am the author of the whole project: the idea, the data model and security policies, the React app, sign-in, tests and deployment, with AI support in coding. The chef artwork was generated with AI for the project.",
     architecture: ["React + TypeScript PWA", "Supabase Auth: email link or code", "Postgres with Row Level Security", "Private photo storage", "Vercel"],
     learning:
       "An app installed on an iPhone home screen keeps its own storage, apart from Safari, so the sign-in link in an email logs you in to the wrong place. A one-time code typed into the app itself fixes it.",
@@ -667,7 +667,7 @@ export const studies: Record<
     solution:
       "A turn-based roguelike where nothing moves while you think: a cellar built anew from a seed on every attempt, a cat with a mind of his own, charm or hex sides for every spell that lead to four endings, a kitchen home base that keeps your progress, and a Daily Cellar that is the same for everybody.",
     contribution:
-      "Everything, on my own: the idea, the story and characters, the game design and the balance targets, a specification for every feature, and play-testing and review of every change. I also set up the quality checks: the route checker, the balance bot and the browser tests.",
+      "I am the author: the idea, the story and characters, the game design and the balance targets, a specification for every feature, and play-testing and review of every change, with AI support in coding and in making the artwork. I also set up the quality checks: the route checker, the balance bot and the browser tests.",
     architecture: ["Rules engine in JavaScript, also runs in Node", "Canvas drawing, texts and sound", "Python sprite and build tools", "One HTML file", "GitHub Pages"],
     learning:
       "Keeping the rules separate from the drawing pays off twice: the same code runs a balance bot in Node, and a route checker can prove that 400 random cellars can all be finished.",
@@ -678,7 +678,7 @@ export const studies: Record<
     solution:
       "A static React and TypeScript app: monster data is fetched once at build time into a typed JSON file, then searched, filtered and sorted in the browser, with a stat block page for every monster.",
     contribution:
-      "Built on my own, from the data script and the typed data model to the UI, tests, CI and deployment. It grew out of an earlier team-built prototype that loaded every monster from the API at run time.",
+      "I am the author of this version, from the data script and the typed data model to the UI, tests, CI and deployment, with AI support in coding. It grew out of an earlier team-built prototype that loaded every monster from the API at run time.",
     architecture: ["D&D 5e API", "Build-time data script", "Typed static JSON", "React + TypeScript UI", "GitHub Pages"],
     learning:
       "Moving data work to build time removes hundreds of run-time requests, makes the app instant and keeps builds and tests independent of an external API.",

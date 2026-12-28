@@ -299,3 +299,6 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 
 ## v3.39 — The plain address is always English
 - The site no longer remembers the last language: the plain address opens in English for everybody. Polish and Danish stay one click away, and links with `?lang=pl` or `?lang=da` work as before.
+
+## v3.40 — One wording for authorship
+- Every own project names the author and the AI support in the same way: on the project page, in the contribution card and in the README of its repository. Team projects keep the credit of the team.
