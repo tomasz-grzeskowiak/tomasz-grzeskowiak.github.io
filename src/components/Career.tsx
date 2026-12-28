@@ -5,6 +5,7 @@ import { dba, internship, physio } from "../data";
 import Reveal from "./Reveal";
 import CountUp from "./CountUp";
 import { iconFor } from "./icons";
+import { t, tx } from "../i18n";
 
 // A year marker on the timeline: pops in when scrolled into view and sticks while its card scrolls past.
 function Node({ label, live = false, small = false }: { label: string; live?: boolean; small?: boolean }) {
@@ -42,11 +43,11 @@ type Logo = { src: string; name: string; width: number; height: number; plate?: 
 
 // Company logos in their own colours, on a light plate in the dark theme. Earlier names of the company are smaller and marked as such.
 function Logos({ logos, former }: { logos: Logo[]; former?: Logo[] }) {
-  const img = (l: Logo) => <img key={l.src} src={`./logos/${l.src}`} alt={`${l.name} logo`} width={l.width} height={l.height} />;
+  const img = (l: Logo) => <img key={l.src} src={`./logos/${l.src}`} alt={t("{name} logo", { name: l.name })} width={l.width} height={l.height} />;
   return (
     <div className="job-logos">
       <span className="job-logo-set">{logos.map(img)}</span>
-      {former && <span className="job-logo-set former"><i>formerly</i>{former.map(img)}</span>}
+      {former && <span className="job-logo-set former"><i>{t("formerly")}</i>{former.map(img)}</span>}
     </div>
   );
 }
@@ -68,7 +69,7 @@ function JobHead({ job, live = false }: { job: Job; live?: boolean }) {
         {job.place && " · " + job.place}
       </p>
       {job.logos && <Logos logos={job.logos} former={job.formerLogos} />}
-      {job.also && <p className="job-also"><span>Also</span> {job.also}</p>}
+      {job.also && <p className="job-also"><span>{t("Also")}</span> {job.also}</p>}
     </div>
   );
 }
@@ -89,12 +90,12 @@ export default function Career() {
       <ol className="career-list">
         {/* Current role */}
         <li className="career-item">
-          <Node label="Now" live />
+          <Node label={t("Now")} live />
           <Reveal className="card career-card current">
             <div className="career-top">
               <JobHead job={internship} live />
               <a className="button now-link" href={internship.link}>
-                See the case study <ArrowRight size={15} />
+                {t("See the case study")}{" "}<ArrowRight size={15} />
               </a>
             </div>
             <p className="career-summary">{internship.summary}</p>
@@ -123,11 +124,10 @@ export default function Career() {
           <Reveal className="career-milestone">
             <span className="case-icon"><GraduationCap size={17} /></span>
             <span>
-              <b>Back to university in Denmark.</b> BEng Software Engineering at VIA University College, specialising in
-              Machine Learning and AI Engineering.
+              {tx("<b>Back to university in Denmark.</b> BEng Software Engineering at VIA University College, specialising in Machine Learning and AI Engineering.", { b: (w) => <b>{w}</b> })}
             </span>
             <span className="job-logo-set milestone-logo">
-              <img src="./logos/via.png" alt="VIA University College logo" width={111} height={36} />
+              <img src="./logos/via.png" alt={t("{name} logo", { name: "VIA University College" })} width={111} height={36} />
             </span>
           </Reveal>
         </li>
@@ -184,7 +184,7 @@ export default function Career() {
                   </div>
                   {r.logo && (
                     <span className={"job-logo-set physio-logo" + ("plate" in r.logo ? " plate-" + r.logo.plate : "")}>
-                      <img src={`./logos/${r.logo.src}`} alt={`${r.logo.name} logo`} width={r.logo.width} height={r.logo.height} />
+                      <img src={`./logos/${r.logo.src}`} alt={t("{name} logo", { name: r.logo.name })} width={r.logo.width} height={r.logo.height} />
                     </span>
                   )}
                 </li>

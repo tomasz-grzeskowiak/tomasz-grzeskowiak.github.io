@@ -2,6 +2,7 @@ import { ArrowUpRight, Lock } from "lucide-react";
 import type { MouseEvent } from "react";
 import type { Project } from "../data";
 import Art from "./Art";
+import { t } from "../i18n";
 
 // Moves a soft spotlight under the cursor.
 export function spotlight(e: MouseEvent<HTMLElement>) {
@@ -15,7 +16,7 @@ export default function ProjectCard({ p, large = false, variant, dim = false }: 
   return (
     <a className={`project card ${p.color}${v ? " " + v : ""}${p.thumb ? " has-thumb" : ""}${dim ? " dim" : ""}`} href={"#/project/" + p.id} onMouseMove={spotlight}>
       <div className="project-copy">
-        <span className="eyebrow">{p.category}</span>
+        <span className="eyebrow">{t(p.category)}</span>
         <h3>{p.title}</h3>
         <p>{p.description}</p>
         <div className="tags">
@@ -24,7 +25,7 @@ export default function ProjectCard({ p, large = false, variant, dim = false }: 
           ))}
         </div>
         <span className="read-more">
-          {p.privateCase ? <><Lock size={13} /> Anonymised case study</> : <>View case study</>}
+          {p.privateCase ? <><Lock size={13} />{" "}{t("Anonymised case study")}</> : <>{t("View case study")}</>}
         </span>
       </div>
       {p.thumb ? (
@@ -34,7 +35,7 @@ export default function ProjectCard({ p, large = false, variant, dim = false }: 
       )}
       {p.badge && <span className="badge"><span className="badge-dot" />{p.badge}</span>}
       <span className="corner"><ArrowUpRight size={18} /></span>
-      {p.draft && <span className="draft">Preview · details pending</span>}
+      {p.draft && <span className="draft">{t("Preview · details pending")}</span>}
     </a>
   );
 }

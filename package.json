@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run i18n && tsc --noEmit && vite build",
     "preview": "vite preview",
+    "i18n": "node scripts/i18n-check.cjs",
     "og": "node scripts/og-cards.cjs",
     "cv": "node cv/build.cjs && powershell -NoProfile -ExecutionPolicy Bypass -File cv/to-pdf.ps1 public/Tomasz_Grzeskowiak_CV.docx"
   },

@@ -288,3 +288,7 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 
 ## v3.36 — The rest of the logos
 - Experience: logos of the MSWiA Hospital, Kinesis and Neuron next to each job in the physiotherapy card, and of VIA University College at the return to university.
+
+## v3.37 — English, Polish and Danish
+- The whole site in Polish and Danish too, with a switcher in the top bar: pages, case studies, captions, technical details and the presentation. English stays the default. The choice is remembered, and a link with `?lang=pl` or `?lang=da` opens in that language.
+- `npm run i18n` checks that every text is translated, with the same numbers. The build runs it.

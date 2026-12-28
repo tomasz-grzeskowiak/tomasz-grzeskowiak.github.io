@@ -8,7 +8,7 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 
 // A small page for each project at /p/<id>/. Link previews (LinkedIn, Slack, Teams, messengers) never see the part
 // of a link after "#", so they read this page's title, description and picture (public/og/<id>.jpg, from
-// npm run og). A visitor is sent straight on to the project.
+// npm run og). A visitor is sent straight on to the project, in the language of the link (?lang=pl).
 function sharePages(): Plugin {
   return {
     name: 'share-pages',
@@ -37,7 +37,7 @@ function sharePages(): Plugin {
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="${esc(p.title)}: ${esc(p.category)}" />
 <meta name="twitter:card" content="summary_large_image" />
-<script>location.replace(${JSON.stringify(target)})</script>
+<script>location.replace('../../' + location.search + ${JSON.stringify(`#/project/${p.id}`)})</script>
 </head>
 <body><p><a href="${target}">${esc(p.title)}</a></p></body>
 </html>
@@ -48,4 +48,19 @@ function sharePages(): Plugin {
   };
 }
 
-export default defineConfig({ base: './', plugins: [react(), tailwindcss(), sharePages()] });
+// main.tsx loads the language before the app, so the browser would learn about the app's file late. This asks for it at once.
+function preloadApp(): Plugin {
+  return {
+    name: 'preload-app',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, ctx) {
+        const app = Object.values(ctx.bundle ?? {}).find((f) => f.type === 'chunk' && f.facadeModuleId?.endsWith('/src/App.tsx'));
+        return app ? [{ tag: 'link', attrs: { rel: 'modulepreload', crossorigin: true, href: `./${app.fileName}` }, injectTo: 'head' as const }] : [];
+      },
+    },
+  };
+}
+
+export default defineConfig({ base: './', plugins: [react(), tailwindcss(), sharePages(), preloadApp()] });

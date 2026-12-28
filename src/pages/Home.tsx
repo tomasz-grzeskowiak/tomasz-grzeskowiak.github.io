@@ -1,17 +1,18 @@
 import { ArrowRight, Download, Play } from "lucide-react";
 import { profile, projects } from "../data";
 import Reveal from "../components/Reveal";
+import { t, tn } from "../i18n";
 
 // What I do: the four areas under the hero.
 const areas = [
-  ["Data engineering", "Databases and pipelines that hold up in production.", "SQL Server, Azure SQL, DuckDB, SSIS"],
-  ["Automation", "Self-service tools and scheduled jobs that remove manual work.", "Power Platform, GitHub Actions"],
-  ["Machine learning", "Forecasts and models, from raw data to honest evaluation.", "scikit-learn, pandas, Jupyter"],
-  ["Dashboards", "Reports each audience can read at a glance.", "Power BI, React"],
+  [t("Data engineering"), t("Databases and pipelines that hold up in production."), "SQL Server, Azure SQL, DuckDB, SSIS"],
+  [t("Automation"), t("Self-service tools and scheduled jobs that remove manual work."), "Power Platform, GitHub Actions"],
+  [t("Machine learning"), t("Forecasts and models, from raw data to honest evaluation."), "scikit-learn, pandas, Jupyter"],
+  [t("Dashboards"), t("Reports each audience can read at a glance."), "Power BI, React"],
 ];
 const timeline = [
-  ["Now", "Digitalization Developer", "Omterra"],
-  ["2024", "Software Engineering", "VIA University College"],
+  [t("Now"), t("Digitalization Developer"), "Omterra"],
+  ["2024", t("Software Engineering"), "VIA University College"],
   ["2019", "SQL Server DBA", "Atos"],
 ];
 const covers = ["brickops", "rebite", "offshore"];
@@ -23,7 +24,7 @@ export default function Home() {
   const links = [
     ["GitHub", profile.github],
     ["LinkedIn", profile.linkedin],
-    ["Email", profile.email && "mailto:" + profile.email],
+    [t("Email"), profile.email && "mailto:" + profile.email],
   ].filter((l): l is [string, string] => Boolean(l[1]));
   return (
     <>
@@ -34,19 +35,18 @@ export default function Home() {
             <span className="line"><span style={{ ["--i" as string]: 1 }}>Grześkowiak</span></span>
           </h1>
           <Reveal delay={0.1}>
-            <p className="ed-role">Software Engineer, specialising in Machine Learning &amp; AI Engineering</p>
-            <p className="ed-edu">BEng Software Engineering<i>·</i>VIA University College</p>
+            <p className="ed-role">{t("Software Engineer, specialising in Machine Learning & AI Engineering")}</p>
+            <p className="ed-edu">{t("BEng Software Engineering")}<i>·</i>VIA University College</p>
             <p className="ed-lead">
-              Digitalization Developer at Omterra (formerly Siemens Gamesa · Siemens Energy), with three years of enterprise
-              IT behind me as a SQL Server DBA. I build reliable data and automation for wind energy.
+              {t("Digitalization Developer at Omterra (formerly Siemens Gamesa · Siemens Energy), with three years of enterprise IT behind me as a SQL Server DBA. I build reliable data and automation for wind energy.")}
             </p>
             <div className="ed-actions">
               <a className="button primary" href="#/projects">
-                See my work <ArrowRight size={16} />
+                {t("See my work")}{" "}<ArrowRight size={16} />
               </a>
               {profile.cv && (
                 <a className="button" href={profile.cv} download="Tomasz_Grzeskowiak_CV.pdf">
-                  <Download size={16} /> Download CV
+                  <Download size={16} />{" "}{t("Download CV")}
                 </a>
               )}
             </div>
@@ -66,11 +66,11 @@ export default function Home() {
           </Reveal>
         </div>
         <Reveal delay={0.05} className="ed-photo">
-          <img src="./portrait.webp" alt="Portrait of Tomasz Grześkowiak" />
+          <img src="./portrait.webp" alt={t("Portrait of Tomasz Grześkowiak")} />
         </Reveal>
       </section>
 
-      <section id="what-i-do" className="ed-areas" aria-label="What I do">
+      <section id="what-i-do" className="ed-areas" aria-label={t("What I do")}>
         {areas.map(([title, text, tools], i) => (
           <Reveal key={title} delay={i * 0.06} className="ed-area">
             <i>{String(i + 1).padStart(2, "0")}</i>
@@ -83,8 +83,8 @@ export default function Home() {
 
       <section id="selected-work" className="ed-work">
         <div className="ed-head">
-          <h2>Selected work</h2>
-          <p>Crew boats and waves, a database that is broken on purpose and an evening in Aarhus. All {projects.length} are on the projects page.</p>
+          <h2>{t("Selected work")}</h2>
+          <p>{t("Crew boats and waves, a database that is broken on purpose and an evening in Aarhus. All {n} are on the projects page.", { n: projects.length })}</p>
         </div>
         <div className="explore-grid">
           {picks.map((p, i) => (
@@ -97,7 +97,7 @@ export default function Home() {
                   <span className="eyebrow">{p.badge}</span>
                   <h3>{p.title}</h3>
                   <p>{p.description}</p>
-                  <span className="explore-link">View the case study <ArrowRight size={15} /></span>
+                  <span className="explore-link">{t("View the case study")}{" "}<ArrowRight size={15} /></span>
                 </div>
               </a>
             </Reveal>
@@ -110,25 +110,24 @@ export default function Home() {
           <div className="ed-case-shot">
             <picture>
               <source srcSet="./shots/ww-play-still.webp" media="(prefers-reduced-motion: reduce)" />
-              <img className="pixel" src="./shots/ww-play.webp" alt="Witch & Whiskers being played: the little witch and her cat fight jam jars in the cellar" width={480} height={480} loading="lazy" />
+              <img className="pixel" src="./shots/ww-play.webp" alt={t("Witch & Whiskers being played: the little witch and her cat fight jam jars in the cellar")} width={480} height={480} loading="lazy" />
             </picture>
           </div>
           <div className="ed-case-copy">
-            <small>PLAY IN THE BROWSER · OWN PROJECT</small>
-            <h2>Witch &amp; Whiskers — a cellar that is never the same twice.</h2>
+            <small>{t("PLAY IN THE BROWSER · OWN PROJECT")}</small>
+            <h2>{t("Witch & Whiskers — a cellar that is never the same twice.")}</h2>
             <p>
-              A cosy pixel-art game in a single HTML file. Every attempt builds nine new floors from 22 rooms, and a test
-              builds hundreds of routes to prove that every floor can be finished.
+              {t("A cosy pixel-art game in a single HTML file. Every attempt builds nine new floors from 22 rooms, and a test builds hundreds of routes to prove that every floor can be finished.")}
             </p>
-            <span className="ed-case-link">See the game and how it is made <ArrowRight size={15} /></span>
+            <span className="ed-case-link">{t("See the game and how it is made")}{" "}<ArrowRight size={15} /></span>
           </div>
         </a>
       </Reveal>
 
       <section id="explore" className="ed-explore">
         <div className="ed-head">
-          <h2>Find out more</h2>
-          <p>Projects, my experience and CV, and the story behind it all.</p>
+          <h2>{t("Find out more")}</h2>
+          <p>{t("Projects, my experience and CV, and the story behind it all.")}</p>
         </div>
         <div className="explore-grid">
           <Reveal className="explore-wrap">
@@ -139,10 +138,10 @@ export default function Home() {
                 ))}
               </div>
               <div className="explore-copy">
-                <span className="eyebrow">{projects.length} projects</span>
-                <h3>Projects</h3>
-                <p>Manufacturing support, a food diary app, a pixel-art game, energy forecasts, enterprise tools and university systems.</p>
-                <span className="explore-link">See all projects <ArrowRight size={15} /></span>
+                <span className="eyebrow">{tn(projects.length, "{n} project|{n} projects")}</span>
+                <h3>{t("Projects")}</h3>
+                <p>{t("Manufacturing support, a food diary app, a pixel-art game, energy forecasts, enterprise tools and university systems.")}</p>
+                <span className="explore-link">{t("See all projects")}{" "}<ArrowRight size={15} /></span>
               </div>
             </a>
           </Reveal>
@@ -158,10 +157,10 @@ export default function Home() {
                 ))}
               </div>
               <div className="explore-copy">
-                <span className="eyebrow">CV and experience</span>
-                <h3>Experience</h3>
-                <p>Download my CV, then see my work history, education and certificates.</p>
-                <span className="explore-link">Experience and CV <ArrowRight size={15} /></span>
+                <span className="eyebrow">{t("CV and experience")}</span>
+                <h3>{t("Experience")}</h3>
+                <p>{t("Download my CV, then see my work history, education and certificates.")}</p>
+                <span className="explore-link">{t("Experience and CV")}{" "}<ArrowRight size={15} /></span>
               </div>
             </a>
           </Reveal>
@@ -170,13 +169,13 @@ export default function Home() {
               <div className="explore-art story-frame" aria-hidden="true">
                 <img src="./portrait.webp" alt="" />
                 <span className="sf-play"><Play size={20} fill="currentColor" /></span>
-                <span className="sf-caption">My story · 9 chapters</span>
+                <span className="sf-caption">{t("My story · 9 chapters")}</span>
               </div>
               <div className="explore-copy">
-                <span className="eyebrow">Presentation</span>
-                <h3>About me</h3>
-                <p>From biotechnology and physiotherapy to software: a short presentation, and who I am outside work.</p>
-                <span className="explore-link">Watch my story <ArrowRight size={15} /></span>
+                <span className="eyebrow">{t("Presentation")}</span>
+                <h3>{t("About me")}</h3>
+                <p>{t("From biotechnology and physiotherapy to software: a short presentation, and who I am outside work.")}</p>
+                <span className="explore-link">{t("Watch my story")}{" "}<ArrowRight size={15} /></span>
               </div>
             </a>
           </Reveal>

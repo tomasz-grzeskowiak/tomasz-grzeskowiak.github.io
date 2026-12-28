@@ -8,15 +8,17 @@ import About from "./pages/About";
 import Projects from "./pages/Projects";
 import Experience from "./pages/Experience";
 import Contact from "./components/Contact";
+import LangSwitch from "./components/LangSwitch";
+import { t } from "./i18n";
 
 // Entries starting with "#/" are pages; "contact" scrolls to the contact card at the end of every page.
 const nav = [
-  ["#/projects", "Projects"],
-  ["#/experience", "Experience"],
-  ["#/about", "About me"],
-  ["contact", "Contact"],
+  ["#/projects", t("Projects")],
+  ["#/experience", t("Experience")],
+  ["#/about", t("About me")],
+  ["contact", t("Contact")],
 ];
-const titles: Record<string, string> = { "#/projects": "Projects", "#/experience": "Experience and CV", "#/about": "About me" };
+const titles: Record<string, string> = { "#/projects": t("Projects"), "#/experience": t("Experience and CV"), "#/about": t("About me") };
 const isPage = (id: string) => id.startsWith("#/");
 
 function readRoute() {
@@ -73,7 +75,7 @@ export default function App() {
       ? `${detail.title} — ${profile.name}`
       : titles[route]
         ? `${titles[route]} — ${profile.name}`
-        : `${profile.name} — Software Engineer, Data & AI`;
+        : `${profile.name} — ${t("Software Engineer, Data & AI")}`;
   }, [detail, route]);
 
   const jump = (id: string) => {
@@ -92,8 +94,8 @@ export default function App() {
       <div className="progress-bar" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
       <header className={scrolled ? "scrolled" : ""}>
         <div className="header-inner">
-          <a className="brand ed-brand" href="#/" aria-label="Tomasz Grześkowiak, home">Tomasz Grześkowiak</a>
-          <nav className={"topnav" + (menu ? " open" : "")} aria-label="Main">
+          <a className="brand ed-brand" href="#/" aria-label={t("Tomasz Grześkowiak, home")}>Tomasz Grześkowiak</a>
+          <nav className={"topnav" + (menu ? " open" : "")} aria-label={t("Main")}>
             {nav.map(([id, label]) => (
               <button key={id} className={section === id ? "active" : ""} onClick={() => jump(id)}>
                 {label}
@@ -104,15 +106,16 @@ export default function App() {
             <div className="header-social">
               {profile.github && <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github /></a>}
               {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin /></a>}
-              {profile.email && <a href={"mailto:" + profile.email} aria-label="Email"><Mail size={19} /></a>}
+              {profile.email && <a href={"mailto:" + profile.email} aria-label={t("Email")}><Mail size={19} /></a>}
             </div>
-            <button className="icon-btn theme-btn" aria-label="Toggle color theme" onClick={() => {
+            <LangSwitch />
+            <button className="icon-btn theme-btn" aria-label={t("Toggle color theme")} onClick={() => {
               try { localStorage.setItem("theme-v2", light ? "dark" : "light"); } catch { /* storage unavailable */ }
               setLight(!light);
             }}>
               {light ? <Moon size={18} /> : <Sun size={18} />}
             </button>
-            <button className="icon-btn mobile-menu" aria-label="Toggle navigation" onClick={() => setMenu(!menu)}>
+            <button className="icon-btn mobile-menu" aria-label={t("Toggle navigation")} onClick={() => setMenu(!menu)}>
               {menu ? <X size={19} /> : <Menu size={19} />}
             </button>
           </div>
@@ -132,8 +135,8 @@ export default function App() {
           <ProjectPage key={detail.id} p={detail} />
         ) : (
           <div className="not-found">
-            <h1>Page not found.</h1>
-            <a className="button" href="#/">Return home</a>
+            <h1>{t("Page not found.")}</h1>
+            <a className="button" href="#/">{t("Return home")}</a>
           </div>
         )}
         {(home || titles[route] || detail) && <Contact />}
@@ -142,7 +145,7 @@ export default function App() {
       <button
         type="button"
         className={"to-top" + (progress > 0.06 && progress < 0.97 ? " show" : "")}
-        aria-label="Back to top"
+        aria-label={t("Back to top")}
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       >
         <svg viewBox="0 0 44 44" className="to-top-ring" aria-hidden="true">
@@ -156,9 +159,9 @@ export default function App() {
         <div className="footer-top">
           <div>
             <a className="brand ed-brand" href="#/">Tomasz Grześkowiak</a>
-            <p>Software engineering, data and AI. Based in Horsens, Denmark.</p>
+            <p>{t("Software engineering, data and AI. Based in Horsens, Denmark.")}</p>
           </div>
-          <nav className="footer-nav" aria-label="Footer">
+          <nav className="footer-nav" aria-label={t("Footer")}>
             {nav.map(([id, label]) => (
               <button key={id} onClick={() => jump(id)}>{label}</button>
             ))}
@@ -166,14 +169,14 @@ export default function App() {
           <div className="footer-social">
             {profile.github && <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github /></a>}
             {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin /></a>}
-            {profile.email && <a href={"mailto:" + profile.email} aria-label="Email"><Mail size={18} /></a>}
+            {profile.email && <a href={"mailto:" + profile.email} aria-label={t("Email")}><Mail size={18} /></a>}
           </div>
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} {profile.name}</span>
-          <span>Built with React, TypeScript & Vite</span>
+          <span>{t("Built with React, TypeScript & Vite")}</span>
           <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-            Back to top <ArrowUp size={14} />
+            {t("Back to top")}{" "}<ArrowUp size={14} />
           </button>
         </div>
       </footer>

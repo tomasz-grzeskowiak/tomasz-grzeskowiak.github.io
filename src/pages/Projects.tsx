@@ -1,14 +1,15 @@
 import SectionHead from "../components/SectionHead";
-import Underline from "../components/Underline";
 import ProjectsGrid from "../components/ProjectsGrid";
+import { underlined } from "../components/Underline";
+import { t } from "../i18n";
 
 export default function Projects() {
   return (
     <section id="work" className="page-top">
       <SectionHead
-        eyebrow="PROJECTS"
-        title={<>Things I’ve <Underline>built</Underline>.</>}
-        note="My own projects first, then work from industry and university systems."
+        eyebrow={t("PROJECTS")}
+        title={underlined("Things I’ve <u>built</u>.")}
+        note={t("My own projects first, then work from industry and university systems.")}
       />
       <ProjectsGrid />
     </section>

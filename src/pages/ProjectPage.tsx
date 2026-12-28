@@ -7,24 +7,25 @@ import { iconFor } from "../components/icons";
 import Art from "../components/Art";
 import Reveal from "../components/Reveal";
 import { archIcon } from "../components/icons";
+import { lang, t } from "../i18n";
 
 // Copies the project's share link (/p/<id>/), which shows the project's own title and picture in link previews.
 function ShareLink({ id }: { id: string }) {
   const [copied, setCopied] = useState(false);
-  const url = new URL(`p/${id}/`, location.href.split("#")[0]).href;
+  const url = new URL(`p/${id}/${lang === "en" ? "" : "?lang=" + lang}`, location.origin + location.pathname).href;
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.prompt("Copy this link:", url);
+      window.prompt(t("Copy this link:"), url);
     }
   };
   return (
     <button type="button" className="button repo-link share-link" onClick={copy} title={url}>
       {copied ? <Check size={15} /> : <Link2 size={15} />}
-      <span aria-live="polite">{copied ? "Link copied" : "Copy link to share"}</span>
+      <span aria-live="polite">{copied ? t("Link copied") : t("Copy link to share")}</span>
     </button>
   );
 }
@@ -38,20 +39,20 @@ export default function ProjectPage({ p }: { p: Project }) {
   const next = projects[(i + 1) % projects.length];
   const related = p.related && projects.find((x) => x.id === p.related!.id);
   const cards = [
-    { h: "The challenge", b: s.challenge, I: Target },
-    { h: "The solution", b: s.solution, I: Lightbulb },
-    { h: "My contribution", b: s.contribution, I: UserRound, wide: true },
-    { h: "Outcome", b: s.outcome, I: Flag },
-    { h: "Key learnings", b: s.learning, I: GraduationCap },
+    { h: t("The challenge"), b: s.challenge, I: Target },
+    { h: t("The solution"), b: s.solution, I: Lightbulb },
+    { h: t("My contribution"), b: s.contribution, I: UserRound, wide: true },
+    { h: t("Outcome"), b: s.outcome, I: Flag },
+    { h: t("Key learnings"), b: s.learning, I: GraduationCap },
   ];
 
   return (
     <>
-      <a className="back" href="#/projects"><ArrowLeft size={17} /> All projects</a>
+      <a className="back" href="#/projects"><ArrowLeft size={17} />{" "}{t("All projects")}</a>
 
       <Reveal className={"card detail " + p.color}>
         <div>
-          <span className="eyebrow">{p.category}</span>
+          <span className="eyebrow">{t(p.category)}</span>
           <h1>{p.title}</h1>
           <p>{p.description}</p>
           <div className="tags">
@@ -63,12 +64,12 @@ export default function ProjectPage({ p }: { p: Project }) {
           <div className="repo-links">
               {p.demo && (
                 <a className="button primary repo-link" href={p.demo} target="_blank" rel="noopener noreferrer">
-                  <Globe /> Open the live demo <ArrowUpRight size={15} />
+                  <Globe />{" "}{t("Open the live demo")}{" "}<ArrowUpRight size={15} />
                 </a>
               )}
               {p.repo && (
                 <a className={"button repo-link" + (p.demo ? "" : " primary")} href={p.repo} target="_blank" rel="noopener noreferrer">
-                  <Github /> View the code on GitHub <ArrowUpRight size={15} />
+                  <Github />{" "}{t("View the code on GitHub")}{" "}<ArrowUpRight size={15} />
                 </a>
               )}
               <ShareLink id={p.id} />
@@ -83,11 +84,11 @@ export default function ProjectPage({ p }: { p: Project }) {
 
       <Reveal className="facts">
         {[
-          ["Type", p.category.split(" · ")[0]],
-          ["Year", (p.category.match(/20\d\d/) || ["—"])[0]],
-          ["Team", /Group/.test(p.category) ? "Group project" : /Pair/.test(p.category) ? "Pair project" : /Individual/.test(p.category) ? "Individual" : "—"],
-          ["Role", (p.role || "Team member").replace(/\.$/, "")],
-          ["Stack", p.tags.slice(0, 3).join(", ")],
+          [t("Type"), t(p.category).split(" · ")[0]],
+          [t("Year"), (p.category.match(/20\d\d/) || ["—"])[0]],
+          [t("Team"), /Group/.test(p.category) ? t("Group project") : /Pair/.test(p.category) ? t("Pair project") : /Individual/.test(p.category) ? t("Individual") : "—"],
+          [t("Role"), (p.role || t("Team member")).replace(/\.$/, "")],
+          [t("Stack"), p.tags.slice(0, 3).join(", ")],
         ].filter(([, v]) => v && v !== "—").map(([k, v]) => (
           <div key={k} className="fact"><span>{k}</span><strong>{v}</strong></div>
         ))}
@@ -96,7 +97,7 @@ export default function ProjectPage({ p }: { p: Project }) {
       {p.wip && (
         <Reveal className="notice">
           <Hammer size={16} />
-          <span><strong>Work in progress.</strong> {p.wip}</span>
+          <span><strong>{t("Work in progress.")}</strong> {p.wip}</span>
         </Reveal>
       )}
 
@@ -110,13 +111,13 @@ export default function ProjectPage({ p }: { p: Project }) {
       {p.privateCase && (
         <Reveal className="notice">
           <Lock size={16} />
-          Anonymised case study. Illustrations are conceptual; no internal code, screenshots, data or configuration are included.
+          {t("Anonymised case study. Illustrations are conceptual; no internal code, screenshots, data or configuration are included.")}
         </Reveal>
       )}
 
       <Reveal className="card detail-body">
-        <span className="eyebrow">OVERVIEW</span>
-        <h2>Project overview</h2>
+        <span className="eyebrow">{t("OVERVIEW")}</span>
+        <h2>{t("Project overview")}</h2>
         {p.details.split("\n\n").map((para, i) => (
           <p key={i} className="lead">{para}</p>
         ))}
@@ -124,8 +125,8 @@ export default function ProjectPage({ p }: { p: Project }) {
 
       {g && (
         <Reveal className="card gallery-card">
-          <span className="eyebrow">{g.eyebrow ?? "INSIDE THE APP"}</span>
-          <h2>{g.title ?? "Screenshots"}</h2>
+          <span className="eyebrow">{g.eyebrow ?? t("INSIDE THE APP")}</span>
+          <h2>{g.title ?? t("Screenshots")}</h2>
           <p className="small">{g.note}</p>
           <div className="gallery">
             {g.shots.map((sh) => (
@@ -150,15 +151,15 @@ export default function ProjectPage({ p }: { p: Project }) {
       {dd && (
         <>
           <Reveal className="card arch-card">
-            <span className="eyebrow">SYSTEM</span>
-            <h2>How it fits together</h2>
+            <span className="eyebrow">{t("SYSTEM")}</span>
+            <h2>{t("How it fits together")}</h2>
             <SystemDiagram diagram={dd.diagram} color={p.color} />
-            <p className="small">{dd.source ?? "Simplified view of the delivered system, based on the project report."}</p>
+            <p className="small">{dd.source ?? t("Simplified view of the delivered system, based on the project report.")}</p>
           </Reveal>
 
           <Reveal className="card dd-card">
-            <span className="eyebrow">THE PRODUCT</span>
-            <h2>What it does</h2>
+            <span className="eyebrow">{t("THE PRODUCT")}</span>
+            <h2>{t("What it does")}</h2>
             <div className="feature-list">
               {dd.features.map((f) => {
                 const I = iconFor(f.icon);
@@ -176,21 +177,21 @@ export default function ProjectPage({ p }: { p: Project }) {
           </Reveal>
 
           <Reveal className="card dd-card">
-            <span className="eyebrow">UNDER THE HOOD</span>
-            <h2>Engineering highlights</h2>
+            <span className="eyebrow">{t("UNDER THE HOOD")}</span>
+            <h2>{t("Engineering highlights")}</h2>
             <ol className="eng-list">
               {dd.engineering.map((e, k) => (
                 <li key={e.title}>
                   <span className="eng-num">{String(k + 1).padStart(2, "0")}</span>
                   <div>
-                    <h3>{e.title} {e.mine && <span className="mine">My part</span>}</h3>
+                    <h3>{e.title} {e.mine && <span className="mine">{t("My part")}</span>}</h3>
                     <p>{e.body}</p>
                   </div>
                 </li>
               ))}
             </ol>
             {dd.testing && (
-              <p className="testing"><strong>Testing.</strong> {dd.testing}</p>
+              <p className="testing"><strong>{t("Testing.")}</strong> {dd.testing}</p>
             )}
           </Reveal>
         </>
@@ -208,8 +209,8 @@ export default function ProjectPage({ p }: { p: Project }) {
 
       {!dd && (
       <Reveal className="card arch-card">
-        <span className="eyebrow">ARCHITECTURE</span>
-        <h2>At a glance</h2>
+        <span className="eyebrow">{t("ARCHITECTURE")}</span>
+        <h2>{t("At a glance")}</h2>
         <ol className="architecture">
           {s.architecture.map((node, k) => {
             const Icon = archIcon(node);
@@ -218,7 +219,7 @@ export default function ProjectPage({ p }: { p: Project }) {
                 <span className="arch-node">
                   <span className="arch-icon"><Icon size={20} strokeWidth={1.6} /></span>
                   <span className="arch-index">{String(k + 1).padStart(2, "0")}</span>
-                  <span className="arch-label">{node}</span>
+                  <span className="arch-label">{t(node)}</span>
                 </span>
                 {k < s.architecture.length - 1 && <ArrowRight className="arch-arrow" size={16} />}
               </li>
@@ -226,22 +227,22 @@ export default function ProjectPage({ p }: { p: Project }) {
           })}
         </ol>
         <p className="small">
-          {p.privateCase ? "Conceptual architecture only." : "Simplified conceptual architecture; team work is credited separately."}
+          {p.privateCase ? t("Conceptual architecture only.") : t("Simplified conceptual architecture; team work is credited separately.")}
         </p>
       </Reveal>
       )}
 
-      <nav className="pager" aria-label="More projects">
+      <nav className="pager" aria-label={t("More projects")}>
         <a href={"#/project/" + prev.id} className={"card pager-card " + prev.color}>
           {prev.thumb && <img src={`./${prev.thumb}`} alt="" loading="lazy" />}
           <div>
-            <span className="eyebrow"><ArrowLeft size={12} /> Previous</span>
+            <span className="eyebrow"><ArrowLeft size={12} />{" "}{t("Previous")}</span>
             <strong>{prev.title}</strong>
           </div>
         </a>
         <a href={"#/project/" + next.id} className={"card pager-card right " + next.color}>
           <div>
-            <span className="eyebrow">Next <ArrowRight size={12} /></span>
+            <span className="eyebrow">{t("Next")}{" "}<ArrowRight size={12} /></span>
             <strong>{next.title}</strong>
           </div>
           {next.thumb && <img src={`./${next.thumb}`} alt="" loading="lazy" />}

@@ -67,6 +67,7 @@ Every project has its own page with the problem, the solution, my part, a system
 React 19 · TypeScript · Vite · Tailwind CSS 4 · Motion · Lucide icons · Newsreader, Inter and JetBrains Mono fonts.
 
 - **One data file.** All content lives in [`src/data.ts`](src/data.ts): profile, experience, skills, projects, case studies, galleries and deep dives. Adding a project means adding data, not markup.
+- **Three languages.** English is the source, and [`src/i18n/pl.json`](src/i18n/pl.json) and [`da.json`](src/i18n/da.json) hold the Polish and Danish texts, keyed by the English ones. Only the chosen language is downloaded. `npm run i18n`, part of the build, stops on a missing translation or a number that differs.
 - **Hash routing.** `#/`, `#/projects`, `#/experience`, `#/about` and `#/project/<id>`, so every page works on GitHub Pages without a server and can be linked directly.
 - **Share pages.** Link previews (LinkedIn, Slack, Teams, messengers) never see the part of a link after `#`, so a small Vite plugin in [`vite.config.ts`](vite.config.ts) writes a page for every project at `/p/<id>/` with its own title, description and preview picture, and sends visitors on to the project. The **Copy link to share** button on a project page copies that link.
 - **Static and fast.** No backend and no tracking. Images are WebP, covers are hand-made SVG. The serif font is cut down to the weights and letters the site uses ([`scripts/subset-fonts.py`](scripts/subset-fonts.py)), so a first visit loads about 160 KB of fonts instead of 430 KB, and the text looks the same.
@@ -83,6 +84,7 @@ npm install
 npm run dev       # development server
 npm run build     # type check and production build in dist/
 npm run preview   # serve the production build
+npm run i18n      # check the Polish and Danish texts
 npm run og        # redraw the link preview pictures in public/og/ (uses Microsoft Edge)
 ```
 

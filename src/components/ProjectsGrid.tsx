@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "../data";
 import ProjectCard from "./ProjectCard";
 import Reveal from "./Reveal";
+import { t, tn } from "../i18n";
 
 const byId = (id: string) => projects.find((p) => p.id === id)!;
 // Visibility order: own projects, then work, then university projects (oldest last).
@@ -19,11 +20,11 @@ const study = ["ml-coursework", "viacalendar", "sep2", "sep1"].map(byId);
 const ordered = [...featured, ...brick, ...energy, ...ownMore, ...work, ...more, ...study];
 
 const FILTERS: [string, string][] = [
-  ["all", "All"],
-  ["data", "Data & AI"],
-  ["automation", "Automation"],
-  ["software", "Software"],
-  ["docs", "Documentation"],
+  ["all", t("All")],
+  ["data", t("Data & AI")],
+  ["automation", t("Automation")],
+  ["software", t("Software")],
+  ["docs", t("Documentation")],
 ];
 
 // In two columns a pair (SQL, BrickOps, energy) must start in the left one. If it would not, the next single project moves in front of it, or the last one goes to the end.
@@ -78,7 +79,7 @@ export default function ProjectsGrid() {
     <MotionConfig reducedMotion="user">
       <LayoutGroup>
         <Reveal className="filters">
-          <div role="toolbar" aria-label="Filter projects by area" className="filter-bar">
+          <div role="toolbar" aria-label={t("Filter projects by area")} className="filter-bar">
             {FILTERS.map(([key, label]) => (
               <button key={key} type="button" aria-pressed={filter === key} className={filter === key ? "on" : ""} onClick={() => setFilter(key)}>
                 {filter === key && <motion.span layoutId="filter-pill" className="filter-pill" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
@@ -90,15 +91,15 @@ export default function ProjectsGrid() {
 
         {filter !== "all" ? (
           <>
-            <h3 className="group-title first">{label} <span>{found.length} projects</span></h3>
+            <h3 className="group-title first">{label} <span>{tn(found.length, "{n} project|{n} projects")}</span></h3>
             <Rows key="found" list={found} />
-            <h3 className="group-title">Other projects <span>Outside {label}</span></h3>
+            <h3 className="group-title">{t("Other projects")} <span>{t("Outside {area}", { area: label })}</span></h3>
             <Rows key="rest" list={keepPairs(ordered.filter((p) => !matches(p)))} dim />
           </>
         ) : (
           <>
             <Reveal>
-              <h3 className="group-title first">My own projects <span>Personal and study, 2026</span></h3>
+              <h3 className="group-title first">{t("My own projects")} <span>{t("Personal and study, 2026")}</span></h3>
             </Reveal>
             <div className="feature-bento pair">
               {featured.map((p, i) => (
@@ -130,7 +131,7 @@ export default function ProjectsGrid() {
             </div>
     
             <Reveal>
-              <h3 className="group-title">From work <span>Enterprise tools, data, documentation and design</span></h3>
+              <h3 className="group-title">{t("From work")} <span>{t("Enterprise tools, data, documentation and design")}</span></h3>
             </Reveal>
             <div className="study-grid">
               {work.map((p, i) => (
@@ -144,7 +145,7 @@ export default function ProjectsGrid() {
                 <a key={p.id} href={"#/project/" + p.id} className={"doc-item"}>
                   {p.thumb && <img src={`./${p.thumb}`} alt="" loading="lazy" />}
                   <div>
-                    <span className="eyebrow">{p.category}</span>
+                    <span className="eyebrow">{t(p.category)}</span>
                     <strong>{p.title}</strong>
                     <p>{p.description}</p>
                   </div>
@@ -154,7 +155,7 @@ export default function ProjectsGrid() {
             </Reveal>
     
             <Reveal>
-              <h3 className="group-title">Study projects <span>2024 — 2026</span></h3>
+              <h3 className="group-title">{t("Study projects")} <span>2024 — 2026</span></h3>
             </Reveal>
             <div className="study-grid">
               {study.map((p, i) => (

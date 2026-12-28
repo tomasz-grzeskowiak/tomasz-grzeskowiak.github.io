@@ -2,7 +2,8 @@ import { ArrowUpRight, ChevronDown } from "lucide-react";
 import data from "../certificates.json";
 import Reveal from "./Reveal";
 import SectionHead from "./SectionHead";
-import Underline from "./Underline";
+import { underlined } from "./Underline";
+import { dateLocale, lang, t, tn } from "../i18n";
 
 // Certifications & Training: a featured AZ-900 card, totals, then one collapsible card per area.
 // Everything is rendered from src/certificates.json; each title opens its certificate in a new tab.
@@ -28,11 +29,12 @@ const items = data.items as Item[];
 const categories = data.categories as Category[];
 const learn = data.summary.microsoftLearn;
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS = Array.from({ length: 12 }, (_, m) => new Intl.DateTimeFormat(dateLocale, { day: "numeric", month: "short" }).formatToParts(new Date(2024, m, 1)).find((p) => p.type === "month")!.value.slice(0, lang === "en" ? 3 : undefined));
+const DOT = lang === "da" ? "." : ""; // Danish writes "18. aug. 2026"
 const parts = (iso: string) => iso.split("-").map(Number);
 const fmt = (iso: string) => {
   const [y, m, d] = parts(iso);
-  return `${d} ${MONTHS[m - 1]} ${y}`;
+  return `${d}${DOT} ${MONTHS[m - 1]} ${y}`;
 };
 // "18 Aug – 7 Sep 2026", or a single date when the range is one day
 const range = (dates: string[]) => {
@@ -40,12 +42,11 @@ const range = (dates: string[]) => {
   const a = s[0], b = s[s.length - 1];
   if (a === b) return fmt(a);
   const [ya, ma, da] = parts(a), [yb] = parts(b);
-  return ya === yb ? `${da} ${MONTHS[ma - 1]} – ${fmt(b)}` : `${fmt(a)} – ${fmt(b)}`;
+  return ya === yb ? `${da}${DOT} ${MONTHS[ma - 1]} – ${fmt(b)}` : `${fmt(a)} – ${fmt(b)}`;
 };
-const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 const href = (i: Item) => (i.file ? "./" + i.file : i.url ?? "#");
-const kind = (t: string) => (t === "curriculum" ? "Curriculum" : "Learning path");
-const childNoun = (t: string) => (t === "curriculum" ? ["course", "courses"] : ["module", "modules"]) as [string, string];
+const kind = (type: string) => (type === "curriculum" ? t("Curriculum") : t("Learning path"));
+const childCount = (type: string, n: number) => (type === "curriculum" ? tn(n, "{n} course|{n} courses") : tn(n, "{n} module|{n} modules"));
 
 // The last word and the arrow stay together, so the arrow never wraps onto a line of its own.
 function CertLink({ item }: { item: Item }) {
@@ -66,10 +67,9 @@ function Topic({ cat, index }: { cat: Category; index: number }) {
   const parents = inCat.filter((i) => !i.parent);
   const children = inCat.filter((i) => i.parent);
   const pType = parents[0]?.type ?? "learning path";
-  const [one, many] = childNoun(pType);
   const summary =
-    (pType === "curriculum" ? count(parents.length, "curriculum", "curricula") : count(parents.length, "learning path", "learning paths")) +
-    " · " + count(children.length, one, many);
+    (pType === "curriculum" ? tn(parents.length, "{n} curriculum|{n} curricula") : tn(parents.length, "{n} learning path|{n} learning paths")) +
+    " · " + childCount(pType, children.length);
 
   return (
     <Reveal delay={index * 0.04}>
@@ -77,8 +77,8 @@ function Topic({ cat, index }: { cat: Category; index: number }) {
         <summary>
           <i className="ct-num">{String(index + 1).padStart(2, "0")}</i>
           <div className="ct-title">
-            <h3>{cat.title}</h3>
-            <p>{cat.subtitle}</p>
+            <h3>{t(cat.title)}</h3>
+            <p>{t(cat.subtitle)}</p>
           </div>
           <div className="ct-meta">
             <b>{summary}</b>
@@ -87,7 +87,7 @@ function Topic({ cat, index }: { cat: Category; index: number }) {
           <ChevronDown className="ct-chev" size={20} aria-hidden="true" />
         </summary>
         <div className="ct-body">
-          {cat.note && <p className="ct-note">{cat.note}</p>}
+          {cat.note && <p className="ct-note">{t(cat.note)}</p>}
           <ol className="ct-paths">
             {parents.map((p) => {
               const kids = children.filter((c) => c.parent === p.id);
@@ -109,7 +109,7 @@ function Topic({ cat, index }: { cat: Category; index: number }) {
                       ))}
                     </ul>
                   )}
-                  {also > 0 && <p className="ct-also">Also covers {count(also, one, many)} listed above.</p>}
+                  {also > 0 && <p className="ct-also">{t("Also covers {what} listed above.", { what: childCount(pType, also) })}</p>}
                 </li>
               );
             })}
@@ -128,25 +128,25 @@ export default function Certifications() {
   return (
     <section id="certifications">
       <SectionHead
-        eyebrow="CERTIFICATIONS"
-        title={<>Certifications & <Underline>Training</Underline></>}
-        note="Every title opens its certificate."
+        eyebrow={t("CERTIFICATIONS")}
+        title={underlined("Certifications & <u>Training</u>")}
+        note={t("Every title opens its certificate.")}
       />
 
       <Reveal className="card cert-feature">
-        <a className="cf-badge" href={az.verifyUrl} target="_blank" rel="noopener noreferrer" aria-label="Verify the AZ-900 badge on Credly">
-          <img src={"./" + az.badge} alt="Microsoft Certified: Azure Fundamentals badge" />
+        <a className="cf-badge" href={az.verifyUrl} target="_blank" rel="noopener noreferrer" aria-label={t("Verify the AZ-900 badge on Credly")}>
+          <img src={"./" + az.badge} alt={t("Microsoft Certified: Azure Fundamentals badge")} />
         </a>
         <div className="cf-copy">
           <span className="eyebrow">{az.provider} · {parts(az.date)[0]}</span>
           <h3>{az.title}</h3>
-          <p>Earned {fmt(az.date)}.</p>
+          <p>{t("Earned {date}.", { date: fmt(az.date) })}</p>
           <div className="actions">
             <a className="button primary" href={az.verifyUrl} target="_blank" rel="noopener noreferrer">
-              Verify on Credly <ArrowUpRight size={15} />
+              {t("Verify on Credly")}{" "}<ArrowUpRight size={15} />
             </a>
             <a className="button" href={href(az)} target="_blank" rel="noopener noreferrer">
-              View certificate <ArrowUpRight size={15} />
+              {t("View certificate")}{" "}<ArrowUpRight size={15} />
             </a>
           </div>
         </div>
@@ -156,13 +156,13 @@ export default function Certifications() {
       </Reveal>
 
       <Reveal className="stat-strip cert-stats">
-        <div><strong>{learn.modules}</strong><span>modules · Microsoft Learn</span></div>
-        <div><strong>{learn.learningPaths}</strong><span>learning paths · Microsoft Learn</span></div>
-        <div><strong>{hours}+</strong><span>training hours · Microsoft Learn</span></div>
-        <div><strong>+{skillsoft}</strong><span>AI/ML courses · Siemens Energy (Skillsoft)</span></div>
+        <div><strong>{learn.modules}</strong><span>{t("modules · Microsoft Learn")}</span></div>
+        <div><strong>{learn.learningPaths}</strong><span>{t("learning paths · Microsoft Learn")}</span></div>
+        <div><strong>{hours}+</strong><span>{t("training hours · Microsoft Learn")}</span></div>
+        <div><strong>+{skillsoft}</strong><span>{t("AI/ML courses · Siemens Energy (Skillsoft)")}</span></div>
       </Reveal>
       <p className="ed-links cert-transcript">
-        <a href={learn.transcriptUrl} target="_blank" rel="noopener noreferrer">View full transcript on Microsoft Learn ↗</a>
+        <a href={learn.transcriptUrl} target="_blank" rel="noopener noreferrer">{t("View full transcript on Microsoft Learn ↗")}</a>
       </p>
 
       <div className="ct-list">

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { ArrowLeft, ArrowRight, Download, FileText, Mail, Maximize, Minimize, Pause, Play, RotateCcw } from "lucide-react";
 import { profile, projects, story } from "../data";
+import { lang, t, tn, tx } from "../i18n";
 
 /* ───────────────────────────── Palette ───────────────────────────── */
 const K = {
@@ -166,29 +167,34 @@ const Tile = ({ id, line }: { id: string; line?: string }) => {
 // The words come from `story` in data.ts, which the text version shows too. `times` says how long
 // each step stays on screen while the presentation plays by itself (one entry per step, from 0).
 const C = story;
+// Marked words inside a translated line: <s> is the coloured part of a big title, <e> an emphasised part.
+const mark = { s: (w: string) => <span>{w}</span>, e: (w: string) => <em>{w}</em> };
 type Ctx = { poster: boolean; done: () => void };
 type Scene = { steps: number; times: number[]; render: (step: number, ctx: Ctx) => ReactNode };
 const timeline = [
-  { y: "2011", t: "Science" }, { y: "2019", t: "Enterprise IT" }, { y: "2024", t: "Denmark & VIA" },
-  { y: "2026", t: "Industry" }, { y: "Now", t: "What’s next" },
+  { y: "2011", t: t("Science") }, { y: "2019", t: t("Enterprise IT") }, { y: "2024", t: t("Denmark & VIA") },
+  { y: "2026", t: t("Industry") }, { y: t("Now"), t: t("What’s next") },
 ];
-const STUDY: [string, string][] = [["sep1", "2024 · Java"], ["sep2", "2025 · Client/server"], ["viacalendar", "2025 · C# + Java, gRPC"]];
+const STUDY: [string, string][] = [["sep1", "2024 · Java"], ["sep2", t("2025 · Client/server")], ["viacalendar", "2025 · C# + Java, gRPC"]];
 const OWN = C[6].projects ?? [];
 const STAGE_COVERS = [...STUDY.map(([id]) => id), "plantify", ...OWN].map((id) => project(id).thumb ?? "");
+
+// The greeting stands on one line next to the portrait, so a longer one is set smaller.
+const HELLO_SIZE = { en: 150, pl: 92, da: 104 }[lang];
 
 const S: Scene[] = [
   {
     steps: 2, times: [3000, 2500, 3500], render: (st, { poster }) => (<>
       <It x={110} y={190} a="fade" step={st}><div className="st-kick">{C[0].kicker}</div></It>
-      <It x={110} y={235} d={0.1} step={st}><div className="st-hero">Hi, I’m <span>Tomasz.</span></div></It>
-      <It x={110} y={420} d={0.25} step={st}><div className="st-sub">Data · AI · Enterprise automation</div></It>
+      <It x={110} y={235} d={0.1} step={st}><div className="st-hero" style={{ fontSize: HELLO_SIZE }}>{tx("Hi, I’m <s>Tomasz.</s>", mark)}</div></It>
+      <It x={110} y={420} d={0.25} step={st}><div className="st-sub">{t("Data · AI · Enterprise automation")}</div></It>
       {poster ? (
         <It x={110} y={496} step={st}>
-          <span className="st-playpill"><i><Play fill="currentColor" size={28} /></i>Play my story <small>{LEN}</small></span>
+          <span className="st-playpill"><i><Play fill="currentColor" size={28} /></i>{t("Play my story")} <small>{LEN}</small></span>
         </It>
       ) : (
         <It x={110} y={500} s={1} step={st}>
-          <div className="st-row"><Pill>Science background</Pill><Pill>Enterprise IT</Pill><Pill>Software engineering</Pill></div>
+          <div className="st-row"><Pill>{t("Science background")}</Pill><Pill>{t("Enterprise IT")}</Pill><Pill>{t("Software engineering")}</Pill></div>
         </It>
       )}
       <It x={1080} y={150} a="pop" d={0.2} step={st}><Float><Orbit size={400} /></Float></It>
@@ -210,13 +216,13 @@ const S: Scene[] = [
       <It x={360} y={300} a="pop" d={0.15} step={st}><Float fd={0.8}><Helix /></Float></It>
       <It x={330} y={640} s={2} a="pop" step={st}><Float fd={0.4}><Heart /></Float></It>
       <It x={760} y={260} w={740} s={1} a="right" step={st}>
-        <Card><div className="st-yr">2011–2016</div><h3>BEng Biotechnology</h3><p>Analytical thinking and complex biological systems.</p></Card>
+        <Card><div className="st-yr">2011–2016</div><h3>{t("BEng Biotechnology")}</h3><p>{t("Analytical thinking and complex biological systems.")}</p></Card>
       </It>
       <It x={760} y={450} w={740} s={2} a="right" step={st}>
-        <Card><div className="st-yr">2013–2020</div><h3>Massage therapy · MSc Physiotherapy</h3><p>Working with people, and seeing problems from their side.</p></Card>
+        <Card><div className="st-yr">2013–2020</div><h3>{t("Massage therapy · MSc Physiotherapy")}</h3><p>{t("Working with people, and seeing problems from their side.")}</p></Card>
       </It>
       <It x={760} y={690} w={740} s={3} step={st}>
-        <div className="st-cap">Complex systems first, <em>then the human side of problems.</em></div>
+        <div className="st-cap">{tx("Complex systems first, <e>then the human side of problems.</e>", mark)}</div>
       </It>
     </>),
   },
@@ -224,11 +230,11 @@ const S: Scene[] = [
     steps: 3, times: [2500, 3000, 3000, 4000], render: (st) => (<>
       <Head k={C[2].kicker} t={C[2].title} step={st} />
       <It x={140} y={250} a="drop" step={st}><Rack /></It>
-      <It x={560} y={270} s={1} a="pop" step={st}><Stat v="~500" l="SQL Server instances in the environment I supported" /></It>
-      <It x={1030} y={270} s={2} a="pop" step={st}><Stat v="12 TB+" l="the largest databases I looked after" /></It>
-      <It x={560} y={560} s={3} a="pop" step={st}><Stat v="24/7" l="on-call rotations for production systems" /></It>
+      <It x={560} y={270} s={1} a="pop" step={st}><Stat v="~500" l={t("SQL Server instances in the environment I supported")} /></It>
+      <It x={1030} y={270} s={2} a="pop" step={st}><Stat v="12 TB+" l={t("the largest databases I looked after")} /></It>
+      <It x={560} y={560} s={3} a="pop" step={st}><Stat v="24/7" l={t("on-call rotations for production systems")} /></It>
       <It x={1030} y={580} w={470} s={3} a="right" d={0.2} step={st}>
-        <div className="st-row"><Pill>Always On</Pill><Pill>Migrations</Pill><Pill>Backup & recovery</Pill><Pill>Performance</Pill><Pill>SSIS / SSRS</Pill></div>
+        <div className="st-row"><Pill>{t("Always On")}</Pill><Pill>{t("Migrations")}</Pill><Pill>{t("Backup & recovery")}</Pill><Pill>{t("Performance")}</Pill><Pill>{t("SSIS / SSRS")}</Pill></div>
       </It>
     </>),
   },
@@ -241,14 +247,14 @@ const S: Scene[] = [
           <circle r="11" fill={K.peach}><animateMotion dur="2.6s" repeatCount="indefinite" path="M330 650 C 420 430, 640 380, 760 330" /></circle>
         </svg>
       </It>
-      <It x={250} y={660} s={1} a="pop" step={st}><div className="st-place"><span style={{ background: K.coral }} />Poland</div></It>
-      <It x={700} y={270} s={1} a="pop" d={0.4} step={st}><div className="st-place"><span style={{ background: K.sky }} />Denmark</div></It>
+      <It x={250} y={660} s={1} a="pop" step={st}><div className="st-place"><span style={{ background: K.coral }} />{t("Poland")}</div></It>
+      <It x={700} y={270} s={1} a="pop" d={0.4} step={st}><div className="st-place"><span style={{ background: K.sky }} />{t("Denmark")}</div></It>
       <It x={980} y={250} s={2} a="drop" step={st}><Float><Cap /></Float></It>
       <It x={900} y={450} w={600} s={2} a="right" d={0.2} step={st}>
-        <Card><div className="st-yr">2024–2028 (expected)</div><h3>BEng Software Engineering</h3><p>VIA University College, Horsens</p></Card>
+        <Card><div className="st-yr">{t("2024–2028 (expected)")}</div><h3>{t("BEng Software Engineering")}</h3><p>{t("VIA University College, Horsens")}</p></Card>
       </It>
       <It x={900} y={650} w={600} s={3} a="pop" step={st}>
-        <div className="st-row" style={{ justifyContent: "flex-start" }}><Pill c={K.green}>Specialisation: Machine Learning & AI Engineering</Pill></div>
+        <div className="st-row" style={{ justifyContent: "flex-start" }}><Pill c={K.green}>{t("Specialisation: Machine Learning & AI Engineering")}</Pill></div>
       </It>
     </>),
   },
@@ -258,9 +264,9 @@ const S: Scene[] = [
       {STUDY.map(([id, line], i) => (
         <It key={id} x={110 + i * 330} y={600 - i * 85} w={300} s={1} a="drop" d={i * 0.18} step={st}><Tile id={id} line={line} /></It>
       ))}
-      <It x={1100} y={330} w={400} s={2} a="pop" step={st}><Tile id="plantify" line="2026 · IoT + machine learning" /></It>
+      <It x={1100} y={330} w={400} s={2} a="pop" step={st}><Tile id="plantify" line={t("2026 · IoT + machine learning")} /></It>
       <It x={110} y={262} w={980} s={3} step={st}>
-        <div className="st-row"><Pill c={K.green}>IoT</Pill><Pill c={K.sky}>Backend</Pill><Pill c={K.lav}>Machine learning</Pill><Pill c={K.peach}>Scrum Master in three projects</Pill></div>
+        <div className="st-row"><Pill c={K.green}>{t("IoT")}</Pill><Pill c={K.sky}>{t("Backend")}</Pill><Pill c={K.lav}>{t("Machine learning")}</Pill><Pill c={K.peach}>{t("Scrum Master in three projects")}</Pill></div>
       </It>
     </>),
   },
@@ -269,26 +275,26 @@ const S: Scene[] = [
       <Head k={C[5].kicker} t={C[5].title} step={st} />
       <It x={100} y={260} w={420} s={1} a="left" step={st}>
         <Card>
-          <div className="st-yr">Recruitment case</div><h3>Power BI reporting</h3>
+          <div className="st-yr">{t("Recruitment case")}</div><h3>{t("Power BI reporting")}</h3>
           <div className="st-bars">{[60, 90, 45, 110, 80, 130].map((h, i) => <i key={i} style={{ height: h, ["--d" as string]: `${0.3 + i * 0.1}s` }} />)}</div>
         </Card>
       </It>
       <It x={560} y={410} s={1} a="fade" d={0.6} step={st}><div className="st-arrow">→</div></It>
       <It x={650} y={215} s={2} a="drop" step={st}><Turbine /></It>
       <It x={500} y={650} w={540} s={2} a="fade" d={0.3} step={st}>
-        <div className="st-org">Omterra<small>formerly Siemens Gamesa · Siemens Energy</small></div>
+        <div className="st-org">Omterra<small>{t("formerly")} Siemens Gamesa · Siemens Energy</small></div>
       </It>
       <It x={1000} y={230} w={500} s={3} a="right" step={st}>
         <Card>
-          <div className="st-yr">Digitalization Developer</div><h3>Self-service and automation</h3>
-          {["Onboarding", "Access management", "Offboarding"].map((t, i) => (
-            <div key={t} className="st-toggle" style={{ ["--d" as string]: `${0.4 + i * 0.25}s` }}><span>{t}</span><i /></div>
+          <div className="st-yr">{t("Digitalization Developer")}</div><h3>{t("Self-service and automation")}</h3>
+          {[t("Onboarding"), t("Access management"), t("Offboarding")].map((name, i) => (
+            <div key={name} className="st-toggle" style={{ ["--d" as string]: `${0.4 + i * 0.25}s` }}><span>{name}</span><i /></div>
           ))}
         </Card>
       </It>
       <It x={100} y={782} s={4} a="pop" step={st}><div className="st-mdtag">.md</div></It>
       <It x={245} y={770} w={1255} s={4} d={0.15} step={st}>
-        <div className="st-cap" style={{ textAlign: "left" }}>Documentation and design guidelines, <em>for people and for AI tools.</em></div>
+        <div className="st-cap" style={{ textAlign: "left" }}>{tx("Documentation and design guidelines, <e>for people and for AI tools.</e>", mark)}</div>
       </It>
     </>),
   },
@@ -302,22 +308,22 @@ const S: Scene[] = [
       ))}
       <It x={1275} y={235} a="pop" d={0.2} step={st}><Float cls="st-float st-tilt"><D20 /></Float></It>
       <It x={1260} y={540} w={260} s={2} a="right" d={0.45} step={st}>
-        <div className="st-stack"><div className="st-yr">Interests</div><Pill c={K.lav}>Fantasy</Pill><Pill c={K.sky}>Science fiction</Pill><Pill c={K.peach}>Games</Pill><Pill c={K.green}>Botany</Pill></div>
+        <div className="st-stack"><div className="st-yr">{t("Interests")}</div><Pill c={K.lav}>{t("Fantasy")}</Pill><Pill c={K.sky}>{t("Science fiction")}</Pill><Pill c={K.peach}>{t("Games")}</Pill><Pill c={K.green}>{t("Botany")}</Pill></div>
       </It>
     </>),
   },
   {
     steps: 1, times: [2500, 0], render: (st, { done }) => (<>
       <It x={110} y={220} a="fade" step={st}><div className="st-kick">{C[7].kicker}</div></It>
-      <It x={110} y={265} w={900} d={0.1} step={st}><div className="st-hero" style={{ fontSize: 112 }}>Let’s build <span>something.</span></div></It>
+      <It x={110} y={265} w={900} d={0.1} step={st}><div className="st-hero" style={{ fontSize: 112, whiteSpace: "normal" }}>{tx("Let’s build <s>something.</s>", mark)}</div></It>
       <It x={110} y={520} w={900} s={1} step={st}>
-        <div className="st-row" style={{ justifyContent: "flex-start" }}><Pill c={K.lav}>Structured</Pill><Pill c={K.green}>Practical</Pill><Pill c={K.sky}>Reliable</Pill><Pill c={K.peach}>Team player</Pill></div>
+        <div className="st-row" style={{ justifyContent: "flex-start" }}><Pill c={K.lav}>{t("Structured")}</Pill><Pill c={K.green}>{t("Practical")}</Pill><Pill c={K.sky}>{t("Reliable")}</Pill><Pill c={K.peach}>{t("Team player")}</Pill></div>
       </It>
       <It x={110} y={640} w={960} s={1} d={0.25} step={st}>
         <div className="st-actions" onClick={(e) => e.stopPropagation()}>
-          <a className="st-btn primary" href="#/projects" onClick={(e) => { e.preventDefault(); done(); }}>See my projects <ArrowRight size={28} /></a>
-          <a className="st-btn" href={profile.cv} download><Download size={26} /> Download CV</a>
-          <a className="st-btn" href={`mailto:${profile.email}`}><Mail size={26} /> Email me</a>
+          <a className="st-btn primary" href="#/projects" onClick={(e) => { e.preventDefault(); done(); }}>{t("See my projects")}{" "}<ArrowRight size={28} /></a>
+          <a className="st-btn" href={profile.cv} download><Download size={26} />{" "}{t("Download CV")}</a>
+          <a className="st-btn" href={`mailto:${profile.email}`}><Mail size={26} />{" "}{t("Email me")}</a>
         </div>
       </It>
       <It x={1080} y={250} a="pop" d={0.2} step={st}><Float><Orbit size={380} /></Float></It>
@@ -387,8 +393,8 @@ function StoryText({ onPlay, onProjects }: { onPlay: () => void; onProjects: () 
   return (
     <div className="st-text">
       <div className="st-text-top">
-        <span>{C.length} chapters</span>
-        <button type="button" className="button" onClick={onPlay}><Play size={15} /> Watch the presentation · {LEN}</button>
+        <span>{tn(C.length, "{n} chapter|{n} chapters")}</span>
+        <button type="button" className="button" onClick={onPlay}><Play size={15} /> {t("Watch the presentation")} · {LEN}</button>
       </div>
       <ol className="st-tl">
         {C.map((c, i) => (
@@ -411,9 +417,9 @@ function StoryText({ onPlay, onProjects }: { onPlay: () => void; onProjects: () 
             )}
             {i === end && (
               <div className="st-tl-actions">
-                <a className="button primary" href="#/projects" onClick={(e) => { e.preventDefault(); onProjects(); }}>See my projects <ArrowRight size={16} /></a>
-                <a className="button" href={profile.cv} download><Download size={16} /> Download CV</a>
-                <a className="button" href={`mailto:${profile.email}`}><Mail size={16} /> Email me</a>
+                <a className="button primary" href="#/projects" onClick={(e) => { e.preventDefault(); onProjects(); }}>{t("See my projects")}{" "}<ArrowRight size={16} /></a>
+                <a className="button" href={profile.cv} download><Download size={16} />{" "}{t("Download CV")}</a>
+                <a className="button" href={`mailto:${profile.email}`}><Mail size={16} />{" "}{t("Email me")}</a>
               </div>
             )}
           </li>
@@ -511,18 +517,18 @@ export default function Story({ onFinish }: { onFinish: () => void }) {
   if (mode === "text") return <StoryText onPlay={toShow} onProjects={onFinish} />;
 
   return (
-    <div className={"st-root" + (full ? " is-full" : "")} ref={root} tabIndex={-1} aria-label={`My story, a presentation in ${S.length} chapters`}>
+    <div className={"st-root" + (full ? " is-full" : "")} ref={root} tabIndex={-1} aria-label={t("My story, a presentation in {n} chapters", { n: S.length })}>
       {playing ? (
         <div className="st-click" onClick={toggle}>
           <Stage scene={si} step={st} ctx={{ poster: false, done }}>
             {!atEnd && (
               <i key={`${si}.${st}`} className={"st-prog" + (running ? "" : " held")} style={{ animationDuration: `${S[si].times[st]}ms` }} onAnimationEnd={next} aria-hidden="true" />
             )}
-            {!auto && !atEnd && <span className="st-paused" aria-hidden="true"><Pause size={13} /> Paused</span>}
+            {!auto && !atEnd && <span className="st-paused" aria-hidden="true"><Pause size={13} />{" "}{t("Paused")}</span>}
           </Stage>
         </div>
       ) : (
-        <button type="button" className="st-poster" onClick={start} aria-label={`Play the presentation, about ${LEN}`}>
+        <button type="button" className="st-poster" onClick={start} aria-label={t("Play the presentation, about {time}", { time: LEN })}>
           <Stage scene={0} step={S[0].steps} ctx={{ poster: true, done }} />
         </button>
       )}
@@ -530,29 +536,29 @@ export default function Story({ onFinish }: { onFinish: () => void }) {
       <div className="st-bar">
         {playing ? (
           <>
-            <button type="button" onClick={prev} disabled={si === 0 && st === 0} aria-label="Previous step"><ArrowLeft size={16} /> Back</button>
+            <button type="button" onClick={prev} disabled={si === 0 && st === 0} aria-label={t("Previous step")}><ArrowLeft size={16} />{" "}{t("Back")}</button>
             {atEnd ? (
-              <button type="button" className="st-main" onClick={replay}><RotateCcw size={16} /> Replay</button>
+              <button type="button" className="st-main" onClick={replay}><RotateCcw size={16} />{" "}{t("Replay")}</button>
             ) : (
-              <button type="button" className="st-main" onClick={toggle}>{auto ? <><Pause size={16} /> Pause</> : <><Play size={16} /> Play</>}</button>
+              <button type="button" className="st-main" onClick={toggle}>{auto ? <><Pause size={16} />{" "}{t("Pause")}</> : <><Play size={16} />{" "}{t("Play")}</>}</button>
             )}
-            <button type="button" onClick={next} disabled={atEnd} aria-label="Next step">Next <ArrowRight size={16} /></button>
-            <div className="st-dots" role="tablist" aria-label="Chapters">
+            <button type="button" onClick={next} disabled={atEnd} aria-label={t("Next step")}>{t("Next")}{" "}<ArrowRight size={16} /></button>
+            <div className="st-dots" role="tablist" aria-label={t("Chapters")}>
               {S.map((_, i) => (
                 <button key={i} type="button" role="tab" aria-selected={i === si} aria-label={`${i + 1}. ${C[i].title}`} title={`${i + 1}. ${C[i].title}`}
                   className={i === si ? "cur" : i < si ? "done" : ""} onClick={() => { setSi(i); setSt(0); }} />
               ))}
             </div>
             <span className="st-count">{si + 1} / {S.length}</span>
-            <button type="button" onClick={toText} title="Read as text"><FileText size={16} /> Text</button>
+            <button type="button" onClick={toText} title={t("Read as text")}><FileText size={16} />{" "}{t("Text")}</button>
             {document.fullscreenEnabled && (
-              <button type="button" onClick={toggleFull} aria-label="Toggle full screen">{full ? <Minimize size={16} /> : <Maximize size={16} />}</button>
+              <button type="button" onClick={toggleFull} aria-label={t("Toggle full screen")}>{full ? <Minimize size={16} /> : <Maximize size={16} />}</button>
             )}
           </>
         ) : (
           <>
-            <span className="st-hint">{S.length} chapters · about {LEN} · plays by itself, click to pause</span>
-            <button type="button" onClick={toText}><FileText size={16} /> Read as text</button>
+            <span className="st-hint">{tn(S.length, "{n} chapter|{n} chapters")} · {t("about {time} · plays by itself, click to pause", { time: LEN })}</span>
+            <button type="button" onClick={toText}><FileText size={16} />{" "}{t("Read as text")}</button>
           </>
         )}
       </div>

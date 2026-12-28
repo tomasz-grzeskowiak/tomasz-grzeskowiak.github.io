@@ -441,7 +441,7 @@ html[data-theme="light"] .chips span:hover { color: var(--accent); }
 .sd-line { display: none; }
 .sd-link::before, .sd-link::after { content: ""; height: 1.5px; flex: 1; background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 9px); opacity: 0.5; }
 .sd-proto { font-family: var(--mono); font-size: 10.5px; font-weight: 500; padding: 4px 8px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; background: inherit; }
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   .sd-grid { flex-direction: column; }
   .sd-link { flex: 0 0 auto; flex-direction: column; height: 56px; }
   .sd-link::before, .sd-link::after { width: 1.5px; height: auto; flex: 1; background: repeating-linear-gradient(currentColor 0 5px, transparent 5px 9px); }
@@ -1761,4 +1761,24 @@ html:not([data-theme="light"]) .cert-feature { background: #1f2430; border-color
   .physio-roles li { grid-template-columns: 1fr auto; gap: 8px 14px; align-items: center; }
   .physio-roles li > div { grid-column: 1 / -1; grid-row: 2; }
   .physio-logo { grid-column: 2; grid-row: 1; }
+}
+
+/* ═════════════ v3.37: English, Polish and Danish ═════════════ */
+.lang-switch { display: flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 99px; }
+.lang-switch button { min-width: 30px; height: 28px; padding: 0 7px; border: 0; border-radius: 99px; background: none; color: var(--muted); font: 600 12px/1 "Inter Variable", Inter, system-ui, sans-serif; letter-spacing: 0.02em; cursor: pointer; transition: color 0.2s, background 0.2s; }
+.lang-switch button:hover { color: var(--text); }
+.lang-switch button[aria-pressed="true"] { background: var(--card-2); color: var(--text); cursor: default; }
+@media (max-width: 1000px) { .header-inner { gap: 18px; } .header-actions { gap: 14px; } }
+@media (max-width: 640px) { .header-actions { gap: 8px; } }
+/* Long Danish and Polish words may break inside the diagram boxes. */
+.sd-node strong, .sd-node li { hyphens: auto; overflow-wrap: break-word; }
+.st-hero { white-space: nowrap; }
+.st-ch { text-align: center; }
+nav.topnav button { white-space: nowrap; }
+@media (max-width: 900px) { .header-social { display: none; } }
+@media (min-width: 641px) and (max-width: 760px) {
+  .header-inner { gap: 14px; }
+  .header-actions { gap: 10px; }
+  nav.topnav { gap: 14px; }
+  .lang-switch button { min-width: 26px; padding: 0 5px; }
 }

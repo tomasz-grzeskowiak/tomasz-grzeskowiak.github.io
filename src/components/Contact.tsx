@@ -2,8 +2,9 @@ import { useState } from "react";
 import { ArrowUpRight, Check, Copy, Download, Mail } from "lucide-react";
 import { profile } from "../data";
 import Reveal from "./Reveal";
-import Underline from "./Underline";
 import Orbit from "./Orbit";
+import { underlined } from "./Underline";
+import { t } from "../i18n";
 
 function CopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
@@ -15,7 +16,7 @@ function CopyEmail({ email }: { email: string }) {
         try { await navigator.clipboard.writeText(email); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { window.location.href = "mailto:" + email; }
       }}
     >
-      {email} {copied ? <><Check size={14} /> Copied</> : <Copy size={14} />}
+      {email} {copied ? <><Check size={14} />{" "}{t("Copied")}</> : <Copy size={14} />}
     </button>
   );
 }
@@ -28,17 +29,17 @@ export default function Contact() {
         <div className="contact-glow" aria-hidden="true" />
         <Orbit className="contact-orbit" />
         <div>
-          <span className="eyebrow">CONTACT</span>
-          <h2>Let’s build <Underline>something</Underline>.</h2>
-          <p>Open to work in data, AI and enterprise automation.</p>
+          <span className="eyebrow">{t("CONTACT")}</span>
+          <h2>{underlined("Let’s build <u>something</u>.")}</h2>
+          <p>{t("Open to work in data, AI and enterprise automation.")}</p>
           {profile.email && <CopyEmail email={profile.email} />}
         </div>
         <div className="actions">
           {profile.email && (
-            <a className="button primary dark" href={"mailto:" + profile.email}><Mail size={16} /> Email</a>
+            <a className="button primary dark" href={"mailto:" + profile.email}><Mail size={16} />{" "}{t("Email")}</a>
           )}
           {profile.cv && (
-            <a className="button" href={profile.cv} download="Tomasz_Grzeskowiak_CV.pdf"><Download size={15} /> CV (PDF)</a>
+            <a className="button" href={profile.cv} download="Tomasz_Grzeskowiak_CV.pdf"><Download size={15} />{" "}{t("CV (PDF)")}</a>
           )}
           {profile.linkedin && (
             <a className="button" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={15} /></a>

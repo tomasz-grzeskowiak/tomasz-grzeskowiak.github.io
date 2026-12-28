@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "node_modules/@fontsource-variable/newsreader/files"
 OUT = ROOT / "src/fonts"
 
-# ASCII, the no-break space and the punctuation the site uses (– — ‘ ’ “ ” · • … © ×), plus Ó and ó.
-TEXT = [0x20 + i for i in range(0x5F)] + [0xA0, 0xA9, 0xB7, 0xD3, 0xD7, 0xF3, 0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2026]
+# ASCII, the no-break space and the punctuation the site uses (– — ‘ ’ “ ” · • … © ×), plus Ó and ó, the Danish letters, é and „.
+TEXT = [0x20 + i for i in range(0x5F)] + [0xA0, 0xA9, 0xB7, 0xC5, 0xC6, 0xD3, 0xD7, 0xD8, 0xE5, 0xE6, 0xE9, 0xF3, 0xF8, 0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x201E, 0x2022, 0x2026]
 POLISH = [ord(c) for c in "ĄąĆćĘęŁłŃńŚśŹźŻż"]
 BRAND = "Tomasz Grześkowiak"
 

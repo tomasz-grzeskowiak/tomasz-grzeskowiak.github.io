@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
+import { tx } from "../i18n";
 
 // A hand-drawn style underline that draws itself when scrolled into view.
 export default function Underline({ children }: { children: ReactNode }) {
@@ -23,3 +24,6 @@ export default function Underline({ children }: { children: ReactNode }) {
     </span>
   );
 }
+
+// A translated heading with its <u>marked</u> words underlined.
+export const underlined = (en: string) => tx(en, { u: (words) => <Underline>{words}</Underline> });

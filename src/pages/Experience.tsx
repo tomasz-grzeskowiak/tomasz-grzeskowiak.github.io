@@ -2,10 +2,11 @@ import { Award, Download, ExternalLink, Languages, Mail } from "lucide-react";
 import { Linkedin } from "../components/BrandIcons";
 import { certificates, earlier, education, languages, profile } from "../data";
 import Reveal from "../components/Reveal";
-import Underline from "../components/Underline";
 import SectionHead from "../components/SectionHead";
 import Career from "../components/Career";
 import Certifications from "../components/Certifications";
+import { underlined } from "../components/Underline";
+import { t } from "../i18n";
 
 // Experience: CV first, then work history, education, certificates and languages, then certifications & training.
 export default function Experience() {
@@ -13,21 +14,20 @@ export default function Experience() {
     <>
       <Reveal className="card cv-hero page-top">
         <div className="cv-copy">
-          <span className="eyebrow">EXPERIENCE · CV</span>
-          <h1>Looking for someone who can <Underline>build and run</Underline> it?</h1>
+          <span className="eyebrow">{t("EXPERIENCE · CV")}</span>
+          <h1>{underlined("Looking for someone who can <u>build and run</u> it?")}</h1>
           <p className="lead">
-            Three years of 24/7 enterprise IT, enterprise automation at Omterra, and a software engineering degree in
-            Machine Learning and AI. Everything is in my CV: two pages, as a PDF.
+            {t("Three years of 24/7 enterprise IT, enterprise automation at Omterra, and a software engineering degree in Machine Learning and AI. Everything is in my CV: two pages, as a PDF.")}
           </p>
           <div className="actions">
             {profile.cv && (
               <a className="button primary" href={profile.cv} download="Tomasz_Grzeskowiak_CV.pdf">
-                <Download size={16} /> Download CV (PDF)
+                <Download size={16} />{" "}{t("Download CV (PDF)")}
               </a>
             )}
             {profile.cv && (
               <a className="button" href={profile.cv} target="_blank" rel="noopener noreferrer">
-                Open in browser <ExternalLink size={15} />
+                {t("Open in browser")}{" "}<ExternalLink size={15} />
               </a>
             )}
           </div>
@@ -36,21 +36,21 @@ export default function Experience() {
             {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin /> LinkedIn</a>}
           </div>
         </div>
-        <a className="cv-thumb" href={profile.cv} target="_blank" rel="noopener noreferrer" aria-label="Open the CV">
-          <img src="./cv-page1.webp" alt="First page of the CV" />
-          <span className="cv-badge">PDF · 2 pages</span>
+        <a className="cv-thumb" href={profile.cv} target="_blank" rel="noopener noreferrer" aria-label={t("Open the CV")}>
+          <img src="./cv-page1.webp" alt={t("First page of the CV")} />
+          <span className="cv-badge">{t("PDF · 2 pages")}</span>
         </a>
       </Reveal>
 
       <section id="experience">
         <SectionHead
-          eyebrow="WORK"
-          title={<>Where I’ve <Underline>worked</Underline>.</>}
-          note="From physiotherapy to enterprise databases and enterprise automation."
+          eyebrow={t("WORK")}
+          title={underlined("Where I’ve <u>worked</u>.")}
+          note={t("From physiotherapy to enterprise databases and enterprise automation.")}
         />
         <Career />
         <Reveal className="card edu-card earlier-card">
-          <span className="eyebrow about-label">OTHER WORK</span>
+          <span className="eyebrow about-label">{t("OTHER WORK")}</span>
           <ol className="edu-list">
             {earlier.map((e) => (
               <li key={e.title}>
@@ -67,13 +67,13 @@ export default function Experience() {
 
       <section id="education">
         <SectionHead
-          eyebrow="EDUCATION"
-          title={<>What I’ve <Underline>studied</Underline>.</>}
-          note="Science, then people, then software."
+          eyebrow={t("EDUCATION")}
+          title={underlined("What I’ve <u>studied</u>.")}
+          note={t("Science, then people, then software.")}
         />
         <div className="two-grid exp-grid">
           <Reveal className="card edu-card">
-            <span className="eyebrow about-label">DEGREES</span>
+            <span className="eyebrow about-label">{t("DEGREES")}</span>
             <ol className="edu-list">
               {education.map((e) => (
                 <li key={e.title}>
@@ -88,7 +88,7 @@ export default function Experience() {
           </Reveal>
           <div className="exp-side">
             <Reveal delay={0.06} className="card edu-card">
-              <span className="eyebrow about-label">CERTIFICATES AND COURSES</span>
+              <span className="eyebrow about-label">{t("CERTIFICATES AND COURSES")}</span>
               <ul className="cert-list">
                 {certificates.map((c) => (
                   <li key={c.title}>
@@ -102,7 +102,7 @@ export default function Experience() {
               </ul>
             </Reveal>
             <Reveal delay={0.12} className="card edu-card">
-              <span className="eyebrow about-label">LANGUAGES</span>
+              <span className="eyebrow about-label">{t("LANGUAGES")}</span>
               <ul className="lang-list">
                 {languages.map(([l, lvl], i) => (
                   <li key={l} style={{ ["--i" as string]: i }}>
