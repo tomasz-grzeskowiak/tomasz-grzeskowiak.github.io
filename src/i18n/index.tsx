@@ -7,15 +7,10 @@ export type Lang = "en" | "pl" | "da";
 export const LANGS: [Lang, string, string][] = [["en", "EN", "English"], ["pl", "PL", "Polski"], ["da", "DA", "Dansk"]];
 const isLang = (v: string | null): v is Lang => LANGS.some(([l]) => l === v);
 
-// ?lang=da in the address wins, so a link can be sent in one language; then the last choice; then English.
+// Only the address decides: ?lang=pl or ?lang=da opens the site in that language, and the plain address is always English.
 function readLang(): Lang {
   const asked = new URLSearchParams(location.search).get("lang");
-  if (isLang(asked)) return asked;
-  try {
-    const saved = localStorage.getItem("lang");
-    if (isLang(saved)) return saved;
-  } catch { /* storage unavailable */ }
-  return "en";
+  return isLang(asked) ? asked : "en";
 }
 
 export const lang: Lang = typeof location === "undefined" ? "en" : readLang();
@@ -36,10 +31,9 @@ export async function loadLang() {
   }
 }
 
-// Keeps the choice, puts it in the address and reloads the page at the same place.
+// Puts the language in the address and reloads the page at the same place.
 export function setLang(next: Lang) {
   try {
-    localStorage.setItem("lang", next);
     sessionStorage.setItem("lang-scroll", String(window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight)));
   } catch { /* storage unavailable */ }
   const url = new URL(location.href);

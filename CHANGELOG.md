@@ -296,3 +296,6 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 ## v3.38 — SLAVA and a Games category
 - SLAVA: milk and honey, a real-time strategy game in Godot 4: case study with four films, nine pictures, a diagram and engineering notes, in English, Polish and Danish.
 - Projects: a new filter, Games, and the games in a group of their own at the end of the page.
+
+## v3.39 — The plain address is always English
+- The site no longer remembers the last language: the plain address opens in English for everybody. Polish and Danish stay one click away, and links with `?lang=pl` or `?lang=da` work as before.
