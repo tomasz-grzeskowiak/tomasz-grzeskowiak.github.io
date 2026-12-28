@@ -292,3 +292,7 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 ## v3.37 — English, Polish and Danish
 - The whole site in Polish and Danish too, with a switcher in the top bar: pages, case studies, captions, technical details and the presentation. English stays the default. The choice is remembered, and a link with `?lang=pl` or `?lang=da` opens in that language.
 - `npm run i18n` checks that every text is translated, with the same numbers. The build runs it.
+
+## v3.38 — SLAVA and a Games category
+- SLAVA: milk and honey, a real-time strategy game in Godot 4: case study with four films, nine pictures, a diagram and engineering notes, in English, Polish and Danish.
+- Projects: a new filter, Games, and the games in a group of their own at the end of the page.

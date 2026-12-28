@@ -18,6 +18,7 @@ export type Project = {
   role?: string;
   privateCase?: boolean;
   wip?: string; // shown as a note on the project page while the project is still in progress
+  note?: string; // what a visitor should know before opening the live link
   badge?: string;
   thumb?: string;
   areas?: string[];
@@ -217,8 +218,26 @@ It is a public example of the kind of documentation I write at work, where the s
 It is a progressive web app in React and TypeScript on Supabase: Postgres with Row Level Security, sign-in with an email link or code instead of a password, and private photo storage. It installs on Android and iPhone, opens instantly from a copy of the diary kept on the phone, and on Android a restaurant can be shared from the delivery app straight into a new entry. The live link opens a demo with sample meals, with no account and nothing sent to a server; anyone who wants a private diary can sign in with an email address. The code is open source under the MIT license.`,
   },
   {
+    id: "slava",
+    areas: ["games", "software"],
+    badge: "Play in the browser",
+    thumb: "covers/slava.webp",
+    title: "SLAVA: milk and honey",
+    category: "Personal project · 2026 · Individual",
+    role: "Author: game design and development, with AI support in coding and artwork.",
+    description: "A real-time strategy game from a Slavic fairy tale, where cows pay for the army. A campaign of eight missions, in English and Polish.",
+    tags: ["Godot 4", "GDScript", "Shaders", "Python", "JavaScript", "Multiplayer"],
+    color: "sand",
+    icon: "dice",
+    note: "Made for a computer with a mouse and a keyboard. The page downloads 53 MB before the game starts; there is nothing to install.",
+    repo: "https://github.com/tomasz-grzeskowiak/slava",
+    demo: "https://tomasz-grzeskowiak.github.io/slava/",
+    details:
+      "Your cows graze, walk home and give milk. Milk pays for houses and people, bees make honey, and honey turns a woodcutter into an axeman or a carpenter. Everybody has a name, a face and a job, and whoever falls does not come back. Then bandits come for the cows. The campaign, The Valley of Seven Meadows, has eight missions told by painted heroes: bring home stolen cows, survive a night of raids, lead a cart of amber through the marshes, guard bonfires on a midsummer night. After a victory three people go on to the next village, and one decision in the middle changes the last three missions. Scenarios, skirmishes against computer villages and a network game for up to four people use the same rules.\n\nI am the author of the game: the idea, the rules, the art direction and the development are mine, with AI support in coding and in making the artwork. It is strongly inspired by Polanie and Polanie II, two Polish strategy games in which milk pays for the army; the code, the maps and the pictures are its own.\n\nSLAVA is a prototype, version 0.17.0, made in Godot 4. The same game runs on the computer and in the browser; only the network game needs the computer version. The code is public, together with a list of what is still missing.",
+  },
+  {
     id: "witch-and-whiskers",
-    areas: ["software"],
+    areas: ["games", "software"],
     badge: "Play in the browser",
     thumb: "covers/witch-and-whiskers.webp",
     title: "Witch & Whiskers",
@@ -415,7 +434,7 @@ export const story: StoryChapter[] = [
   { kicker: "Chapter 3 · 2024", title: "Back to university, in Denmark", text: "BEng Software Engineering at VIA University College in Horsens (2024–2028, expected), specialising in Machine Learning and AI Engineering." },
   { kicker: "Chapter 4 · 2024–2026", title: "Every semester, a bigger system", text: "From VIA Pets in Java to the client/server VIA Hotel and the distributed VIA Calendar in C# and Java with gRPC, then Plantify: a smart pot with sensors, MQTT, .NET and machine learning. Scrum Master in three of these team projects.", projects: ["sep1", "sep2", "viacalendar", "plantify"] },
   { kicker: "Chapter 5 · 2026", title: "From university to industry", text: "A Power BI recruitment case led to my internship as a Digitalization Developer at Omterra (formerly Siemens Gamesa · Siemens Energy): self-service onboarding, access management and offboarding, with documentation and design guidelines for people and for AI tools.", projects: ["analytics", "self-service", "self-service-docs", "design"] },
-  { kicker: "Chapter 6 · 2026", title: "Built in my own time", text: "In my own time I build what I am curious about: energy data and forecasts, a project kit for manufacturing, a food diary app, a D&D bestiary and a pixel-art game.", projects: ["dk-power-watch", "dk-offshore-watch", "brickops", "rebite", "bestiary", "witch-and-whiskers"] },
+  { kicker: "Chapter 6 · 2026", title: "Built in my own time", text: "In my own time I build what I am curious about: energy data and forecasts, a project kit for manufacturing, a food diary app, a D&D bestiary and two games.", projects: ["dk-power-watch", "dk-offshore-watch", "brickops", "rebite", "bestiary", "witch-and-whiskers"] },
   { kicker: "Now · What’s next", title: "Let’s build something.", text: "I value structured work, practical problem-solving, reliability and constructive teamwork. See my projects, download my CV or write to me." },
 ];
 
@@ -632,6 +651,17 @@ export const studies: Record<
       "An app installed on an iPhone home screen keeps its own storage, apart from Safari, so the sign-in link in an email logs you in to the wrong place. A one-time code typed into the app itself fixes it.",
     outcome: "Live on Vercel and in use, installable on Android and iPhone, with a demo that needs no account and 38 tests in Vitest.",
   },
+  slava: {
+    challenge: "Make a strategy game with the calm of a village and the noise of a war, where every person matters, and let anybody try it from a link.",
+    solution:
+      "An economy built on a herd instead of mines: cows find grass, walk home and bring milk. Small armies of named people with 24 trades, ten large maps with their own colours and seasons, computer villages that live by the same rules as the player, and one game for the computer and the browser.",
+    contribution:
+      "I am the author: the idea, the game design and the rules, the art direction and the development, with AI support in coding and in making the artwork. I play the versions, decide what stays and what changes, and the project keeps a log of 118 decisions with their reasons and their price.",
+    architecture: ["Orders from people and computers", "World, one step function", "Snapshot of the whole game", "Drawing that only reads", "Browser and computer version"],
+    learning:
+      "Measure before you optimise. The slowest part of a frame in the browser turned out to be a single question that the engine asks the graphics card: 9.5 of the 11.8 ms of work.",
+    outcome: "A public prototype that anybody can play from a link, with a whole campaign, four ways to play and 333 automated tests. Nobody but me has tried the campaign yet, so how hard it is for others is still an open question.",
+  },
   "witch-and-whiskers": {
     challenge: "Make a small game that is cosy and funny, easy to understand from the first screen, and still worth replaying.",
     solution:
@@ -710,7 +740,7 @@ export const skills: [string, string, string[]][] = [
 
 
 // ── Screenshots on project pages (files live in /public/shots) ──
-export type Shot = { src: string; caption: string; anim?: boolean; wide?: boolean; video?: boolean; tall?: boolean; chart?: boolean };
+export type Shot = { src: string; caption: string; anim?: boolean; wide?: boolean; hd?: boolean; video?: boolean; tall?: boolean; chart?: boolean };
 export const galleries: Record<string, { note: string; shots: Shot[]; title?: string; eyebrow?: string }> = {
   "dk-power-watch": {
     eyebrow: "DASHBOARD AND FINDINGS",
@@ -911,6 +941,26 @@ export const galleries: Record<string, { note: string; shots: Shot[]; title?: st
       { src: "rb-restaurant", caption: "One restaurant: what to order again, maybe or skip, a link back to the delivery app, and the reminder when you log the same dish" },
       { src: "rb-dark", caption: "Dark theme, following the phone’s setting or chosen in Profile" },
       { src: "rb-signin", caption: "Sign-in with an email link or code, no password; Profile with theme, currency, chef reactions and a download of the whole diary" },
+    ],
+  },
+  slava: {
+    eyebrow: "THE GAME",
+    title: "What it looks like",
+    note: "Pictures and films from the running game. For the films a script set up some of the scenes and hid the panels. Click any image to open it full size.",
+    shots: [
+      { src: "slava-title", caption: "The first screen: behind the sign a village lives its own life while night falls and woodcutters build a house", anim: true, wide: true },
+      { src: "slava-milk", caption: "The herd pays for everything: cows find the best grass by themselves and bring the milk home", anim: true, hd: true },
+      { src: "slava-shrine", caption: "Four woodcutters put up a shrine: a stone foundation, log walls, a roof, and smoke at the end", anim: true, hd: true },
+      { src: "slava-trades", caption: "Eight trades, each with the two specialists it can become: from the woodcutter with an axeman and a carpenter to the gusli player, whose music makes everybody around fight faster", wide: true },
+      { src: "slava-story", caption: "The campaign is told by painted heroes; here the gusli player begins the second mission", hd: true },
+      { src: "slava-who-goes", caption: "After a victory you choose up to three people who go on to the next village, with their name, promotion and animal", hd: true },
+      { src: "slava-night-raid", caption: "Golden Fields at night: the army meets a raid by the barn, two minutes before dawn", hd: true },
+      { src: "slava-cart", caption: "Perun’s Pass: a cart of amber with its guards rolls down a snowy road, and the house spirit gives advice", hd: true },
+      { src: "slava-lands", caption: "Nine lands, each with its own colours, plants and season. The ground is painted by a shader while you play, so it stays sharp at every zoom", wide: true },
+      { src: "slava-storm", caption: "Storming the bandits’ camp: priests call lightning, and burning towers fall", anim: true, hd: true },
+      { src: "slava-village-war", caption: "War of three villages on the Amber Coast; here computers play all of them, by the same rules as a person", hd: true },
+      { src: "slava-fog", caption: "Fog of war: land that nobody has seen is blank parchment, and an army has just walked out of it", hd: true },
+      { src: "slava-night", caption: "A village at night: smoke over the roofs, light in the windows and doors, and the herd between the houses", hd: true },
     ],
   },
   "witch-and-whiskers": {
@@ -1193,6 +1243,34 @@ export const deepDives: Record<string, DeepDive> = {
     },
     testing: "38 tests with Vitest: formatting, dish grouping, both stores, parsing of shared links, and the data isolation rules, run against the real migrations in Postgres. They test the rules in the repository, not the hosted service.",
     source: "Simplified view of the app and its Supabase backend. The app itself is hosted on Vercel.",
+  },
+  slava: {
+    features: [
+      { icon: "paw", title: "Cows instead of gold mines", body: "The herd finds the best grass by itself, eats, walks home and gives milk. Whoever loses the cows loses the war." },
+      { icon: "users", title: "People, not units", body: "Eight trades and sixteen specialists: herbalists heal, priests call lightning, witches curse. A promoted person keeps their name and face, and a falcon, a wolf or a dog can go with them." },
+      { icon: "book", title: "A campaign with a decision", body: "Eight missions, each with goals of its own, told by eight heroes. What you do with the amber in the middle changes the last three." },
+      { icon: "cpu", title: "Computer villages that play fair", body: "They keep cows and bees, lay roads, build, promote people and go to war at the same prices as you. One advantage is left: they see through the fog." },
+      { icon: "network", title: "Up to four in one network", body: "A network game in one local network, together or against each other, with computers on the free places. In the computer version only." },
+      { icon: "globe", title: "One link to play", body: "The campaign, scenarios, skirmishes, sounds and saved games also work on a web page. The whole game is in English and Polish." },
+    ],
+    engineering: [
+      { title: "The whole game in one step function", body: "The world moves 30 steps a second and needs no window. That is why tests can play whole wars, a saved game goes on exactly like the original, and several computers can count the same world. Light, weather and smoke only read it: a test plays the same war with and without them and compares both worlds.", mine: true },
+      { title: "A network game that repairs itself", body: "Only orders travel between the computers, and every one counts the whole war. Once a second they compare a fingerprint of the world, and one that is out of step takes over a snapshot. A test puts a player out of step on purpose, and the game goes on.", mine: true },
+      { title: "From 20 to 51 frames a second", body: "In the browser every frame waited for the graphics card. Measuring found one question of the engine that took 9.5 of the 11.8 ms, and the page now remembers the answer. On one map the bridges needed 2,957 drawing commands; cut into short parts they need 159.", mine: true },
+      { title: "Can every mission be won?", body: "Two scripted players answer that: one follows the goals, the other does nothing. In missions 4 to 8 the first won 48 of 48 games and the second 0 of 10, so the missions can be won, but not by waiting.", mine: true },
+      { title: "People like paper dolls", body: "Finished frames for 24 trades and 80 characters would take thousands of pictures. Instead a person is about 21 painted pieces, placed anew in every frame with shared poses, so all people together take 19 MB.", mine: true },
+    ],
+    diagram: {
+      nodes: [
+        { icon: "users", tier: "Who plays", title: "Players", parts: ["You", "Computer villages", "Friends in the network"] },
+        { icon: "network", tier: "What travels", title: "Commands", parts: ["The same for people and computers", "Ten turns a second in the network"] },
+        { icon: "cpu", tier: "Rules · GDScript", title: "World", parts: ["30 steps a second, no window", "Missions as data", "A snapshot saves and repairs"] },
+        { icon: "monitor", tier: "Godot 4 · shaders", title: "Picture", parts: ["Painted ground and people", "Browser and computer"] },
+      ],
+      links: ["clicks", "same rules", "read only"],
+    },
+    testing: "333 automated tests play the game without a window: walking, milk and honey, fights, the campaign, saved games and the network game. The browser version was tried in Chrome on Windows, and the network game with several windows on one computer.",
+    source: "Simplified view of how the game is built.",
   },
   "witch-and-whiskers": {
     features: [

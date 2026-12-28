@@ -38,6 +38,7 @@ Every project has its own page with the problem, the solution, my part, a system
 | **So, What’s the Plan?** | *Work in progress.* Plans an outing in Aarhus: two to four stops that are open and a short walk apart, on a map lit by the real sun. TypeScript, Canvas, OpenStreetMap. | [Page](https://tomasz-grzeskowiak.github.io/#/project/so-whats-the-plan) · [Code](https://github.com/tomasz-grzeskowiak/so-whats-the-plan) · [Website](https://tomasz-grzeskowiak.github.io/so-whats-the-plan/) |
 | **404: Dinner not found** | Type what is in your fridge and see real recipes you can cook with it: what you have and what is missing. Or deal a wild card, one dish invented by AI and checked by a program. English and Polish. React, TypeScript, Python. | [Page](https://tomasz-grzeskowiak.github.io/#/project/dinner-not-found) · [Code](https://github.com/tomasz-grzeskowiak/dinner-not-found) · [Website](https://tomasz-grzeskowiak.github.io/dinner-not-found/) |
 | **ReBite** | A food diary for takeaway orders: what to order again, what to skip and what to change next time. React, TypeScript, Supabase, installable on any phone. | [Page](https://tomasz-grzeskowiak.github.io/#/project/rebite) · [Code](https://github.com/tomasz-grzeskowiak/rebite) · [Demo](https://rebite-woad.vercel.app/?demo) |
+| **SLAVA: milk and honey** | A real-time strategy game from a Slavic fairy tale, where cows pay for the army: a campaign of eight missions, skirmishes and a network game. Godot 4, GDScript, shaders, Python, 333 tests. | [Page](https://tomasz-grzeskowiak.github.io/#/project/slava) · [Code](https://github.com/tomasz-grzeskowiak/slava) · [Play](https://tomasz-grzeskowiak.github.io/slava/) |
 | **Witch & Whiskers** | A cosy turn-based roguelike in pixel art, in English and Polish, in one HTML file. JavaScript, Canvas, a Python pixel-art pipeline. | [Page](https://tomasz-grzeskowiak.github.io/#/project/witch-and-whiskers) · [Code](https://github.com/tomasz-grzeskowiak/witch-and-whiskers) · [Play](https://tomasz-grzeskowiak.github.io/witch-and-whiskers/) |
 | **Bestiary for D&D 5e** | Search, filters, stat blocks, similar monsters (k-NN) and an encounter builder for 334 monsters. React, TypeScript, 98 tests. | [Page](https://tomasz-grzeskowiak.github.io/#/project/bestiary) · [Code](https://github.com/tomasz-grzeskowiak/dnd-bestiary) |
 | **Plantify** | A smart plant pot with sensors, machine-learning watering and a web dashboard. Group project: my part was the database design and the IoT side. .NET, Arduino, MQTT, PostgreSQL. | [Page](https://tomasz-grzeskowiak.github.io/#/project/plantify) · [Code](https://github.com/tomasz-grzeskowiak/plantify) |
@@ -121,3 +122,7 @@ Version history: [CHANGELOG.md](CHANGELOG.md).
 ## Contact
 
 [LinkedIn](https://www.linkedin.com/in/tomasz-grzeskowiak) · [GitHub](https://github.com/tomasz-grzeskowiak) · email on the [website](https://tomasz-grzeskowiak.github.io/#/experience)
+
+## Credits
+
+**Author: Tomasz Grześkowiak** · [Portfolio](https://tomasz-grzeskowiak.github.io/) · [LinkedIn](https://www.linkedin.com/in/tomasz-grzeskowiak)<br>Content, design and code, with AI support in coding.

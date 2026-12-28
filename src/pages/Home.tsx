@@ -140,7 +140,7 @@ export default function Home() {
               <div className="explore-copy">
                 <span className="eyebrow">{tn(projects.length, "{n} project|{n} projects")}</span>
                 <h3>{t("Projects")}</h3>
-                <p>{t("Manufacturing support, a food diary app, a pixel-art game, energy forecasts, enterprise tools and university systems.")}</p>
+                <p>{t("Two games you can play in the browser, energy forecasts, manufacturing support, a food diary app, enterprise tools and university systems.")}</p>
                 <span className="explore-link">{t("See all projects")}{" "}<ArrowRight size={15} /></span>
               </div>
             </a>

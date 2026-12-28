@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Globe, Link2, Lock, Target, Lightbulb, UserRound, Flag, GraduationCap, Hammer } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Globe, Link2, Lock, Target, Lightbulb, UserRound, Flag, GraduationCap, Hammer, Monitor } from "lucide-react";
 import { Github } from "../components/BrandIcons";
 import { deepDives, galleries, projects, studies, type Project } from "../data";
 import SystemDiagram from "../components/SystemDiagram";
@@ -101,6 +101,13 @@ export default function ProjectPage({ p }: { p: Project }) {
         </Reveal>
       )}
 
+      {p.note && (
+        <Reveal className="notice">
+          <Monitor size={16} />
+          <span>{p.note}</span>
+        </Reveal>
+      )}
+
       {p.related && related && (
         <Reveal className="notice related">
           <Link2 size={16} />
@@ -130,7 +137,7 @@ export default function ProjectPage({ p }: { p: Project }) {
           <p className="small">{g.note}</p>
           <div className="gallery">
             {g.shots.map((sh) => (
-              <figure key={sh.src} className={(sh.wide ? "wide" : "") + (sh.tall ? " tall" : "") + (sh.chart ? " chart" : "")}>
+              <figure key={sh.src} className={(sh.wide ? "wide" : "") + (sh.tall ? " tall" : "") + (sh.chart ? " chart" : "") + (sh.hd ? " hd" : "")}>
                 {sh.video ? (
                   <video src={`./shots/${sh.src}.mp4`} poster={`./shots/${sh.src}-poster.webp`} muted loop autoPlay playsInline aria-label={sh.caption} />
                 ) : (
