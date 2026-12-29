@@ -312,3 +312,6 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 
 ## v3.43 — Games right after my own projects
 - Projects: the games moved from the end of the page to just below my own projects, above the work from industry. The filters use the same order.
+
+## v3.44 — Applied Skills in practice
+- Certifications & Training: the Applied Skills card in Power Automate says that the skill is used in the internship at Omterra.
