@@ -5,7 +5,7 @@ import SectionHead from "./SectionHead";
 import { underlined } from "./Underline";
 import { dateLocale, lang, t, tn } from "../i18n";
 
-// Certifications & Training: a featured AZ-900 card, totals, then one collapsible card per area.
+// Certifications & Training: a featured AZ-900 card, two smaller featured cards, totals, then one collapsible card per area.
 // Everything is rendered from src/certificates.json; each title opens its certificate in a new tab.
 
 type Item = {
@@ -21,6 +21,7 @@ type Item = {
   featured?: boolean;
   badge?: string;
   verifyUrl?: string;
+  note?: string;
   alsoIncludes?: string[];
 };
 type Category = { id: string; title: string; subtitle: string; note?: string };
@@ -120,8 +121,34 @@ function Topic({ cat, index }: { cat: Category; index: number }) {
   );
 }
 
+// A smaller featured card: the text on the left, the certificate itself on the right.
+function Featured({ item, delay }: { item: Item; delay: number }) {
+  return (
+    <Reveal delay={delay} className="card cert-feature cert-feature-sm">
+      <div className="cf-copy">
+        <span className="eyebrow">{item.provider} · {parts(item.date)[0]}</span>
+        <h3>{t(item.title)}</h3>
+        <p>{item.note ? t(item.note) : t("Earned {date}.", { date: fmt(item.date) })}</p>
+        <div className="actions">
+          {item.verifyUrl && (
+            <a className="button primary" href={item.verifyUrl} target="_blank" rel="noopener noreferrer">
+              {t("Verify on Microsoft Learn")}{" "}<ArrowUpRight size={15} />
+            </a>
+          )}
+          <a className="button" href={href(item)} target="_blank" rel="noopener noreferrer">
+            {t("View certificate")}{" "}<ArrowUpRight size={15} />
+          </a>
+        </div>
+      </div>
+      <a className="cf-thumb" href={href(item)} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+        <img src={href(item)} alt="" loading="lazy" />
+      </a>
+    </Reveal>
+  );
+}
+
 export default function Certifications() {
-  const az = items.find((i) => i.featured)!;
+  const [az, ...others] = items.filter((i) => i.featured);
   const hours = Math.floor(learn.trainingMinutes / 60);
   const skillsoft = items.filter((i) => i.provider.startsWith("Siemens")).length;
 
@@ -154,6 +181,12 @@ export default function Certifications() {
           <img src={href(az)} alt="" loading="lazy" />
         </a>
       </Reveal>
+
+      <div className="two-grid cert-pair">
+        {others.map((i, n) => (
+          <Featured key={i.id} item={i} delay={n * 0.06} />
+        ))}
+      </div>
 
       <Reveal className="stat-strip cert-stats">
         <div><strong>{learn.modules}</strong><span>{t("modules · Microsoft Learn")}</span></div>

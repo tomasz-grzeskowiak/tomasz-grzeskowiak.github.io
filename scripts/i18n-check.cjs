@@ -58,7 +58,9 @@ fs.rmSync(path.dirname(out), { recursive: true });
     walk(x, where ? `${where}.${k}` : k);
   }
 })({ ...data }, "");
-for (const c of JSON.parse(fs.readFileSync(path.join(SRC, "certificates.json"), "utf8")).categories) [c.title, c.subtitle, c.note].forEach((x) => x && add(x, "certificates.json"));
+const certs = JSON.parse(fs.readFileSync(path.join(SRC, "certificates.json"), "utf8"));
+for (const c of certs.categories) [c.title, c.subtitle, c.note].forEach((x) => x && add(x, "certificates.json"));
+for (const i of certs.items) if (i.note) add(i.note, "certificates.json");
 
 // "4,078", "4.078" and "4 078" are the same number, and so are "1.46" and "1,46".
 const numbers = (s, english) => (english ? s.replace(/(\d),(?=\d{3}(?!\d))/g, "$1") : s.replace(/(\d)[.\u00a0 ](?=\d{3}(?!\d))/g, "$1").replace(/(\d),(\d)/g, "$1.$2")).match(/\d+(\.\d+)?/g) || [];

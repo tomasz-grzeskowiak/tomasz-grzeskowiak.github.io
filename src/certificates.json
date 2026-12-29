@@ -1,9 +1,9 @@
 {
   "summary": {
     "microsoftLearn": {
-      "modules": 62,
-      "learningPaths": 23,
-      "trainingMinutes": 3073,
+      "modules": 65,
+      "learningPaths": 24,
+      "trainingMinutes": 3184,
       "transcriptUrl": "https://learn.microsoft.com/en-us/users/grzeskowiaktomaszmaciej-0969/transcript/dr999fx8wzq6m4w"
     }
   },
@@ -48,6 +48,30 @@
       "file": "certificates/microsoft/azure-fundamentals-az-900.webp",
       "badge": "certificates/microsoft/azure-fundamentals-badge.webp",
       "verifyUrl": "https://www.credly.com/badges/f5738321-6038-4f20-9d76-3e99400213dd"
+    },
+    {
+      "id": "applied-skills-power-automate",
+      "title": "Create and manage automated processes by using Power Automate",
+      "provider": "Microsoft Applied Skills",
+      "type": "applied skill",
+      "date": "2026-12-29",
+      "category": null,
+      "parent": null,
+      "featured": true,
+      "file": "certificates/microsoft/applied-skills-power-automate.webp",
+      "verifyUrl": "https://learn.microsoft.com/api/credentials/share/en-us/GrzeskowiakTomaszMaciej-0969/D794E877311D6A65?sharingId=7B566ADC10C367BF"
+    },
+    {
+      "id": "sql-database-infrastructure-administration",
+      "title": "SQL Database Infrastructure Administration",
+      "provider": "PSinf",
+      "type": "training",
+      "date": "2019-11-29",
+      "category": null,
+      "parent": null,
+      "featured": true,
+      "note": "A five-day training course, 40 hours. The certificate is in Polish.",
+      "file": "certificates/psinf/sql-database-infrastructure-administration.webp"
     },
     {
       "id": "build-intelligent-apps-and-portals-with-microsoft-power-apps",
@@ -452,6 +476,51 @@
         "get-started-with-power-automate",
         "get-started-with-power-apps-canvas-apps"
       ]
+    },
+    {
+      "id": "create-and-manage-automated-processes-by-using-power-automate",
+      "title": "Create and Manage Automated Processes by using Power Automate",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-12-29",
+      "category": "power-platform",
+      "parent": null,
+      "file": null,
+      "url": "https://learn.microsoft.com/en-us/training/paths/create-manage-automated-processes-by-using-power-automate/",
+      "alsoIncludes": [
+        "get-started-with-power-automate",
+        "build-approval-flows-with-power-automate"
+      ]
+    },
+    {
+      "id": "build-flows-to-manage-user-information",
+      "title": "Build flows to manage user information",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-12-29",
+      "category": "power-platform",
+      "parent": "create-and-manage-automated-processes-by-using-power-automate",
+      "file": "certificates/microsoft/build-flows-to-manage-user-information.webp"
+    },
+    {
+      "id": "power-automates-deep-integration-across-multiple-data-sources",
+      "title": "Power Automate’s deep integration across multiple data sources",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-12-29",
+      "category": "power-platform",
+      "parent": "create-and-manage-automated-processes-by-using-power-automate",
+      "file": "certificates/microsoft/power-automates-deep-integration-across-multiple-data-sources.webp"
+    },
+    {
+      "id": "guided-project-create-and-manage-automated-processes-with-power-automate",
+      "title": "Guided Project - Create and manage automated processes with Power Automate",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-12-29",
+      "category": "power-platform",
+      "parent": "create-and-manage-automated-processes-by-using-power-automate",
+      "file": "certificates/microsoft/guided-project-create-and-manage-automated-processes-with-power-automate.webp"
     },
     {
       "id": "prepare-and-visualize-data-with-microsoft-power-bi",

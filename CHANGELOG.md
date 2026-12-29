@@ -302,3 +302,7 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 
 ## v3.40 — One wording for authorship
 - Every own project names the author and the AI support in the same way: on the project page, in the contribution card and in the README of its repository. Team projects keep the credit of the team.
+
+## v3.41 — Applied Skills and SQL training
+- Experience: two more highlighted certificates under AZ-900: Microsoft Applied Skills in Power Automate, with a link to verify it, and a 40-hour course in SQL database administration (PSinf, 2019). Both are in the education section too.
+- Power Platform: a new learning path with three modules. The Microsoft Learn totals are up to date.

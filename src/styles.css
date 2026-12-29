@@ -1598,6 +1598,11 @@ html:not([data-theme="light"]) .cert-feature { background: #1f2430; border-color
 .cf-thumb { display: block; border-radius: 8px; overflow: hidden; transform: rotate(2deg); box-shadow: 0 30px 50px -24px #000; transition: transform 0.45s var(--ease); }
 .cf-thumb:hover { transform: rotate(0deg) translateY(-4px); }
 .cf-thumb img { display: block; width: 100%; }
+.cert-pair { margin-top: 16px; }
+.cert-feature-sm { grid-template-columns: minmax(0, 1fr) 132px; gap: 28px; padding: 30px 32px; }
+.cert-feature-sm .cf-copy { display: flex; flex-direction: column; align-items: flex-start; height: 100%; }
+.cert-feature-sm .cf-copy h3 { font-size: clamp(22px, 2.1vw, 26px); line-height: 1.18; }
+.cert-feature-sm .cf-copy .actions { margin-top: auto; padding-top: 22px; }
 .cert-stats { margin-top: 16px; }
 .cert-transcript { margin-top: 18px; }
 .ct-list { display: grid; gap: 12px; margin-top: 32px; }
@@ -1636,10 +1641,12 @@ html:not([data-theme="light"]) .cert-feature { background: #1f2430; border-color
 }
 @media (max-width: 900px) {
   .cert-feature { grid-template-columns: auto minmax(0, 1fr); }
-  .cf-thumb { display: none; }
+  .cert-feature-sm { grid-template-columns: minmax(0, 1fr) 132px; }
+  .cert-feature:not(.cert-feature-sm) .cf-thumb { display: none; }
 }
 @media (max-width: 640px) {
   .cert-feature { grid-template-columns: 1fr; gap: 22px; padding: 26px 22px; }
+  .cert-feature-sm .cf-thumb { width: 112px; order: -1; }
   .cf-badge { width: 112px; height: 112px; }
   .cf-badge img { width: 78px; }
   .ct-card summary { grid-template-columns: minmax(0, 1fr) 20px; gap: 10px 12px; padding: 20px 20px; }
