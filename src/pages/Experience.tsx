@@ -3,7 +3,7 @@ import { Linkedin } from "../components/BrandIcons";
 import { certificates, earlier, education, languages, profile } from "../data";
 import Reveal from "../components/Reveal";
 import SectionHead from "../components/SectionHead";
-import Career from "../components/Career";
+import Career, { OrgLink } from "../components/Career";
 import Certifications from "../components/Certifications";
 import { underlined } from "../components/Underline";
 import { t } from "../i18n";
@@ -75,15 +75,18 @@ export default function Experience() {
           <Reveal className="card edu-card">
             <span className="eyebrow about-label">{t("DEGREES")}</span>
             <ol className="edu-list">
-              {education.map((e) => (
-                <li key={e.title}>
-                  <span className="edu-period">{e.period}</span>
-                  <div>
-                    <strong>{e.title}</strong>
-                    <p>{e.org}</p>
-                  </div>
-                </li>
-              ))}
+              {education.map((e) => {
+                const [school, ...rest] = e.org.split(" · "); // only the name of the school is a link
+                return (
+                  <li key={e.title}>
+                    <span className="edu-period">{e.period}</span>
+                    <div>
+                      <strong>{e.title}</strong>
+                      <p><OrgLink name={school} url={e.url} />{rest.map((x) => " · " + x)}</p>
+                    </div>
+                  </li>
+                );
+              })}
             </ol>
           </Reveal>
           <div className="exp-side">

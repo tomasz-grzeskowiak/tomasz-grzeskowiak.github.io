@@ -315,3 +315,7 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 
 ## v3.44 — Applied Skills in practice
 - Certifications & Training: the Applied Skills card in Power Automate says that the skill is used in the internship at Omterra.
+
+## v3.45 — Links to the schools
+- Experience: the three universities in the education section link to their websites.
+- Experience: the word "formerly" is gone from the row of company logos. The company line above it still says it.

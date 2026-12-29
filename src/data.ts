@@ -1634,9 +1634,9 @@ export const physio = {
 };
 
 export const education = [
-  { period: "2024 — 2028", title: "BEng Software Engineering", org: "VIA University College · specialisation in Machine Learning and AI Engineering" },
-  { period: "2015 — 2020", title: "MSc Physiotherapy", org: "Bydgoszcz College" },
-  { period: "2011 — 2016", title: "BEng Biotechnology", org: "University of Technology and Life Sciences, Bydgoszcz" },
+  { period: "2024 — 2028", title: "BEng Software Engineering", org: "VIA University College · specialisation in Machine Learning and AI Engineering", url: "https://www.via.dk/uddannelser/campusser/horsens" },
+  { period: "2015 — 2020", title: "MSc Physiotherapy", org: "Bydgoszcz College", url: "https://bsw.edu.pl/" },
+  { period: "2011 — 2016", title: "BEng Biotechnology", org: "University of Technology and Life Sciences, Bydgoszcz", url: "https://pbs.edu.pl/pl/" },
 ];
 
 // Experience page: everything a recruiter checks after the CV.

@@ -25,8 +25,8 @@ function Node({ label, live = false, small = false }: { label: string; live?: bo
   );
 }
 
-// An employer's name, linked to its website (in a new tab) when there is one.
-function OrgLink({ name, url, lang }: { name: string; url?: string; lang?: string }) {
+// The name of an employer or a school, linked to its website (in a new tab) when there is one.
+export function OrgLink({ name, url, lang }: { name: string; url?: string; lang?: string }) {
   if (!url) return <>{name}</>;
   return (
     <>
@@ -41,13 +41,13 @@ function OrgLink({ name, url, lang }: { name: string; url?: string; lang?: strin
 
 type Logo = { src: string; name: string; width: number; height: number; plate?: string };
 
-// Company logos in their own colours, on a light plate in the dark theme. Earlier names of the company are smaller and marked as such.
+// Company logos in their own colours, on a light plate in the dark theme. Logos of the earlier company names come after a thin line.
 function Logos({ logos, former }: { logos: Logo[]; former?: Logo[] }) {
   const img = (l: Logo) => <img key={l.src} src={`./logos/${l.src}`} alt={t("{name} logo", { name: l.name })} width={l.width} height={l.height} />;
   return (
     <div className="job-logos">
       <span className="job-logo-set">{logos.map(img)}</span>
-      {former && <span className="job-logo-set former"><i>{t("formerly")}</i>{former.map(img)}</span>}
+      {former && <span className="job-logo-set former">{former.map(img)}</span>}
     </div>
   );
 }
