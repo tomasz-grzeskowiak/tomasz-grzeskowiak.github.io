@@ -9,7 +9,7 @@ export default function Projects() {
       <SectionHead
         eyebrow={t("PROJECTS")}
         title={underlined("Things I’ve <u>built</u>.")}
-        note={t("My own projects first, then work from industry and university systems, and my games at the end.")}
+        note={t("My own projects first, then my games, then work from industry and university systems.")}
       />
       <ProjectsGrid />
     </section>

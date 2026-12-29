@@ -12,22 +12,28 @@
       "id": "power-platform",
       "title": "Power Platform",
       "subtitle": "Power Apps & Power Automate",
-      "note": "Applied in practice at Omterra — Self Service Administration (Power Apps + Power Automate)"
+      "note": "Applied in practice at Omterra: <a>Self-Service Administration</a>, built with Power Apps and Power Automate.",
+      "links": ["self-service"]
     },
     {
       "id": "data-analytics",
       "title": "Data & Analytics",
-      "subtitle": "Power BI & Microsoft Fabric"
+      "subtitle": "Power BI & Microsoft Fabric",
+      "note": "Applied in practice: Power BI reports in <a>BrickOps</a> and <b>Wind Energy Analytics</b>.",
+      "links": ["brickops", "analytics"]
     },
     {
       "id": "ai-machine-learning",
       "title": "AI & Machine Learning",
-      "subtitle": "Siemens Energy / Skillsoft"
+      "subtitle": "Siemens Energy / Skillsoft",
+      "note": "Applied in practice: machine learning in <a>Danish Power Watch</a>, <b>DK Offshore Watch</b> and <c>Machine Learning Notebooks</c>.",
+      "links": ["dk-power-watch", "dk-offshore-watch", "ml-coursework"]
     },
     {
       "id": "cloud-data-fundamentals",
       "title": "Cloud & Data Fundamentals",
-      "subtitle": "Azure cloud concepts & core data concepts"
+      "subtitle": "Azure cloud concepts & core data concepts",
+      "note": "Applied in practice at Atos: SQL Server and Azure SQL databases in production, 2019 to 2022."
     },
     {
       "id": "microsoft-365-copilot",
@@ -71,6 +77,7 @@
       "parent": null,
       "featured": true,
       "note": "A five-day training course, 40 hours. The certificate is in Polish.",
+      "applied": "Applied in practice at Atos: around 500 SQL Server instances, with 24/7 on-call.",
       "file": "certificates/psinf/sql-database-infrastructure-administration.webp"
     },
     {

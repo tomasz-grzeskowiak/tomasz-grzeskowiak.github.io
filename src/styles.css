@@ -1603,6 +1603,7 @@ html:not([data-theme="light"]) .cert-feature { background: #1f2430; border-color
 .cert-feature-sm .cf-copy { display: flex; flex-direction: column; align-items: flex-start; height: 100%; }
 .cert-feature-sm .cf-copy h3 { font-size: clamp(22px, 2.1vw, 26px); line-height: 1.18; }
 .cert-feature-sm .cf-copy .actions { margin-top: auto; padding-top: 22px; }
+.cert-feature .cf-applied { margin-top: 14px; padding-left: 12px; border-left: 2px solid #d8c39f; color: #f7f3ee; font-size: 14.5px; }
 .cert-stats { margin-top: 16px; }
 .cert-transcript { margin-top: 18px; }
 .ct-list { display: grid; gap: 12px; margin-top: 32px; }
@@ -1621,6 +1622,8 @@ html:not([data-theme="light"]) .cert-feature { background: #1f2430; border-color
 .ct-card[open] summary { border-bottom: 1px solid var(--border); }
 .ct-body { padding: 6px 30px 24px 84px; }
 .ct-note { margin: 18px 0 4px; padding: 12px 16px; border-left: 2px solid var(--accent-2); background: var(--card-2); font-size: 14.5px; }
+.ct-note a { font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent-2); text-underline-offset: 3px; transition: color 0.2s; }
+.ct-note a:hover { color: var(--accent); }
 .ct-paths { list-style: none; margin: 0; padding: 0; }
 .ct-paths > li { padding: 18px 0; border-bottom: 1px solid var(--border); }
 .ct-paths > li:last-child { border-bottom: 0; padding-bottom: 4px; }

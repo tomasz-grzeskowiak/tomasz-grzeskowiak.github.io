@@ -3,7 +3,7 @@ import data from "../certificates.json";
 import Reveal from "./Reveal";
 import SectionHead from "./SectionHead";
 import { underlined } from "./Underline";
-import { dateLocale, lang, t, tn } from "../i18n";
+import { dateLocale, lang, t, tn, tx } from "../i18n";
 
 // Certifications & Training: a featured AZ-900 card, two smaller featured cards, totals, then one collapsible card per area.
 // Everything is rendered from src/certificates.json; each title opens its certificate in a new tab.
@@ -22,9 +22,11 @@ type Item = {
   badge?: string;
   verifyUrl?: string;
   note?: string;
+  applied?: string;
   alsoIncludes?: string[];
 };
-type Category = { id: string; title: string; subtitle: string; note?: string };
+// In a note, <a>, <b> and <c> mark project names; `links` lists the projects they open, in the same order.
+type Category = { id: string; title: string; subtitle: string; note?: string; links?: string[] };
 
 const items = data.items as Item[];
 const categories = data.categories as Category[];
@@ -63,6 +65,11 @@ function CertLink({ item }: { item: Item }) {
   );
 }
 
+function Note({ cat }: { cat: Category }) {
+  const link = (n: number) => (name: string) => <a href={"#/project/" + cat.links?.[n]}>{name}</a>;
+  return <p className="ct-note">{tx(cat.note!, { a: link(0), b: link(1), c: link(2) })}</p>;
+}
+
 function Topic({ cat, index }: { cat: Category; index: number }) {
   const inCat = items.filter((i) => i.category === cat.id && !i.featured);
   const parents = inCat.filter((i) => !i.parent);
@@ -88,7 +95,7 @@ function Topic({ cat, index }: { cat: Category; index: number }) {
           <ChevronDown className="ct-chev" size={20} aria-hidden="true" />
         </summary>
         <div className="ct-body">
-          {cat.note && <p className="ct-note">{t(cat.note)}</p>}
+          {cat.note && <Note cat={cat} />}
           <ol className="ct-paths">
             {parents.map((p) => {
               const kids = children.filter((c) => c.parent === p.id);
@@ -129,6 +136,7 @@ function Featured({ item, delay }: { item: Item; delay: number }) {
         <span className="eyebrow">{item.provider} · {parts(item.date)[0]}</span>
         <h3>{t(item.title)}</h3>
         <p>{item.note ? t(item.note) : t("Earned {date}.", { date: fmt(item.date) })}</p>
+        {item.applied && <p className="cf-applied">{t(item.applied)}</p>}
         <div className="actions">
           {item.verifyUrl && (
             <a className="button primary" href={item.verifyUrl} target="_blank" rel="noopener noreferrer">

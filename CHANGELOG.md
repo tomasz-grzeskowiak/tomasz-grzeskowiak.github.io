@@ -306,3 +306,9 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 ## v3.41 — Applied Skills and SQL training
 - Experience: two more highlighted certificates under AZ-900: Microsoft Applied Skills in Power Automate, with a link to verify it, and a 40-hour course in SQL database administration (PSinf, 2019). Both are in the education section too.
 - Power Platform: a new learning path with three modules. The Microsoft Learn totals are up to date.
+
+## v3.42 — Applied in practice
+- Certifications & Training: the SQL course, Data & Analytics, AI & Machine Learning and Cloud & Data Fundamentals now say where the skills were used, like Power Platform already did. Project names open their case studies.
+
+## v3.43 — Games right after my own projects
+- Projects: the games moved from the end of the page to just below my own projects, above the work from industry. The filters use the same order.
