@@ -1,9 +1,9 @@
 {
   "summary": {
     "microsoftLearn": {
-      "modules": 65,
-      "learningPaths": 24,
-      "trainingMinutes": 3184,
+      "modules": 68,
+      "learningPaths": 25,
+      "trainingMinutes": 3340,
       "transcriptUrl": "https://learn.microsoft.com/en-us/users/grzeskowiaktomaszmaciej-0969/transcript/dr999fx8wzq6m4w"
     }
   },
@@ -51,9 +51,23 @@
       "category": "cloud-data-fundamentals",
       "parent": null,
       "featured": true,
+      "applied": "Applied in practice at Atos: Azure SQL databases, next to SQL Server versions 2008 to 2019.",
       "file": "certificates/microsoft/azure-fundamentals-az-900.webp",
       "badge": "certificates/microsoft/azure-fundamentals-badge.webp",
       "verifyUrl": "https://www.credly.com/badges/f5738321-6038-4f20-9d76-3e99400213dd"
+    },
+    {
+      "id": "applied-skills-power-apps",
+      "title": "Create and manage canvas apps with Power Apps",
+      "provider": "Microsoft Applied Skills",
+      "type": "applied skill",
+      "date": "2026-12-30",
+      "category": null,
+      "parent": null,
+      "featured": true,
+      "applied": "Applied in practice in my internship at Omterra (formerly Siemens Gamesa · Siemens Energy).",
+      "file": "certificates/microsoft/applied-skills-power-apps.webp",
+      "verifyUrl": "https://learn.microsoft.com/en-us/users/grzeskowiaktomaszmaciej-0969/credentials/69167545360effeb"
     },
     {
       "id": "applied-skills-power-automate",
@@ -493,8 +507,7 @@
       "date": "2026-12-29",
       "category": "power-platform",
       "parent": null,
-      "file": null,
-      "url": "https://learn.microsoft.com/en-us/training/paths/create-manage-automated-processes-by-using-power-automate/",
+      "file": "certificates/microsoft/create-and-manage-automated-processes-by-using-power-automate.webp",
       "alsoIncludes": [
         "get-started-with-power-automate",
         "build-approval-flows-with-power-automate"
@@ -529,6 +542,52 @@
       "category": "power-platform",
       "parent": "create-and-manage-automated-processes-by-using-power-automate",
       "file": "certificates/microsoft/guided-project-create-and-manage-automated-processes-with-power-automate.webp"
+    },
+    {
+      "id": "create-and-manage-canvas-apps-with-power-apps",
+      "title": "Create and manage canvas apps with Power Apps",
+      "provider": "Microsoft Learn",
+      "type": "learning path",
+      "date": "2026-12-30",
+      "category": "power-platform",
+      "parent": null,
+      "file": "certificates/microsoft/create-and-manage-canvas-apps-with-power-apps.webp",
+      "alsoIncludes": [
+        "get-started-with-power-apps-canvas-apps",
+        "customize-a-canvas-app-in-power-apps",
+        "how-to-build-the-user-interface-in-a-canvas-app-in-power-apps",
+        "publish-share-and-maintain-a-canvas-app"
+      ]
+    },
+    {
+      "id": "work-with-external-data-in-a-power-apps-canvas-app",
+      "title": "Work with external data in a Power Apps canvas app",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-12-30",
+      "category": "power-platform",
+      "parent": "create-and-manage-canvas-apps-with-power-apps",
+      "file": "certificates/microsoft/work-with-external-data-in-a-power-apps-canvas-app.webp"
+    },
+    {
+      "id": "write-data-in-a-power-apps-canvas-app",
+      "title": "Write data in a Power Apps canvas app",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-12-30",
+      "category": "power-platform",
+      "parent": "create-and-manage-canvas-apps-with-power-apps",
+      "file": "certificates/microsoft/write-data-in-a-power-apps-canvas-app.webp"
+    },
+    {
+      "id": "guided-project-create-and-manage-canvas-apps-with-power-apps",
+      "title": "Guided Project - Create and manage canvas apps with Power Apps",
+      "provider": "Microsoft Learn",
+      "type": "module",
+      "date": "2026-12-30",
+      "category": "power-platform",
+      "parent": "create-and-manage-canvas-apps-with-power-apps",
+      "file": "certificates/microsoft/guided-project-create-and-manage-canvas-apps-with-power-apps.webp"
     },
     {
       "id": "prepare-and-visualize-data-with-microsoft-power-bi",

@@ -319,3 +319,8 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 ## v3.45 — Links to the schools
 - Experience: the three universities in the education section link to their websites.
 - Experience: the word "formerly" is gone from the row of company logos. The company line above it still says it.
+
+## v3.46 — Power Apps, and Azure in practice
+- Certifications & Training: the AZ-900 card says that the knowledge was used at Atos, with Azure SQL databases.
+- Certifications & Training: a second Microsoft Applied Skills card, canvas apps with Power Apps, with a link to verify it.
+- Power Platform: a new learning path in canvas apps with three modules, and the one in automated processes opens its certificate. The Microsoft Learn totals are up to date.

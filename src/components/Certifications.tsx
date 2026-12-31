@@ -176,6 +176,7 @@ export default function Certifications() {
           <span className="eyebrow">{az.provider} · {parts(az.date)[0]}</span>
           <h3>{az.title}</h3>
           <p>{t("Earned {date}.", { date: fmt(az.date) })}</p>
+          {az.applied && <p className="cf-applied">{t(az.applied)}</p>}
           <div className="actions">
             <a className="button primary" href={az.verifyUrl} target="_blank" rel="noopener noreferrer">
               {t("Verify on Credly")}{" "}<ArrowUpRight size={15} />

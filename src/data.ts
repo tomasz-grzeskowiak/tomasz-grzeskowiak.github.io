@@ -1646,6 +1646,7 @@ export const earlier = [
 ];
 export const certificates = [
   { title: "AZ-900 Microsoft Azure Fundamentals", org: "Microsoft", date: "December 2020" },
+  { title: "Applied Skills: Create and manage canvas apps with Power Apps", org: "Microsoft", date: "December 2026" },
   { title: "Applied Skills: Create and manage automated processes by using Power Automate", org: "Microsoft", date: "December 2026" },
   { title: "SQL Database Infrastructure Administration", org: "PSinf · 40 hours", date: "November 2019" },
 ];
