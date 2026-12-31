@@ -65,7 +65,7 @@ Every project has its own page with the problem, the solution, my part, a system
 
 ## How it is built
 
-React 19 · TypeScript · Vite · Tailwind CSS 4 · Motion · Lucide icons · Newsreader, Inter and JetBrains Mono fonts.
+React 19 · TypeScript · Vite · Tailwind CSS 4 · Motion · Lucide icons · Newsreader, Inter and JetBrains Mono fonts ([licences](public/licences.txt)).
 
 - **One data file.** All content lives in [`src/data.ts`](src/data.ts): profile, experience, skills, projects, case studies, galleries and deep dives. Adding a project means adding data, not markup.
 - **Three languages.** English is the source, and [`src/i18n/pl.json`](src/i18n/pl.json) and [`da.json`](src/i18n/da.json) hold the Polish and Danish texts, keyed by the English ones. Only the chosen language is downloaded. `npm run i18n`, part of the build, stops on a missing translation or a number that differs.
@@ -105,6 +105,7 @@ public/
   covers/           project covers (SVG)
   og/               link preview pictures, 1200 x 630 (portfolio.jpg for the site, one per project)
   shots/            screenshots and charts on project pages (WebP)
+  licences.txt      licence of the three fonts (SIL Open Font License 1.1)
   Tomasz_Grzeskowiak_CV.pdf
 cv/                 CV generator (Word file), its photo and the Word-to-PDF script
 scripts/            og-cards.cjs (link preview pictures) and subset-fonts.py (small font files)

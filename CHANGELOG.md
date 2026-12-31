@@ -327,3 +327,6 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 
 ## v3.47 — Both physiotherapy degrees
 - Education, the presentation and the CV name the BSc and the MSc in Physiotherapy, not only the MSc.
+
+## v3.48 — Font licences
+- `licences.txt` on the site names the authors of the three fonts (Inter, Newsreader, JetBrains Mono) and holds their licence, the SIL Open Font License 1.1.
