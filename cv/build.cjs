@@ -212,7 +212,7 @@ const cv = new Document({
     section("Education"),
     rows([
       ["2024 — 2028", "BEng Software Engineering", "VIA University College, Horsens · specialisation in Machine Learning and AI Engineering"],
-      ["2015 — 2020", "MSc Physiotherapy", "Bydgoszcz College"],
+      ["2015 — 2020", "BSc and MSc Physiotherapy", "Bydgoszcz College"],
       ["2011 — 2016", "BEng Biotechnology", "University of Technology and Life Sciences, Bydgoszcz"],
     ]),
 

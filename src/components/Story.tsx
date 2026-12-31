@@ -219,7 +219,7 @@ const S: Scene[] = [
         <Card><div className="st-yr">2011–2016</div><h3>{t("BEng Biotechnology")}</h3><p>{t("Analytical thinking and complex biological systems.")}</p></Card>
       </It>
       <It x={760} y={450} w={740} s={2} a="right" step={st}>
-        <Card><div className="st-yr">2013–2020</div><h3>{t("Massage therapy · MSc Physiotherapy")}</h3><p>{t("Working with people, and seeing problems from their side.")}</p></Card>
+        <Card><div className="st-yr">2013–2020</div><h3>{t("Massage · BSc and MSc Physiotherapy")}</h3><p>{t("Working with people, and seeing problems from their side.")}</p></Card>
       </It>
       <It x={760} y={690} w={740} s={3} step={st}>
         <div className="st-cap">{tx("Complex systems first, <e>then the human side of problems.</e>", mark)}</div>

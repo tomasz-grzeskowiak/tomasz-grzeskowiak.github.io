@@ -429,7 +429,7 @@ The game is plain JavaScript with no framework and no runtime dependencies, buil
 export type StoryChapter = { kicker: string; title: string; text: string; projects?: string[] };
 export const story: StoryChapter[] = [
   { kicker: "A personal introduction", title: "Hi, I’m Tomasz.", text: "Data, AI and enterprise automation, with a science background, enterprise IT experience and software engineering studies behind it." },
-  { kicker: "Chapter 1 · 2011–2020", title: "From science to people", text: "A BEng in Biotechnology, then massage therapy and an MSc in Physiotherapy: complex systems first, then the human side of problems." },
+  { kicker: "Chapter 1 · 2011–2020", title: "From science to people", text: "A BEng in Biotechnology, then massage therapy, a BSc and an MSc in Physiotherapy: complex systems first, then the human side of problems." },
   { kicker: "Chapter 2 · 2019–2022", title: "SQL Server DBA at Atos", text: "Around 500 SQL Server instances, databases over 12 TB and 24/7 on-call for production systems: Always On, migrations, backup and recovery, performance, SSIS and SSRS." },
   { kicker: "Chapter 3 · 2024", title: "Back to university, in Denmark", text: "BEng Software Engineering at VIA University College in Horsens (2024–2028, expected), specialising in Machine Learning and AI Engineering." },
   { kicker: "Chapter 4 · 2024–2026", title: "Every semester, a bigger system", text: "From VIA Pets in Java to the client/server VIA Hotel and the distributed VIA Calendar in C# and Java with gRPC, then Plantify: a smart pot with sensors, MQTT, .NET and machine learning. Scrum Master in three of these team projects.", projects: ["sep1", "sep2", "viacalendar", "plantify"] },
@@ -1635,7 +1635,7 @@ export const physio = {
 
 export const education = [
   { period: "2024 — 2028", title: "BEng Software Engineering", org: "VIA University College · specialisation in Machine Learning and AI Engineering", url: "https://www.via.dk/uddannelser/campusser/horsens" },
-  { period: "2015 — 2020", title: "MSc Physiotherapy", org: "Bydgoszcz College", url: "https://bsw.edu.pl/" },
+  { period: "2015 — 2020", title: "BSc and MSc Physiotherapy", org: "Bydgoszcz College", url: "https://bsw.edu.pl/" },
   { period: "2011 — 2016", title: "BEng Biotechnology", org: "University of Technology and Life Sciences, Bydgoszcz", url: "https://pbs.edu.pl/pl/" },
 ];
 

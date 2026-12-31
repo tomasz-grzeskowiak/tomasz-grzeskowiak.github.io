@@ -324,3 +324,6 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 - Certifications & Training: the AZ-900 card says that the knowledge was used at Atos, with Azure SQL databases.
 - Certifications & Training: a second Microsoft Applied Skills card, canvas apps with Power Apps, with a link to verify it.
 - Power Platform: a new learning path in canvas apps with three modules, and the one in automated processes opens its certificate. The Microsoft Learn totals are up to date.
+
+## v3.47 — Both physiotherapy degrees
+- Education, the presentation and the CV name the BSc and the MSc in Physiotherapy, not only the MSc.
