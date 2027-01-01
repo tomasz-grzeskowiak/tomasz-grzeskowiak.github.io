@@ -330,3 +330,6 @@ My Story is embedded on the homepage. Click the preview to play; keyboard naviga
 
 ## v3.48 — Font licences
 - `licences.txt` on the site names the authors of the three fonts (Inter, Newsreader, JetBrains Mono) and holds their licence, the SIL Open Font License 1.1.
+
+## v3.49 — The test of So, What's the Plan? in plain words
+- So, What's the Plan?: the point about the four test rounds says what was tested, what a pass was and what came out. In three languages.

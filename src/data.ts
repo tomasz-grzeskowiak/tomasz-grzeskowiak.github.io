@@ -1177,7 +1177,7 @@ export const deepDives: Record<string, DeepDive> = {
       { icon: "route", title: "Share it as a link", body: "The link holds the plan itself, so whoever opens it sees the same stops at the same times." },
     ],
     engineering: [
-      { title: "Four rounds, one limit", body: "Every round had twelve new situations, written down before the program saw them, and a limit of 10 good plans. The results were 7, 8, 10 and 10. An AI assistant judged the plans, so this is not an independent test, and the project says so." },
+      { title: "Tested in four rounds", body: "Each round had twelve made-up outings, such as a date on a Wednesday evening, written down before the program saw them. To pass, at least 10 of the 12 plans had to be good. The first two rounds failed with 7 and 8, so I improved the data and the rules, and the next two passed with 10 each. An AI assistant judged the plans, so the test is not independent." },
       { title: "A language model with a checker", body: "A model on my own computer read 173 descriptions: can you sit down, what kind of food, is it good for children. It has to quote the words it relies on, and a program checks that they are there. The site itself never calls a model." },
       { title: "The place’s own website wins", body: "The map and the guide both had an art hall’s late evening on the wrong day. Hours checked at the source now beat both, and the page shows the date of the check." },
       { title: "Honest shadows", body: "The map knows the height of about 1,800 of 6,000 houses. The others are drawn four floors high, and the page says so." },
